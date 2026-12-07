@@ -12,6 +12,7 @@ const PLAY_STORE_LISTING_URL = PLAY_STORE_URL;
 const TESTFLIGHT_URL = 'https://testflight.apple.com/join/vB3XzPKg';
 const TESTFLIGHT_DEEPLINK_URL = 'itms-beta://testflight.apple.com/join/vB3XzPKg';
 const TESTFLIGHT_APP_STORE_URL = 'https://apps.apple.com/us/app/testflight/id899247664';
+const WEB_APP_URL = 'https://app.diasporanearby.com';
 // Google Group join page (kept for testing reference)
 const GOOGLE_GROUP_JOIN_URL = 'https://groups.google.com/g/diaspora-nearby-testers';
 
@@ -41,15 +42,17 @@ const detectedPlatform = detectPlatform();
         } catch (e) {}
     }
 
-    // /invite, /download, or /tz: show interactive Store Install modal
+    // /invite, /download, or /tz: show fast, focused "Find Your People Nearby" install modal
     if (rawPath === '/invite' || rawPath === '/download' || rawPath === '/tz' || rawPath.startsWith('/tz/')) {
         const platform = detectedPlatform;
         const effectiveCode = code || 'PETER-TZ-CC57';
+        const cityParam = (params.get('city') || '').trim().slice(0, 48);
+        const fromParam = (params.get('from') || '').trim().slice(0, 48);
         const ua = navigator.userAgent || '';
         const isInAppWebView = /FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua);
 
         if (platform === 'ios') {
-            renderRedirectScreen('ios', TESTFLIGHT_URL, effectiveCode);
+            renderRedirectScreen('ios', TESTFLIGHT_URL, effectiveCode, { city: cityParam, from: fromParam });
             return;
         } else if (platform === 'android') {
             const referrerParam = encodeURIComponent('utm_source=invite&referral_code=' + effectiveCode);
@@ -59,10 +62,10 @@ const detectedPlatform = detectPlatform();
                 '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
                 encodeURIComponent(androidWebUrl) + ';end';
 
-            renderRedirectScreen('android', isInAppWebView ? androidIntentUrl : androidWebUrl, effectiveCode);
+            renderRedirectScreen('android', isInAppWebView ? androidIntentUrl : androidWebUrl, effectiveCode, { city: cityParam, from: fromParam });
             return;
         } else {
-            renderRedirectScreen('desktop', PLAY_STORE_URL, effectiveCode);
+            renderRedirectScreen('desktop', PLAY_STORE_URL, effectiveCode, { city: cityParam, from: fromParam });
             return;
         }
     }
@@ -74,16 +77,41 @@ const detectedPlatform = detectPlatform();
     }
 })();
 
-// ── Interactive Store Install & Overview Video Modal ──
-function renderRedirectScreen(platform, targetUrl, inviteCode) {
+function escapeHtmlText(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// ── Focused "Find Your People Nearby" Install Modal (Android Play + iOS TestFlight + Instant Web Fallback) ──
+function renderRedirectScreen(platform, targetUrl, inviteCode, context = {}) {
     const isIOS = platform === 'ios';
     const isAndroid = platform === 'android';
     const cleanCode = inviteCode || 'PETER-TZ-CC57';
+    const safeCity = escapeHtmlText(context.city || '');
+    const safeFrom = escapeHtmlText(context.from || '');
+
+    let headline = 'Find People From Home Nearby';
+    let subtitle = 'See compatriots living in your city and neighborhood, connect safely, and never feel alone in a new place.';
+    if (safeFrom && safeCity) {
+        headline = `Find ${safeFrom} Neighbors in ${safeCity}`;
+        subtitle = `See people from ${safeFrom} living near your neighborhood in ${safeCity}, share trusted local tips, and meet up nearby.`;
+    } else if (safeCity) {
+        headline = `Find People From Home in ${safeCity}`;
+        subtitle = `See compatriots living near your neighborhood in ${safeCity}, get nearby alerts, and connect safely.`;
+    } else if (safeFrom) {
+        headline = `Find ${safeFrom} People Near You`;
+        subtitle = `Discover neighbors from ${safeFrom} in your city, connect by hometown, and get alerts when someone from home is nearby.`;
+    }
+
     const btnLabel = isIOS
-        ? 'Install on iPhone (TestFlight)'
+        ? 'Install Free on iPhone (TestFlight)'
         : isAndroid
-        ? 'Install on Google Play'
-        : 'Download on Google Play';
+        ? 'Install Free on Google Play'
+        : 'Download on Google Play (Android)';
 
     const inject = () => {
         if (document.getElementById('platform-redirect-overlay')) return;
@@ -92,36 +120,59 @@ function renderRedirectScreen(platform, targetUrl, inviteCode) {
         overlay.className = 'redirect-overlay';
 
         overlay.innerHTML = `
-            <div class="redirect-card" style="max-height: 92vh; overflow-y: auto; padding: 24px 18px; text-align: left;">
+            <div class="redirect-card" style="max-height: 92vh; overflow-y: auto; padding: 24px 18px; text-align: left; border: none; outline: none;">
                 <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:14px;">
                     <div style="display:flex;align-items:center;gap:10px;">
                         <img src="icons/Icon-192.png" alt="Diaspora Nearby" style="width:44px;height:44px;border-radius:12px;border:none;" onerror="this.src='favicon.png'">
                         <div>
-                            <h2 style="font-size:18px;margin:0;line-height:1.2;">Karibu Diaspora Nearby</h2>
-                            <span style="font-size:11px;color:var(--sage);font-weight:700;">Invite Code: ${cleanCode}</span>
+                            <h2 style="font-size:18px;margin:0;line-height:1.25;">${headline}</h2>
+                            <span style="font-size:12px;color:var(--sage);font-weight:600;">Diaspora Nearby · Free App</span>
                         </div>
                     </div>
-                    <button type="button" onclick="dismissRedirectOverlay(event)" style="border:none;outline:none;background:rgba(255,255,255,0.06);color:var(--fg-muted);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;">✕</button>
+                    <button type="button" onclick="dismissRedirectOverlay(event)" aria-label="Close" style="border:none;outline:none;background:rgba(255,255,255,0.06);color:var(--fg-muted);width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;flex-shrink:0;">✕</button>
+                </div>
+
+                <p style="font-size:14px;color:var(--fg-muted);margin:0 0 14px;line-height:1.5;">${subtitle}</p>
+
+                <!-- 3 Everyday Benefits (Strictly Borderless Opacity-Only Chips) -->
+                <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:18px;">
+                    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.05);border:none;">
+                        <span style="font-size:16px;line-height:1.2;">📍</span>
+                        <span style="font-size:13px;color:var(--fg);line-height:1.4;"><strong>See neighbors from home nearby</strong> — discover and connect with compatriots nearby and across the world by hometown &amp; neighborhood.</span>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.05);border:none;">
+                        <span style="font-size:16px;line-height:1.2;">🔔</span>
+                        <span style="font-size:13px;color:var(--fg);line-height:1.4;"><strong>Real-time nearby alerts</strong> — know when someone from your home country is right around the corner.</span>
+                    </div>
+                    <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.05);border:none;">
+                        <span style="font-size:16px;line-height:1.2;">🤝</span>
+                        <span style="font-size:13px;color:var(--fg);line-height:1.4;"><strong>Trusted local help &amp; meetups</strong> — warm intros, roommates, trusted recommendations, and local gatherings.</span>
+                    </div>
                 </div>
 
                 <!-- Primary 1-Tap Store Install Button -->
-                <a href="${targetUrl}" class="btn-primary-redirect" id="redirect-now-btn" onclick="try { navigator.clipboard && navigator.clipboard.writeText('${cleanCode}'); } catch(e) {}" style="width: 100%; justify-content: center; margin-bottom: 8px; border: none; outline: none;">
+                <a href="${targetUrl}" class="btn-primary-redirect" id="redirect-now-btn" onclick="try { localStorage.setItem('dn_referral_code', '${cleanCode}'); } catch(e) {}" style="width: 100%; justify-content: center; margin-bottom: 10px; border: none; outline: none;">
                     <span>${btnLabel}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                 </a>
+
+                ${isIOS ? `
+                <div style="width:100%;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.04);margin-bottom:10px;font-size:12px;color:var(--fg-muted);line-height:1.45;border:none;">
+                    <strong style="color:var(--fg);">Quick 2-step iPhone install:</strong> Tap above to open Apple TestFlight, then tap <strong>Accept</strong> &amp; <strong>Install</strong> (takes ~30 seconds, no code needed).
+                </div>
+                ` : ''}
+
                 ${!isIOS && !isAndroid ? `
-                <a href="${TESTFLIGHT_URL}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 16px;border-radius:12px;background:rgba(255,255,255,0.07);color:var(--fg);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:10px;border:none;outline:none;">
-                    <span>Using iPhone? Open in Apple TestFlight</span>
+                <a href="${TESTFLIGHT_URL}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,0.08);color:var(--fg);font-size:14px;font-weight:600;text-decoration:none;margin-bottom:10px;border:none;outline:none;">
+                    <span>Using iPhone? Install via Apple TestFlight</span>
                 </a>
                 ` : ''}
 
-                <!-- Overview Video Player -->
-                <div style="width:100%;background:rgba(255,255,255,0.05);border-radius:16px;padding:10px;margin-top:8px;border:none;">
-                    <video controls playsinline preload="metadata" style="width:100%;border-radius:12px;outline:none;border:none;display:block;background:#000;">
-                        <source src="video/Diaspora_Nearby_16m23s_WhatsApp.mp4" type="video/mp4">
-                        Your browser does not support the video element.
-                    </video>
-                </div>
+                <!-- Zero-Download Web App Fallback -->
+                <a href="${WEB_APP_URL}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 16px;border-radius:12px;background:rgba(255,255,255,0.06);color:var(--fg-muted);font-size:13px;font-weight:600;text-decoration:none;border:none;outline:none;">
+                    <span>${isIOS ? 'Or open instantly in Safari (no download)' : 'Or open instantly in browser (no download)'}</span>
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
         `;
         document.body.prepend(overlay);
@@ -146,8 +197,8 @@ function showInviteToast(code) {
     toast.className = 'invite-toast';
     toast.innerHTML = `
         <div style="text-align: left;">
-            <div style="font-size: 13px; font-weight: 700; color: var(--fg);">Karibu Diaspora Nearby</div>
-            <div style="font-size: 12px; color: var(--fg-muted);">Find your people, build community trust and create wealth by simply socializing.</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--fg);">Welcome to Diaspora Nearby</div>
+            <div style="font-size: 12px; color: var(--fg-muted);">Discover and connect with people from your home country living nearby.</div>
         </div>
         <button type="button" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;padding:4px;margin-left:8px;font-size:16px;" onclick="this.parentElement.remove()">✕</button>
     `;

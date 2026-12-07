@@ -33,10 +33,10 @@ class SharingService {
   // Basic App Invite
   Future<void> shareApp({String? referralCode}) async {
     final appLink = referralCode != null && referralCode.isNotEmpty
-        ? 'https://diasporanearby.com/invite?code=$referralCode'
+        ? 'https://diasporanearby.com/invite?code=${Uri.encodeQueryComponent(referralCode)}'
         : 'https://diasporanearby.com/invite';
     final message =
-        'For my family and Friends at home and abroad. Join and connect with me in this platform.: $appLink';
+        'Find people from our home country living right near us — I just joined Diaspora Nearby to see neighbors nearby and stay connected: $appLink';
 
     try {
       final file = await _getLogoFile();
@@ -49,6 +49,72 @@ class SharingService {
       // Fallback to text only if image fails
       await SharePlus.instance.share(ShareParams(text: message));
     }
+  }
+
+  /// Builds a personalized City Roll-Call link and natural peer-to-peer message
+  /// designed to be forwarded into diaspora WhatsApp & Facebook groups.
+  String buildCityRollCallMessage({
+    required String homeCountry,
+    String? hostCity,
+    String? referralCode,
+  }) {
+    final cleanHome = homeCountry.trim();
+    final cleanCity = (hostCity ?? '').trim();
+    final cleanCode = (referralCode ?? '').trim();
+
+    final queryParams = <String, String>{};
+    if (cleanCity.isNotEmpty) queryParams['city'] = cleanCity;
+    if (cleanHome.isNotEmpty &&
+        cleanHome.toLowerCase() != 'your home country') {
+      queryParams['from'] = cleanHome;
+    }
+    if (cleanCode.isNotEmpty) queryParams['code'] = cleanCode;
+
+    final inviteUri = Uri.https(
+      'diasporanearby.com',
+      '/invite',
+      queryParams.isEmpty ? null : queryParams,
+    );
+
+    final hasHome =
+        cleanHome.isNotEmpty && cleanHome.toLowerCase() != 'your home country';
+    if (hasHome && cleanCity.isNotEmpty) {
+      return 'Quick roll call for people from $cleanHome living in $cleanCity! '
+          'I just joined Diaspora Nearby (free app) to discover and connect with people from home nearby '
+          'and across the world: $inviteUri';
+    }
+    if (hasHome) {
+      return 'I just joined Diaspora Nearby (free app) to discover and connect with people from $cleanHome '
+          'nearby and across the world: $inviteUri';
+    }
+    return 'I just joined Diaspora Nearby (free app) to discover and connect with people from your home country '
+        'nearby and across the world: $inviteUri';
+  }
+
+  Future<void> shareCityRollCallToWhatsApp({
+    required String homeCountry,
+    String? hostCity,
+    String? referralCode,
+  }) async {
+    final message = buildCityRollCallMessage(
+      homeCountry: homeCountry,
+      hostCity: hostCity,
+      referralCode: referralCode,
+    );
+    await shareToWhatsApp(message);
+  }
+
+  Future<void> shareCityRollCallAnywhere({
+    required String homeCountry,
+    String? hostCity,
+    String? referralCode,
+  }) async {
+    final message = buildCityRollCallMessage(
+      homeCountry: homeCountry,
+      hostCity: hostCity,
+      referralCode: referralCode,
+    );
+    await SharePlus.instance.share(ShareParams(text: message));
   }
 
   // Share Event

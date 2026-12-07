@@ -13,6 +13,8 @@ import 'package:diaspora_nearby/features/chat/screens/chats_list_screen.dart';
 import 'package:diaspora_nearby/features/dsp/services/exploration_registry.dart';
 import 'package:diaspora_nearby/features/dsp/services/points_service.dart';
 import 'package:diaspora_nearby/features/dsp/widgets/exploration_tracker.dart';
+import 'package:diaspora_nearby/features/sharing/services/sharing_service.dart';
+import 'package:diaspora_nearby/theme/app_theme.dart';
 import 'package:diaspora_nearby/core/localization/app_localizations.dart';
 
 // Providers
@@ -61,11 +63,42 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
     }
   }
 
+  Future<void> _shareCityRollCall({
+    required String homeCountry,
+    String? hostCity,
+    required bool viaWhatsApp,
+  }) async {
+    String? referralCode;
+    final user = ref.read(authRepositoryProvider).currentUser;
+    if (user != null) {
+      try {
+        referralCode = await ref
+            .read(pointsServiceProvider)
+            .getReferralCode(user.uid);
+      } catch (_) {}
+    }
+
+    if (viaWhatsApp) {
+      await SharingService.instance.shareCityRollCallToWhatsApp(
+        homeCountry: homeCountry,
+        hostCity: hostCity,
+        referralCode: referralCode,
+      );
+    } else {
+      await SharingService.instance.shareCityRollCallAnywhere(
+        homeCountry: homeCountry,
+        hostCity: hostCity,
+        referralCode: referralCode,
+      );
+    }
+  }
+
   Widget _buildResults(
     BuildContext context,
     List<ProfileData> rawUsers,
     Set<String> activeChatUserIds,
     String homeCountry,
+    String? hostCity,
   ) {
     final users = rawUsers
         .where(
@@ -107,8 +140,34 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                   style: TextStyle(color: Theme.of(context).hintColor),
                 ),
                 const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(side: BorderSide.none),
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF25D366),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  onPressed: () => _shareCityRollCall(
+                    homeCountry: homeCountry,
+                    hostCity: hostCity,
+                    viaWhatsApp: true,
+                  ),
+                  icon: const Icon(LucideIcons.messageCircle, size: 18),
+                  label: Text(
+                    AppLocalizations.tr(
+                      ref,
+                      'Invite More Neighbors on WhatsApp',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextButton.icon(
                   onPressed: () => context.go('/chats'),
                   icon: const Icon(LucideIcons.messageSquare, size: 18),
                   label: Text(AppLocalizations.tr(ref, 'View Active Chats')),
@@ -119,35 +178,131 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
         );
       }
 
+      final cleanCity = (hostCity ?? '').trim();
+      final hasCity = cleanCity.isNotEmpty;
+      final headline = hasCity
+          ? AppLocalizations.tr(
+              ref,
+              'Start the $homeCountry Roll-Call in $cleanCity',
+            )
+          : AppLocalizations.tr(
+              ref,
+              'Invite Neighbors From $homeCountry Nearby',
+            );
+      final bodyCopy = hasCity
+          ? AppLocalizations.tr(
+              ref,
+              'No other members from $homeCountry are visible near $cleanCity yet. Drop your city roll-call in your WhatsApp or Facebook group so neighbors from home can connect with you.',
+            )
+          : AppLocalizations.tr(
+              ref,
+              'No other members from $homeCountry are visible nearby yet. Share your roll-call link in your WhatsApp or Facebook group so compatriots near you can join.',
+            );
+
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.location_off_outlined,
-                size: 48,
-                color: Colors.grey,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                AppLocalizations.tr(
-                  ref,
-                  'There are no other community members from $homeCountry nearby',
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: Container(
+            width: double.infinity,
+            constraints: const BoxConstraints(maxWidth: 420),
+            padding: const EdgeInsets.all(20),
+            decoration: AppTheme.cardDecoration(context),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: AppTheme.accent.withValues(alpha: 0.14),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    LucideIcons.mapPin,
+                    size: 28,
+                    color: AppTheme.accent,
+                  ),
                 ),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 15),
-              ),
-              const SizedBox(height: 12),
-              TextButton.icon(
-                onPressed: () {
-                  ref.invalidate(nearbyUsersStreamProvider);
-                },
-                icon: const Icon(LucideIcons.refreshCw, size: 16),
-                label: Text(AppLocalizations.tr(ref, 'Refresh Location')),
-              ),
-            ],
+                const SizedBox(height: 16),
+                Text(
+                  headline,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  bodyCopy,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.45,
+                    color: Theme.of(context).hintColor,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF25D366),
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () => _shareCityRollCall(
+                      homeCountry: homeCountry,
+                      hostCity: hostCity,
+                      viaWhatsApp: true,
+                    ),
+                    icon: const Icon(LucideIcons.messageCircle, size: 18),
+                    label: Text(
+                      AppLocalizations.tr(
+                        ref,
+                        'Share City Roll-Call on WhatsApp',
+                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 44,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      backgroundColor: AppTheme.accent.withValues(alpha: 0.12),
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () => _shareCityRollCall(
+                      homeCountry: homeCountry,
+                      hostCity: hostCity,
+                      viaWhatsApp: false,
+                    ),
+                    icon: const Icon(LucideIcons.share2, size: 16),
+                    label: Text(
+                      AppLocalizations.tr(ref, 'Share in Facebook / Other Apps'),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  onPressed: () {
+                    ref.invalidate(nearbyUsersStreamProvider);
+                  },
+                  icon: const Icon(LucideIcons.refreshCw, size: 16),
+                  label: Text(AppLocalizations.tr(ref, 'Refresh Location')),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -175,8 +330,10 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
     final chatsAsync = ref.watch(userChatsStreamProvider);
     final currentUser = ref.watch(authRepositoryProvider).currentUser;
 
-    final homeCountry =
-        userProfileAsync.value?.homeCountry ?? 'your home country';
+    final userProfile = userProfileAsync.value;
+    final homeCountry = userProfile?.homeCountry ?? 'your home country';
+    final hostCity =
+        userProfile?.currentLocation?.city ?? userProfile?.hostLocation.city;
 
     final Set<String> activeChatUserIds = {};
     if (currentUser != null && chatsAsync.value != null) {
@@ -201,6 +358,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
               rawUsers,
               activeChatUserIds,
               homeCountry,
+              hostCity,
             ),
             loading: () {
               final cachedRaw = DiscoveryService().cachedNearbyUsers;
@@ -213,6 +371,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                   parsed,
                   activeChatUserIds,
                   homeCountry,
+                  hostCity,
                 );
               }
               return const Center(child: CircularProgressIndicator());

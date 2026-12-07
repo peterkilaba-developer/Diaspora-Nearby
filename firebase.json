@@ -37,6 +37,14 @@
             ],
             "rewrites": [
                 {
+                    "source": "/go",
+                    "function": "smartDownloadRedirect"
+                },
+                {
+                    "source": "/go/**",
+                    "function": "smartDownloadRedirect"
+                },
+                {
                     "source": "/invite",
                     "destination": "/index.html"
                 },
@@ -95,6 +103,22 @@
                 {
                     "source": "/index_v2",
                     "destination": "/index_v2.html"
+                },
+                {
+                    "source": "/admin",
+                    "destination": "/admin.html"
+                },
+                {
+                    "source": "/admin/**",
+                    "destination": "/admin.html"
+                },
+                {
+                    "source": "/gtm-admin",
+                    "destination": "/admin.html"
+                },
+                {
+                    "source": "/gtm-admin/**",
+                    "destination": "/admin.html"
                 }
             ],
             "headers": [

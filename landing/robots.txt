@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /gtm-admin
+Disallow: /gtm-admin.html
 
 Sitemap: https://diasporanearby.com/sitemap.xml

@@ -25,169 +25,117 @@ const EXPAT_NATIVE_PACKS = {
   en: {
     langName: "English",
     welcome: (code, cityLabel) =>
-      `🌍 *Welcome to Diaspora Nearby — ${cityLabel} Community Hub!*\n\n` +
-      `Everything you need to connect and thrive in one app:\n` +
-      `1️⃣ *Nearby Discovery*: Instantly see compatriots from your home country around you in ${cityLabel}.\n` +
-      `2️⃣ *Nearby Notifications*: Real-time proximity alerts the moment someone from home is nearby.\n` +
-      `3️⃣ *Live Homeland Radio*: Stream live radio stations from back home & Tanzania 24/7.\n` +
-      `4️⃣ *Ubuntu Emergency Fund*: Transparent, verified community emergency & mutual-aid support.\n` +
-      `5️⃣ *DDI Community Loans*: Community-backed Diaspora Direct Investment loans to fund projects & businesses.\n\n` +
-      `📲 *1-Tap Download (Android & iOS):*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *Invite Code:* \`${code}\`\n\n` +
-      `_Sign in with this WhatsApp number inside the app to join your ${cityLabel} hub immediately!_`,
+      `🌍 *Welcome to Diaspora Nearby — ${cityLabel}!*\n\n` +
+      `Discover and connect with people from your home country living right near you:\n` +
+      `📍 Connect with other diaspora members nearby in your town or city — living there or passing by\n` +
+      `🔔 Get a gentle alert when someone from home is nearby\n` +
+      `🤝 Share trusted local tips (housing, doctors, mechanics, jobs, weekend hangouts) without digging through noisy group chats\n\n` +
+      `📲 *Join free (Android, iPhone TestFlight & Web):*\nhttps://diasporanearby.com/invite?code=${code}\n\n` +
+      `_Sign in with this WhatsApp number to see who from home is near you in ${cityLabel}!_`,
     forwardCard: (code) =>
-      `🌍 *Expats & International Community in Tanzania (Dar · Arusha · Zanzibar)* 🇹🇿\n\n` +
-      `Join our community on *Diaspora Nearby* for:\n` +
-      `📍 *Nearby Discovery & Instant Proximity Alerts* when compatriots are around you\n` +
-      `📻 *Live Homeland Radio* streaming 24/7\n` +
-      `🤝 *Ubuntu Emergency Fund* & *DDI Community Loans*\n\n` +
-      `Download & check who is near you right now:\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 Found a free app (*Diaspora Nearby*) showing people from our home country living right around our neighborhood in Tanzania — super helpful for meeting neighbors and swapping trusted local tips.\n\n` +
+      `See who lives near you here 👇\nhttps://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 Quick reminder from *Diaspora Nearby*! People from your corridor are checking in on the Nearby Radar.\n\n` +
-      `Tap below to turn on *Nearby Discovery & Notifications*, listen to *Live Radio*, and access the *Ubuntu Emergency Fund & DDI Loans* (\`${code}\`):\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "Welcome! 🌍 We just sent your direct invite link to your DM inbox 📩",
+      `👋 Quick check-in from *Diaspora Nearby*! Want to see who from your home country lives near your neighborhood? Takes ~30 seconds to add your area:\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "Welcome! 🌍 Just sent you the link in DM (check Message Requests if Facebook hides it) so you can see who from home lives near you 🙌",
   },
   fr: {
     langName: "Français",
     welcome: (code, cityLabel) =>
-      `🌍 *Bienvenue sur Diaspora Nearby — Hub Communautaire (${cityLabel}) !*\n\n` +
-      `Retrouvez les 5 outils essentiels de votre communauté :\n` +
-      `1️⃣ *Découverte à Proximité (Nearby Discovery)* : Voyez vos compatriotes autour de vous à ${cityLabel}.\n` +
-      `2️⃣ *Alertes de Proximité (Nearby Notifications)* : Notification instantanée dès qu'un compatriote est proche.\n` +
-      `3️⃣ *Radio en Direct* : Écoutez les radios du pays en direct 24h/24.\n` +
-      `4️⃣ *Fonds d'Urgence Ubuntu* : Entraide communautaire transparente en cas d'urgence.\n` +
-      `5️⃣ *Prêts Communautaires DDI* : Financement participatif pour vos projets et entreprises.\n\n` +
-      `📲 *Téléchargement direct (Android & iOS) :*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *Code :* \`${code}\``,
+      `🌍 *Bienvenue sur Diaspora Nearby — ${cityLabel} !*\n\n` +
+      `Découvrez facilement les personnes de votre pays qui vivent près de chez vous :\n` +
+      `📍 Voyez vos compatriotes dans votre quartier (votre adresse exacte reste toujours privée)\n` +
+      `🔔 Recevez une alerte lorsqu'un compatriote est à proximité\n` +
+      `🤝 Partagez des recommandations locales fiables, des sorties et des rencontres\n\n` +
+      `📲 *Rejoindre gratuitement (Android, iPhone TestFlight & Web) :*\nhttps://diasporanearby.com/invite?code=${code}`,
     forwardCard: (code) =>
-      `🌍 *Communauté Francophone & Expatriés en Tanzanie (Dar · Arusha · Zanzibar)* 🇹🇿\n\n` +
-      `Rejoignez-nous sur *Diaspora Nearby* : Découverte & Alertes de proximité, Radio du pays en direct, Fonds d'urgence Ubuntu et Prêts DDI :\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 Je viens de rejoindre *Diaspora Nearby* — une app gratuite pour voir nos compatriotes vivant dans notre quartier en Tanzanie et s'entraider facilement.\n👉 https://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 Rappel de *Diaspora Nearby* ! Activez vos alertes de proximité et retrouvez vos compatriotes dès maintenant (\`${code}\`) :\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "Bienvenue ! 🌍 Nous venons de vous envoyer votre lien d'invitation en message privé (DM) 📩",
+      `👋 Petit rappel de *Diaspora Nearby* ! Ajoutez votre quartier en 30 secondes pour découvrir vos compatriotes tout près de chez vous :\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "Bienvenue ! 🌍 Je viens de vous envoyer le lien en message privé (vérifiez les demandes de messages si besoin) 🙌",
   },
   zh: {
     langName: "中文 (Mandarin)",
     welcome: (code, cityLabel) =>
-      `🌍 *欢迎加入 Diaspora Nearby — 坦桑尼亚与全球侨民社区 (${cityLabel})！*\n\n` +
-      `五大核心功能为您服务：\n` +
-      `1️⃣ *附近同胞发现 (Nearby Discovery)*：实时查看您身边的华人与同胞。\n` +
-      `2️⃣ *附近实时提醒 (Nearby Notification)*：当同胞在附近时立即收到通知。\n` +
-      `3️⃣ *家乡在线广播 (Live Radio)*：24小时收听家乡与本地电台。\n` +
-      `4️⃣ *Ubuntu 紧急互助基金*：透明可靠的社区紧急与互助保障。\n` +
-      `5️⃣ *DDI 社区投资贷款*：社区金库支持的创业与项目贷款。\n\n` +
-      `📲 *一键下载应用 (Android & iOS)：*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *邀请码：* \`${code}\``,
+      `🌍 *欢迎加入 Diaspora Nearby (${cityLabel})！*\n\n` +
+      `轻松发现并联系住在您附近的老乡和同胞：\n` +
+      `📍 按社区和家乡查看附近的同胞（绝不公开您的详细住址）\n` +
+      `🔔 当附近有老乡经过时收到提醒\n` +
+      `🤝 分享靠谱的本地生活推荐、租房、交友与线下聚会\n\n` +
+      `📲 *免费加入 (Android / iPhone TestFlight / 网页版)：*\nhttps://diasporanearby.com/invite?code=${code}`,
     forwardCard: (code) =>
-      `🌍 *坦桑尼亚华人与国际侨民社区 (达累斯萨拉姆 · 阿鲁沙 · 桑给巴尔)* 🇹🇿\n\n` +
-      `加入 *Diaspora Nearby*：开启附近同胞雷达提醒、收听家乡电台、加入 Ubuntu 互助基金与 DDI 社区贷款：\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 推荐一个免费找附近老乡的应用 *Diaspora Nearby*，可以看到在坦桑尼亚住在同一个片区的同胞，交流本地生活特别方便：\n👉 https://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 *Diaspora Nearby* 温馨提醒：点击下方链接即可开启附近同胞发现与提醒 (\`${code}\`)：\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "欢迎！🌍 我们已将您的专属邀请链接发送至您的私信 (DM) 📩",
+      `👋 *Diaspora Nearby* 提醒：花 30 秒添加您所在的片区，立即看看附近有哪些老乡：\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "欢迎！🌍 已将链接发到您的私信 (DM)，快来看看附近有哪些老乡 🙌",
   },
   hi: {
     langName: "हिन्दी (Hindi)",
     welcome: (code, cityLabel) =>
-      `🌍 *नमस्ते! Diaspora Nearby में आपका स्वागत है (${cityLabel})!*\n\n` +
-      `5 मुख्य सुविधाएँ आपके लिए:\n` +
-      `1️⃣ *Nearby Discovery*: अपने आस-पास के देशवासियों को तुरंत खोजें।\n` +
-      `2️⃣ *Nearby Notifications*: जब कोई देशवासी पास हो तो तुरंत अलर्ट पाएं।\n` +
-      `3️⃣ *Live Radio*: देश और स्थानीय रेडियो स्टेशन 24/7 लाइव सुनें।\n` +
-      `4️⃣ *Ubuntu Emergency Fund*: आपातकालीन स्थिति में पारदर्शी सामुदायिक सहायता।\n` +
-      `5️⃣ *DDI Loans*: व्यापार और प्रोजेक्ट्स के लिए सामुदायिक ऋण।\n\n` +
-      `📲 *ऐप डाउनलोड करें (Android & iOS):*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *कोड:* \`${code}\``,
+      `🌍 *नमस्ते! Diaspora Nearby (${cityLabel}) में आपका स्वागत है!*\n\n` +
+      `अपने आस-पास रहने वाले अपने देश के लोगों को आसानी से खोजें और जुड़ें:\n` +
+      `📍 अपने पड़ोस और होमटाउन के अनुसार देशवासियों को देखें (आपका सटीक पता कभी साझा नहीं होता)\n` +
+      `🔔 जब कोई देशवासी आस-पास हो तो तुरंत अलर्ट पाएं\n` +
+      `🤝 भरोसेमंद लोकल टिप्स, दोस्त और मीटअप आसानी से खोजें\n\n` +
+      `📲 *मुफ्त जुड़ें (Android, iPhone TestFlight & Web):*\nhttps://diasporanearby.com/invite?code=${code}`,
     forwardCard: (code) =>
-      `🌍 *तंजानिया में भारतीय और अंतर्राष्ट्रीय समुदाय (Dar · Arusha · Zanzibar)* 🇹🇿\n\n` +
-      `अपने आस-पास के देशवासियों को खोजने, लाइव रेडियो सुनने और Ubuntu Emergency Fund व DDI Loans से जुड़ने के लिए *Diaspora Nearby* डाउनलोड करें:\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 *Diaspora Nearby* एक बढ़िया फ्री ऐप है जिससे तंजानिया में अपने आस-पास रहने वाले देशवासियों को ढूँढना और मिलना बहुत आसान है:\n👉 https://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 *Diaspora Nearby* रिमाइंडर! अपने आस-पास के देशवासियों से जुड़ने के लिए अभी डाउनलोड करें (\`${code}\`):\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "नमस्ते! 🌍 हमने आपका आमंत्रण लिंक आपके इनबॉक्स (DM) में भेज दिया है 📩",
+      `👋 *Diaspora Nearby* रिमाइंडर! 30 सेकंड में अपना इलाका जोड़ें और देखें कि आपके आस-पास कौन रहता है:\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "नमस्ते! 🌍 हमने लिंक आपके DM में भेज दिया है 🙌",
   },
   ar: {
     langName: "العربية (Arabic)",
     welcome: (code, cityLabel) =>
-      `🌍 *مرحباً بك في Diaspora Nearby — ملتقى الجاليات (${cityLabel})!*\n\n` +
-      `5 خدمات أساسية في تطبيق واحد:\n` +
-      `1️⃣ *اكتشاف القريبين (Nearby Discovery)*: تعرّف على أبناء بلدك بالقرب منك.\n` +
-      `2️⃣ *إشعارات القرب الفورية (Nearby Notification)*: تنبيه فوري عند وجود شخص من بلدك بجوارك.\n` +
-      `3️⃣ *راديو الوطن مباشر (Live Radio)*: استمع إلى إذاعات الوطن مباشرة على مدار الساعة.\n` +
-      `4️⃣ *صندوق طوارئ أوبونتو (Ubuntu Emergency Fund)*: تكافل مجتمعي شفاف في حالات الطوارئ.\n` +
-      `5️⃣ *قروض المجتمع (DDI Loans)*: تمويل مجتمعي لدعم المشاريع والأعمال.\n\n` +
-      `📲 *تحميل التطبيق (Android & iOS):*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *رمز الدعوة:* \`${code}\``,
+      `🌍 *مرحباً بك في Diaspora Nearby (${cityLabel})!*\n\n` +
+      `اكتشف وتواصل مع أبناء بلدك المقيمين بالقرب منك بسهولة:\n` +
+      `📍 تعرّف على أبناء بلدك في حيك ومدينتك (عنوانك الدقيق يبقى خاصاً دائماً)\n` +
+      `🔔 احصل على تنبيه فوري عند وجود شخص من بلدك بالقرب منك\n` +
+      `🤝 تبادل النصائح المحلية الموثوقة، التعارف، واللقاءات القريبة\n\n` +
+      `📲 *انضم مجاناً (Android و iPhone TestFlight والويب):*\nhttps://diasporanearby.com/invite?code=${code}`,
     forwardCard: (code) =>
-      `🌍 *الجاليات العربية والدولية في تنزانيا (دار السلام · أروشا · زنجبار)* 🇹🇿\n\n` +
-      `انضم إلينا على *Diaspora Nearby* لاكتشاف أبناء الجالية بالقرب منك، والاستماع لراديو الوطن، وصندوق الطوارئ وقروض DDI:\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 تطبيق مجاني رائع (*Diaspora Nearby*) لمعرفة أبناء بلدنا المقيمين بالقرب منا في تنزانيا والتواصل بسهولة:\n👉 https://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 تذكير من *Diaspora Nearby*! حمّل التطبيق الآن وفعّل تنبيهات القرب (\`${code}\`):\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "أهلاً بك! 🌍 لقد أرسلنا رابط الدعوة الخاص بك إلى رسائلك الخاصة (DM) 📩",
+      `👋 تذكير لطيف من *Diaspora Nearby*! أضف منطقتك في 30 ثانية لتعرف من من أبناء بلدك يسكن بالقرب منك:\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "أهلاً بك! 🌍 أرسلنا لك الرابط في الرسائل الخاصة (DM) 🙌",
   },
   de: {
     langName: "Deutsch",
     welcome: (code, cityLabel) =>
-      `🌍 *Willkommen bei Diaspora Nearby — Community Hub (${cityLabel})!*\n\n` +
-      `5 Kernfunktionen für Ihre Community:\n` +
-      `1️⃣ *Nearby Discovery*: Landsleute in Ihrer direkten Umgebung entdecken.\n` +
-      `2️⃣ *Nearby Notifications*: Echtzeit-Benachrichtigung, sobald Landsleute in der Nähe sind.\n` +
-      `3️⃣ *Live Radio*: Heimat- und Lokalradio 24/7 live hören.\n` +
-      `4️⃣ *Ubuntu Emergency Fund*: Transparente Notfall- und Gemeinschaftshilfe.\n` +
-      `5️⃣ *DDI Loans*: Gemeinschaftsfinanzierte Kredite für Projekte & Unternehmen.\n\n` +
-      `📲 *Direkt-Download (Android & iOS):*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-      `🎁 *Einladungscode:* \`${code}\``,
+      `🌍 *Willkommen bei Diaspora Nearby (${cityLabel})!*\n\n` +
+      `Entdecke und vernetze dich mit Landsleuten direkt in deiner Nähe:\n` +
+      `📍 Sieh, wer aus deiner Heimat in deinem Viertel lebt (deine genaue Adresse bleibt immer privat)\n` +
+      `🔔 Erhalte eine kurze Nachricht, wenn jemand aus der Heimat in der Nähe ist\n` +
+      `🤝 Teile vertrauenswürdige lokale Tipps, Kontakte und Treffen vor Ort\n\n` +
+      `📲 *Kostenlos beitreten (Android, iPhone TestFlight & Web):*\nhttps://diasporanearby.com/invite?code=${code}`,
     forwardCard: (code) =>
-      `🌍 *Deutschsprachige & Internationale Community in Tansania (Dar · Arusha · Sansibar)* 🇹🇿\n\n` +
-      `Vernetzt euch auf *Diaspora Nearby*: Nearby Discovery & Alerts, Live Radio, Ubuntu Notfallfonds & DDI Kredite:\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
+      `🌍 Kostenlose App (*Diaspora Nearby*), mit der man sofort sieht, welche Landsleute direkt in der Nachbarschaft in Tansania leben:\n👉 https://diasporanearby.com/invite?code=${code}`,
     followUp: (code) =>
-      `👋 Kurze Erinnerung von *Diaspora Nearby*! Jetzt App laden und Landsleute in der Nähe entdecken (\`${code}\`):\n` +
-      `👉 https://diasporanearby.com/invite?code=${code}`,
-    commentReply: "Willkommen! 🌍 Wir haben Ihnen Ihren Einladungslink gerade per DM geschickt 📩",
+      `👋 Kurzer Hinweis von *Diaspora Nearby*: Trag in 30 Sekunden dein Viertel ein und sieh, wer aus deiner Heimat ganz in der Nähe wohnt:\n👉 https://diasporanearby.com/invite?code=${code}`,
+    commentReply: "Willkommen! 🌍 Ich habe dir den Link gerade per DM geschickt 🙌",
   },
 };
 
 // ── Cohort A Pack: Kiswahili for Tanzanians (Abroad & Homeland Corridors) ──
 const KISWAHILI_DIASPORA_PACK = {
   welcome: (code, cityLabel) =>
-    `🇹🇿 *Karibu Sana Diaspora Nearby — Jumuiya ya Watanzania (${cityLabel})!* 🌍\n\n` +
-    `Huduma 5 muhimu ndani ya app moja kwa kila Mtanzania (ughaibuni na nyumbani):\n\n` +
-    `1️⃣ *Nearby Discovery (Watanzania Karibu Nawe)*: Ona na ufahamiane na Watanzania wenzako walio mji, chuo, au mtaa mmoja na wewe.\n` +
-    `2️⃣ *Nearby Notification (Taarifa za Papo Hapo)*: Pata ujumbe (alert) kwenye simu yako punde tu Mtanzania mwenzako anapokuwa karibu nawe.\n` +
-    `3️⃣ *Redio za Nyumbani Live (Radio)*: Sikiliza redio za Tanzania live saa 24 popote ulipo duniani.\n` +
-    `4️⃣ *Ubuntu Emergency Fund (Mfuko wa Dharura na Msiba)*: Kusaidiana kwenye dharura na msiba kwa uwazi na uaminifu.\n` +
-    `5️⃣ *DDI Loans (Mikopo ya Uwekezaji ya Jumuiya)*: Mikopo inayotokana na hazina ya jumuiya yetu kukuza biashara na miradi nyumbani na ughaibuni.\n\n` +
-    `📲 *Bonyeza Hapa Kupakua App (Android & iPhone):*\nhttps://diasporanearby.com/invite?code=${code}\n` +
-    `🎁 *Kodi ya Mwaliko:* \`${code}\`\n\n` +
-    `_Jisajili ndani ya app kwa namba hii ya WhatsApp ili uunganishwe moja kwa moja na Watanzania wa ${cityLabel}!_`,
+    `🇹🇿 *Karibu Diaspora Nearby — ${cityLabel}!* 🌍\n\n` +
+    `Gundua na ungana na Watanzania wenzako wanaoishi karibu nawe:\n` +
+    `📍 Ona Watanzania wenzako walio karibu katika mji wako — wawe wanaishi hapo au wanapita tu\n` +
+    `🔔 Pata taarifa Mtanzania mwenzako akiwa karibu nawe msipishane kama wageni\n` +
+    `🤝 Pata ushauri wa kuaminika wa nyumba, kazi, fundi, daktari, na kukutana na majirani zako bila kuhangaika kwenye meseji nyingi za WhatsApp\n\n` +
+    `📲 *Jiunge bure (Android, iPhone TestFlight & Web):*\nhttps://diasporanearby.com/invite?code=${code}\n\n` +
+    `_Jisajili na namba hii ya WhatsApp ndani ya sekunde 30 uone Watanzania walio karibu nawe!_`,
 
   forwardCard: (code) =>
-    `🇹🇿 *Watanzania Wenzangu — Tupo Wangapi Kwenye Mji Huu?* 🌍\n\n` +
-    `Pakua app ya *Diaspora Nearby* upate huduma hizi 5:\n` +
-    `📍 *Nearby Discovery*: Ona Watanzania walio karibu nawe mji uliopo\n` +
-    `🔔 *Nearby Notification*: Pata taarifa papo hapo Mtanzania anapokuwa jirani\n` +
-    `📻 *Live Radio*: Sikiliza redio zote za nyumbani Tanzania live\n` +
-    `🤝 *Ubuntu Emergency Fund*: Mfuko rasmi wa kusaidiana kwenye dharura na msiba\n` +
-    `🏦 *DDI Loans*: Mikopo ya jumuiya kwa ajili ya biashara na uwekezaji\n\n` +
-    `Bonyeza hapa kuangalia Watanzania walio karibu nawe sasa hivi:\n` +
-    `👉 https://diasporanearby.com/invite?code=${code}`,
+    `🇹🇿 Nimejiunga kwenye app ya bure (*Diaspora Nearby*) inayokuonyesha Watanzania wenzetu wanaoishi karibu na mtaa wetu (bila kuanika anwani kamili) — ni rahisi sana kujuana majirani na kusaidiana!\n\n` +
+    `Angalia nani yupo karibu nawe hapa 👇\nhttps://diasporanearby.com/invite?code=${code}`,
 
   followUp: (code) =>
-    `🇹🇿 *Habari ndugu yangu!* Watanzania wenzako wanaendelea kujiunga kwenye *Diaspora Nearby*.\n\n` +
-    `Bonyeza link hii kupakua app (Android au iPhone) ili uwashe *Nearby Discovery & Notification*, usikilize *Redio za Nyumbani Live*, na ujiunge na *Ubuntu Emergency Fund & DDI Loans* (Kodi: \`${code}\`):\n` +
-    `👉 https://diasporanearby.com/invite?code=${code}`,
+    `🇹🇿 Habari ndugu! Bado hujajiongeza kwenye ramani ya majirani wa *Diaspora Nearby*? Inachukua sekunde 30 tu kuona Watanzania walio karibu na mtaa wako:\n👉 https://diasporanearby.com/invite?code=${code}`,
 
   commentReply:
-    "Karibu sana ndugu yetu! 🇹🇿 Tumekutumia link ya kupakua app kwenye inbox yako (DM) sasa hivi 📩",
+    "Karibu sana! 🇹🇿 Nimekutumia link kwenye Messenger/DM sasa hivi (angalia Message Requests kama haijaonekana moja kwa moja) uone majirani zako 🙌",
 };
 
 const FOUNDER_INVITE_CODE = "PETER-TZ-CC57";
@@ -658,23 +606,21 @@ function buildFacebookCommentOnboarding({
   if (!isExpat) {
     const nameGreet = firstName ? ` ${firstName}` : "";
     const corridorPhrase = homeCity && hostCity
-      ? `kutoka *${effectiveHome}* ukiwa *${effectiveHost}*`
+      ? `kutoka ${effectiveHome} ukiwa ${effectiveHost}`
       : hostCity
-        ? `ukiwa *${effectiveHost}*`
-        : `kutoka *${effectiveHome}*`;
+        ? `ukiwa ${effectiveHost}`
+        : `kutoka ${effectiveHome}`;
     publicReplyText =
-      `Karibu sana${nameGreet}! 🇹🇿🌍 Ungana na Watanzania wenzako ${corridorPhrase} ndani ya *Diaspora Nearby* ` +
-      `(Nearby Discovery & Notification, Redio za Nyumbani Live, Ubuntu Emergency Fund, na DDI Loans).\n` +
-      `📲 Pakua "Diaspora Nearby" kwenye Google Play / App Store (Kodi: ${code}) au tuma ujumbe WhatsApp: +1 641-302-0012 (diasporanearby [dot] com)`;
+      `Karibu sana${nameGreet}! 🇹🇿 Tumekutumia link kwenye Messenger/DM sasa hivi (angalia Message Requests kama haijaonekana moja kwa moja) ` +
+      `ili uone Watanzania walio karibu nawe ${corridorPhrase} kwenye Diaspora Nearby 🙌`;
   } else {
     const nameGreet = firstName ? `, ${firstName}` : "";
     const corridorPhrase = homeCity && hostCity
-      ? `from *${effectiveHome}* living in *${effectiveHost}*`
-      : `in *${effectiveHost}*`;
+      ? `from ${effectiveHome} living in ${effectiveHost}`
+      : `in ${effectiveHost}`;
     publicReplyText =
-      `Welcome${nameGreet}! 🌍 Connect with fellow compatriots ${corridorPhrase} on *Diaspora Nearby* ` +
-      `(Nearby Discovery & Notifications, Live Homeland Radio, Ubuntu Emergency Fund, and DDI Loans).\n` +
-      `📲 Search "Diaspora Nearby" on Google Play / App Store (Invite Code: ${code}) or WhatsApp: +1 641-302-0012 (diasporanearby [dot] com)`;
+      `Welcome${nameGreet}! 🌍 Just sent your link in DM (check Message Requests if Facebook hides it) ` +
+      `so you can see compatriots ${corridorPhrase} living right near your neighborhood on Diaspora Nearby 🙌`;
   }
 
   const pack = isExpat
@@ -759,14 +705,11 @@ async function sendCorridorSelectorPrompt({ phoneNumberId, accessToken, recipien
   const inviteUrl = `https://diasporanearby.com/invite?code=${code}`;
   const bodyText =
     `🇹🇿 *Karibu Diaspora Nearby!* / *Welcome!* 🌍\n\n` +
-    `Huduma 5 ndani ya app moja:\n` +
-    `📍 *Nearby Discovery* (Wenzako Karibu Nawe)\n` +
-    `🔔 *Nearby Notification* (Taarifa za Papo Hapo)\n` +
-    `📻 *Live Radio* (Redio za Nyumbani Live)\n` +
-    `🤝 *Ubuntu Emergency Fund* (Mfuko wa Dharura)\n` +
-    `🏦 *DDI Loans* (Mikopo ya Jumuiya)\n\n` +
-    `📲 *Pakua App Sasa (Android & iPhone):*\n${inviteUrl}\n` +
-    `🎁 *Kodi:* \`${code}\`\n\n` +
+    `Gundua na ungana na watu kutoka nyumbani wanaoishi karibu nawe:\n` +
+    `📍 Ona Watanzania wenzako katika mji wako — wawe wanaishi hapo au wanapita tu\n` +
+    `🔔 Pata taarifa Mtanzania au mwenzako wa nyumbani akiwa karibu nawe\n` +
+    `🤝 Badilishana ushauri wa kuaminika wa mji wako na kukutana na marafiki wapya\n\n` +
+    `📲 *Jiunge Bure (Android, iPhone TestFlight & Web):*\n${inviteUrl}\n\n` +
     `Chagua kundi lako hapa chini / _Select your group below:_`;
 
   const interactive = {
@@ -1614,12 +1557,10 @@ exports.submitWebRollCallLead = functions
       const inviteUrl = `https://diasporanearby.com/invite?code=${encodeURIComponent(code)}`;
       const shareText =
         corridor === "tz_abroad"
-          ? `🇹🇿 Nimejiunga kwenye Roll-Call ya *${homeLocation} ✈️ ${hostLocation}* ndani ya *Diaspora Nearby*!\n\n` +
-            `Washia *Nearby Discovery & Notification* uone Watanzania walio karibu nawe mji huu, sikiliza *Redio za Nyumbani Live*, na ujiunge na *Ubuntu Emergency Fund & DDI Loans*:\n` +
-            `👉 ${inviteUrl}`
-          : `🌍 Just checked into the *${homeLocation} ✈️ ${hostLocation}* corridor on *Diaspora Nearby*!\n\n` +
-            `Turn on *Nearby Discovery & Notifications* to see compatriots around you, stream *Live Homeland Radio*, and access the *Ubuntu Emergency Fund & DDI Loans*:\n` +
-            `👉 ${inviteUrl}`;
+          ? `🇹🇿 Nimejiunga kwenye orodha ya majirani wa *${homeLocation} ✈️ ${hostLocation}* kwenye *Diaspora Nearby*!\n\n` +
+            `Ni app ya bure inayokuonyesha Watanzania wenzetu wanaoishi karibu na mtaa wako (bila kuanika anwani kamili) — angalia nani yupo karibu nawe 👇\n${inviteUrl}`
+          : `🌍 Just added my neighborhood to *${homeLocation} ✈️ ${hostLocation}* on *Diaspora Nearby*!\n\n` +
+            `Free app to see people from your home country living right near your neighborhood and swap trusted local tips 👇\n${inviteUrl}`;
 
       return res.status(200).json({
         success: true,

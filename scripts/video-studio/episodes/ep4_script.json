@@ -1,0 +1,276 @@
+{
+  "episode": 4,
+  "featurePillar": "Dual-Geography Community Chats",
+  "title": "The Diaspora Nearby Podcast Ep. 4: Dual-Geography Community Chats — Replacing 500-Person Group Chaos",
+  "chapters": [
+    { "sceneStart": 1, "label": "Why Everyone Mutes Giant Diaspora Group Chats" },
+    { "sceneStart": 7, "label": "Inside a Real Dual-Geography Community Chat" },
+    { "sceneStart": 13, "label": "Getting Instant Local Answers From Your Exact Corridor" },
+    { "sceneStart": 19, "label": "Join Your Home + Host City Chat Today" }
+  ],
+  "shortSpecs": [
+    {
+      "vibe": "funny",
+      "title": "Trying to Find One Answer in a 500-Person Chat vs Corridor Chat 😂 #Shorts",
+      "startScene": 2,
+      "endScene": 6,
+      "captionHook": "Muted 500-person group chats with 300 forwarded memes before breakfast? 😂 See how Dual-Geography Community Chats fix that!"
+    },
+    {
+      "vibe": "informative",
+      "title": "How Dual-Geography Community Chats Work (Home + Host City) #Shorts",
+      "startScene": 13,
+      "endScene": 18,
+      "captionHook": "Tanzanians in Houston. Kenyans in Dallas. Nigerians in London. 🌍 How Dual-Geography Community Chats connect your exact corridor!"
+    },
+    {
+      "vibe": "rollcall",
+      "title": "Which Corridor Chat Should We Shout Out Next? Drop Flag + City! #Shorts",
+      "startScene": 19,
+      "endScene": 24,
+      "captionHook": "Which Dual-Geography Corridor Chat are you repping today? 🌍 Drop your HOME FLAG + HOST CITY below!"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "sceneNum": 1,
+      "host": "wide",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "3_wide_two_hosts_look5.png",
+      "dialogue": "Welcome back to the Diaspora Nearby podcast. Today we are talking about why Dual-Geography Community Chats beat giant muted group chats.",
+      "prompt": "Warm cinematic podcast studio medium wide two-shot anchored strictly to the starting frame — on the left a bald Black man with a clean bare face and bare ears in an olive green collared overshirt over a white crewneck tee speaks warmly toward camera with natural open hand gestures, on the right a Black woman with dark box braids and bare ears in a tan knit sweater smiles and nods attentively — everything resting on the wooden studio table stays completely still and untouched. Static locked camera, natural warm studio lighting, clean crisp studio audio, zero background music. The man on the left says clearly and warmly: \"Welcome back to the Diaspora Nearby podcast. Today we are talking about why Dual-Geography Community Chats beat giant muted group chats.\""
+    },
+    {
+      "id": "S02",
+      "sceneNum": 2,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Okay, be honest. How many giant diaspora group chats do you currently have muted for an entire year on your phone?",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, chuckling playfully and raising an eyebrow while gesturing with her own hands toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly with playful humor: \"Okay, be honest. How many giant diaspora group chats do you currently have muted for an entire year on your phone?\""
+    },
+    {
+      "id": "S03",
+      "sceneNum": 3,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Easily six! Because you ask one simple question about a trusted mechanic, and suddenly three hundred forwarded good-morning stickers bury it.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, laughing warmly and gesturing expressively toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly with warm laughter: \"Easily six! Because you ask one simple question about a trusted mechanic, and suddenly three hundred forwarded good-morning stickers bury it.\""
+    },
+    {
+      "id": "S04",
+      "sceneNum": 4,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Every morning you wake up to four hundred unread messages, twenty voice notes, and a fierce debate about who makes better jollof.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, smiling animatedly and counting rapidly on her fingers as she speaks toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly with lively humor: \"Every morning you wake up to four hundred unread messages, twenty voice notes, and a fierce debate about who makes better jollof.\""
+    },
+    {
+      "id": "S05",
+      "sceneNum": 5,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Meanwhile you live in Houston, and half the chat is arguing from London, Toronto, or a completely different time zone.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, opening his palms with a relatable grin toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and conversationally: \"Meanwhile you live in Houston, and half the chat is arguing from London, Toronto, or a completely different time zone.\""
+    },
+    {
+      "id": "S06",
+      "sceneNum": 6,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Yes! So you give up scrolling, mute the notifications forever, and end up feeling disconnected even inside a huge group.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, nodding knowingly and gesturing softly with both hands toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"Yes! So you give up scrolling, mute the notifications forever, and end up feeling disconnected even inside a huge group.\""
+    },
+    {
+      "id": "S07",
+      "sceneNum": 7,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "That exact chaos is why we designed Dual-Geography Community Chats inside Diaspora Nearby. Every room matches your exact corridor.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, leaning slightly forward with calm confidence and gesturing cleanly toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and confidently: \"That exact chaos is why we designed Dual-Geography Community Chats inside Diaspora Nearby. Every room matches your exact corridor.\""
+    },
+    {
+      "id": "S08",
+      "sceneNum": 8,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Explain what a corridor chat looks like for someone opening the app for the very first time today.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, leaning forward attentively with a curious smile and open hand gesture toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and curiously: \"Explain what a corridor chat looks like for someone opening the app for the very first time today.\""
+    },
+    {
+      "id": "S09",
+      "sceneNum": 9,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Think Tanzanians in Houston, Kenyans in Dallas, or Nigerians in London. Your home country and your host city meet in one room.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling warmly and counting examples gently with his hands toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and warmly: \"Think Tanzanians in Houston, Kenyans in Dallas, or Nigerians in London. Your home country and your host city meet in one room.\""
+    },
+    {
+      "id": "S10",
+      "sceneNum": 10,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "So you do not need an invite link from a cousin or a secret Facebook group just to find your own local room.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, smiling brightly and gesturing naturally with both hands toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and warmly: \"So you do not need an invite link from a cousin or a secret Facebook group just to find your own local room.\""
+    },
+    {
+      "id": "S11",
+      "sceneNum": 11,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Zero gatekeeping. Because your Dual Geographic Identity already carries both places, the right community chat is waiting the moment you arrive.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, nodding steadily and speaking sincerely with calm open hand gestures toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and sincerely: \"Zero gatekeeping. Because your Dual Geographic Identity already carries both places, the right community chat is waiting the moment you arrive.\""
+    },
+    {
+      "id": "S12",
+      "sceneNum": 12,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "And when you travel to Atlanta or Dubai for work, you can also check into that city's corridor chat while passing through.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, gesturing smoothly with a bright engaged smile toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and smoothly: \"And when you travel to Atlanta or Dubai for work, you can also check into that city's corridor chat while passing through.\""
+    },
+    {
+      "id": "S13",
+      "sceneNum": 13,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Here is how it changes daily life. Ask where to buy fresh cassava leaves or find a braider, and local neighbors answer fast.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling enthusiastically and gesturing naturally with his hands toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and enthusiastically: \"Here is how it changes daily life. Ask where to buy fresh cassava leaves or find a braider, and local neighbors answer fast.\""
+    },
+    {
+      "id": "S14",
+      "sceneNum": 14,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Because everyone inside that chat actually lives in your city right now, knows your culture, and understands the exact question you are asking.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, nodding emphatically and gesturing warmly with open palms toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and warmly: \"Because everyone inside that chat actually lives in your city right now, knows your culture, and understands the exact question you are asking.\""
+    },
+    {
+      "id": "S15",
+      "sceneNum": 15,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And those local chats connect straight into Community Events, so weekend meetups, independence picnics, and cultural nights never slip past you.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, speaking warmly and emphasizing points naturally with his hands toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and warmly: \"And those local chats connect straight into Community Events, so weekend meetups, independence picnics, and cultural nights never slip past you.\""
+    },
+    {
+      "id": "S16",
+      "sceneNum": 16,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Plus you can listen to Home Country Live Radio Broadcasts while cooking dinner or sharing favorite songs from back home in chat.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, smiling warmly and swaying slightly with gentle hand gestures toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"Plus you can listen to Home Country Live Radio Broadcasts while cooking dinner or sharing favorite songs from back home in chat.\""
+    },
+    {
+      "id": "S17",
+      "sceneNum": 17,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "It feels like a calm neighborhood table instead of a noisy megaphone. Real people, real local answers, and lasting friendships nearby.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling warmly and bringing his hands together calmly as he speaks toward camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and steadily: \"It feels like a calm neighborhood table instead of a noisy megaphone. Real people, real local answers, and lasting friendships nearby.\""
+    },
+    {
+      "id": "S18",
+      "sceneNum": 18,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "That is the difference between drowning in random forwards and actually building trusted community with people who share your roots.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, nodding thoughtfully with a warm inspiring smile toward camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"That is the difference between drowning in random forwards and actually building trusted community with people who share your roots.\""
+    },
+    {
+      "id": "S19",
+      "sceneNum": 19,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Everything on Diaspora Nearby is built to discover and connect with people from your home country nearby and across the world.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, looking directly into the camera with relaxed confidence and calm open hand gestures. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly, steadily, and warmly: \"Everything on Diaspora Nearby is built to discover and connect with people from your home country nearby and across the world.\""
+    },
+    {
+      "id": "S20",
+      "sceneNum": 20,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Whether you live permanently in a city or just arrived for a quick work trip, your corridor community welcomes you immediately.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, looking toward the camera with a glowing warm smile and graceful hand gestures. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"Whether you live permanently in a city or just arrived for a quick work trip, your corridor community welcomes you immediately.\""
+    },
+    {
+      "id": "S21",
+      "sceneNum": 21,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "No more scrolling past hundreds of off-topic posts just to ask one neighborhood question. Your exact corridor is already active.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, nodding encouragingly toward the camera with an approachable smile. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says warmly and clearly: \"No more scrolling past hundreds of off-topic posts just to ask one neighborhood question. Your exact corridor is already active.\""
+    },
+    {
+      "id": "S22",
+      "sceneNum": 22,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Tell us which corridor chat we should shout out next. Drop your home flag and host city in the comments right now.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids and bare ears wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, looking directly into the camera with a cheerful smile and inviting open hand gestures. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says brightly and clearly: \"Tell us which corridor chat we should shout out next. Drop your home flag and host city in the comments right now.\""
+    },
+    {
+      "id": "S23",
+      "sceneNum": 23,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And send this clip to the friend who permanently muted every giant diaspora group chat on their phone this morning.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; he is completely alone in frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, chuckling warmly and gesturing toward the camera. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly with warm humor: \"And send this clip to the friend who permanently muted every giant diaspora group chat on their phone this morning.\""
+    },
+    {
+      "id": "S24",
+      "sceneNum": 24,
+      "host": "wide",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "3_wide_two_hosts_look5.png",
+      "dialogue": "Find your corridor chat today. Download Diaspora Nearby free at diasporanearby.com and meet your people.",
+      "prompt": "Warm cinematic podcast studio medium wide two-shot anchored strictly to the starting frame — on the left a bald Black man with a clean bare face and bare ears in an olive green collared overshirt over a white crewneck tee looks warmly into the camera and speaks clearly with calm steady hand gestures, on the right a Black woman with dark box braids and bare ears in a tan knit sweater smiles warmly and nods calmly without raising her hands — everything resting on the wooden studio table stays completely still and untouched. Static locked camera, natural warm studio lighting, clean crisp studio audio, zero background music. The man on the left says clearly and warmly: \"Find your corridor chat today. Download Diaspora Nearby free at diasporanearby.com and meet your people.\""
+    }
+  ]
+}

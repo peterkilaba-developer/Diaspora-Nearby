@@ -176,3 +176,16 @@ log.txt
 .outreach-profile/
 scripts/.outreach-state.json
 scripts/outreach-extracted-*.json
+
+# Local AI video & podcast studio intermediate work / large podcast renders
+scripts/video-studio/.work/
+scripts/video-studio/.podcast_work/
+scripts/video-studio/podcasts/
+scripts/video-studio/flow_upload_pack/
+scripts/video-studio/studio_assets/
+scripts/video-studio/local_seed_vc/
+scripts/video-studio/local_lip_sync/
+scripts/video-studio/motion_library/
+scripts/video-studio/episodes/*_raw/
+landing/video/podcasts/
+landing/video/reels/

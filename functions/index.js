@@ -227,13 +227,14 @@ exports.executeAiAgentAction = require("./lib/ai_agent").executeAiAgentAction;
 exports.converseAiAgentVoice = require("./lib/ai_agent").converseAiAgentVoice;
 exports.submitWebRollCallLead = outreachBot.submitWebRollCallLead;
 
-// YouTube Automation (1)
+// YouTube Automation (2)
 const youtube = require("./lib/youtube_automation");
 const { functions } = require("./lib/shared");
 exports.youtubeGenerateShortScript = functions.https.onCall(async (data, context) => {
   if (!context.auth) throw new functions.https.HttpsError("unauthenticated", "Authentication required.");
   return await youtube.generateYouTubeShortContent({ topic: data?.topic });
 });
+exports.youtubeOAuthCallback = youtube.youtubeOAuthCallback;
 
 
 
@@ -248,6 +249,19 @@ exports.onPeerBookingNotify = engagement.onPeerBookingNotify;
 exports.onEventNotify = engagement.onEventNotify;
 exports.eventReminderCron = engagement.eventReminderCron;
 exports.onGovernanceNotify = engagement.onGovernanceNotify;
+
+// Live GTM Mission Control & Founder Admin Monitor (2)
+const gtmDashboard = require("./lib/gtm_dashboard");
+exports.gtmDashboardData = gtmDashboard.gtmDashboardData;
+exports.gtmDashboardAction = gtmDashboard.gtmDashboardAction;
+
+// 24/7 Autonomous Growth, Engagement, Discovery Radar, Smart /go Redirect & 3x/Day Video Queue Crons (4)
+const growthEngine = require("./lib/growth_engine");
+exports.smartDownloadRedirect = growthEngine.smartDownloadRedirect;
+exports.viralPublishQueueCron = growthEngine.viralPublishQueueCron;
+exports.socialEngagementCron = growthEngine.socialEngagementCron;
+exports.diasporaDiscoveryRadarCron = growthEngine.diasporaDiscoveryRadarCron;
+
 exports.onDdiApplicationNotify = engagement.onDdiApplicationNotify;
 exports.onEmergencyClaimNotify = engagement.onEmergencyClaimNotify;
 exports.streakReminderCron = engagement.streakReminderCron;

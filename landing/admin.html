@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Diaspora Nearby — Unified Admin Control Center</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-0: #090b0a;
+      --bg-1: #111513;
+      --bg-2: #181d1a;
+      --bg-3: #202723;
+      --fg: #f3f6f4;
+      --fg-muted: #98a49e;
+      --sage: #6b9b7a;
+      --sage-bg: rgba(107, 155, 122, 0.15);
+      --orange: #e5933a;
+      --orange-bg: rgba(229, 147, 58, 0.15);
+      --wa: #25d366;
+      --wa-bg: rgba(37, 211, 102, 0.15);
+      --info: #60a5fa;
+      --info-bg: rgba(96, 165, 250, 0.15);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.15);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      border: none;
+      outline: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-0);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--sage);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--fg);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(243, 246, 244, 0.38);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 10, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa);
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(37, 211, 102, 0.7);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.12); text-decoration: none; }
+    .pill-btn:active { transform: scale(0.98); }
+    .pill-btn.primary { background: var(--sage); color: #06130b; }
+    .pill-btn.primary:hover { background: #7db18d; }
+    .pill-btn.wa { background: var(--wa); color: #04190c; }
+    .pill-btn.orange { background: var(--orange); color: #190e03; }
+    .pill-btn.info { background: var(--info-bg); color: #93c5fd; }
+    .pill-btn.danger { background: var(--danger-bg); color: var(--danger); }
+    .pill-btn.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+    .pill-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* App Layout: Sidebar + Main Content */
+    .app-frame {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 14px 64px;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-1);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg);
+    }
+
+    .nav-btn.active {
+      background: var(--sage-bg);
+      color: #b7e4c7;
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--fg);
+    }
+
+    .nav-pill.alert {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .section-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-view.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-1);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, rgba(107, 155, 122, 0.18), rgba(229, 147, 58, 0.11));
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .banner h1 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .banner p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--fg-muted);
+      line-height: 1.45;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--orange));
+      transition: width 0.35s ease;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .command-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .cmd-tile {
+      background: var(--bg-2);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cmd-tile h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+    .cmd-tile p { margin: 0; font-size: 12px; color: var(--fg-muted); line-height: 1.45; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--fg);
+    }
+
+    .badge.sage { background: var(--sage-bg); color: #9fd3b0; }
+    .badge.orange { background: var(--orange-bg); color: #f7ba74; }
+    .badge.wa { background: var(--wa-bg); color: #6ee79d; }
+    .badge.info { background: var(--info-bg); color: #93c5fd; }
+    .badge.danger { background: var(--danger-bg); color: #fca5a5; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--sage-bg);
+      color: #b7e4c7;
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .list-stack.tall {
+      max-height: 620px;
+    }
+
+    .list-row {
+      background: var(--bg-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .list-row-col {
+      background: var(--bg-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .muted {
+      color: var(--fg-muted);
+      font-size: 12px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 136px;
+      padding-top: 16px;
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .bar-num { font-size: 11px; color: var(--fg-muted); font-weight: 600; }
+    .bar-fill { width: 100%; max-width: 28px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--sage), rgba(107, 155, 122, 0.35)); min-height: 4px; }
+    .bar-day { font-size: 10px; color: var(--fg-muted); white-space: nowrap; }
+
+    .copy-box {
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--fg);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .input-wrap input {
+      padding-right: 44px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: var(--fg-muted);
+      padding: 6px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-btn:hover { color: var(--fg); background: rgba(255, 255, 255, 0.08); }
+
+    /* Strictly Borderless Blurred Modals (Max 8px Horizontal Margin per AGENTS.md) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 10, 8, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 8px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-2);
+      border-radius: 20px;
+      width: calc(100vw - 16px);
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 150;
+      background: var(--bg-3);
+      color: var(--fg);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    @media (max-width: 920px) {
+      .app-frame {
+        grid-template-columns: 1fr;
+        padding: 10px 8px 64px;
+      }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 6px;
+      }
+      .nav-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .kpi-value { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="icons/Icon-192.png" alt="Diaspora Nearby" onerror="this.src='favicon.png'">
+        <div>
+          <div class="brand-title">Diaspora Nearby · Unified Admin</div>
+          <div class="brand-sub">
+            <span class="live-dot"></span>
+            <span id="last-updated">Locked — Sign in to connect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-btn" id="btn-security" type="button">
+          <i data-lucide="key-round" style="width:14px;height:14px"></i>
+          <span>Change Passkey</span>
+        </button>
+        <button class="pill-btn" id="btn-auto-refresh" type="button">
+          <i data-lucide="activity" style="width:14px;height:14px"></i>
+          <span id="auto-refresh-label">Auto: 30s</span>
+        </button>
+        <button class="pill-btn primary" id="btn-refresh" type="button">
+          <i data-lucide="refresh-cw" style="width:14px;height:14px"></i>
+          <span>Refresh</span>
+        </button>
+        <button class="pill-btn danger" id="btn-logout" type="button" title="Lock Admin">
+          <i data-lucide="lock" style="width:14px;height:14px"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified App Shell -->
+  <div class="app-frame" id="dashboard-main" style="display:none;">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar-nav">
+      <button class="nav-btn active" data-section="overview" type="button">
+        <span class="nav-btn-left"><i data-lucide="layout-dashboard" style="width:16px;height:16px"></i> Overview</span>
+      </button>
+      <button class="nav-btn" data-section="users" type="button">
+        <span class="nav-btn-left"><i data-lucide="users" style="width:16px;height:16px"></i> Users</span>
+        <span class="nav-pill" id="nav-count-users">0</span>
+      </button>
+      <button class="nav-btn" data-section="communities" type="button">
+        <span class="nav-btn-left"><i data-lucide="building-2" style="width:16px;height:16px"></i> Communities</span>
+        <span class="nav-pill" id="nav-count-communities">0</span>
+      </button>
+      <button class="nav-btn" data-section="moderation" type="button">
+        <span class="nav-btn-left"><i data-lucide="shield-alert" style="width:16px;height:16px"></i> Moderation &amp; Inbox</span>
+        <span class="nav-pill" id="nav-count-mod">0</span>
+      </button>
+      <button class="nav-btn" data-section="marketplace" type="button">
+        <span class="nav-btn-left"><i data-lucide="store" style="width:16px;height:16px"></i> Marketplace</span>
+        <span class="nav-pill" id="nav-count-listings">0</span>
+      </button>
+      <button class="nav-btn" data-section="economy" type="button">
+        <span class="nav-btn-left"><i data-lucide="coins" style="width:16px;height:16px"></i> Economy &amp; Trust</span>
+      </button>
+      <button class="nav-btn" data-section="growth" type="button">
+        <span class="nav-btn-left"><i data-lucide="rocket" style="width:16px;height:16px"></i> Growth, Media &amp; Radar</span>
+        <span class="nav-pill" id="nav-count-growth">0</span>
+      </button>
+    </aside>
+
+    <!-- Main Section Container -->
+    <main class="main-area">
+      <!-- ════════════ 1. OVERVIEW ════════════ -->
+      <section class="section-view active" id="sec-overview">
+        <div class="banner">
+          <div>
+            <h1>Diaspora Nearby — Complete Platform Operations &amp; Growth</h1>
+            <p>One unified control center for users, communities, chamber leadership, moderation, marketplace, DSP economy, 3x/day AI media, and 24/7 engagement.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a id="live-city-link" href="https://diasporanearby.com/invite?city=Houston&from=Tanzania" target="_blank" rel="noopener" class="pill-btn">
+              <i data-lucide="external-link" style="width:14px;height:14px"></i> Live Invite Page
+            </a>
+            <button class="pill-btn wa" id="btn-open-kit" type="button">
+              <i data-lucide="copy" style="width:14px;height:14px"></i> FB &amp; WA Roll-Call Kit
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label"><span>Registered Users</span><i data-lucide="users" style="width:15px;height:15px;color:var(--sage)"></i></div>
+            <div class="kpi-value" id="kpi-total-users">—</div>
+            <div class="kpi-sub" id="kpi-profiles-sub">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Signups (24h / 7d)</span><i data-lucide="trending-up" style="width:15px;height:15px;color:var(--wa)"></i></div>
+            <div class="kpi-value" id="kpi-new-signups">—</div>
+            <div class="kpi-sub" id="kpi-signups-30d">Last 30d: —</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Communities &amp; Chambers</span><i data-lucide="building-2" style="width:15px;height:15px;color:var(--info)"></i></div>
+            <div class="kpi-value" id="kpi-communities">—</div>
+            <div class="kpi-sub" id="kpi-communities-sub">Events: — · Chats: —</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Moderation Queue</span><i data-lucide="shield-alert" style="width:15px;height:15px;color:var(--danger)"></i></div>
+            <div class="kpi-value" id="kpi-mod-open">—</div>
+            <div class="kpi-sub" id="kpi-mod-sub">Reports: 0 · Leadership: 0</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Listings &amp; Hosting</span><i data-lucide="store" style="width:15px;height:15px;color:var(--orange)"></i></div>
+            <div class="kpi-value" id="kpi-listings">—</div>
+            <div class="kpi-sub">Marketplace · Peer · Real Estate</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>DSP Economy &amp; Wallets</span><i data-lucide="coins" style="width:15px;height:15px;color:var(--sage)"></i></div>
+            <div class="kpi-value" id="kpi-dsp">—</div>
+            <div class="kpi-sub" id="kpi-wallets-sub">Smart Wallets: —</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Social, Reels &amp; Podcasts</span><i data-lucide="film" style="width:15px;height:15px;color:var(--orange)"></i></div>
+            <div class="kpi-value" id="kpi-social-total">—</div>
+            <div class="kpi-sub" id="kpi-social-breakdown">YT · FB · IG · LI</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span id="kpi-beachhead-title">Beachhead Density</span><i data-lucide="target" style="width:15px;height:15px;color:var(--wa)"></i></div>
+            <div class="kpi-value" id="kpi-beachhead-count">—</div>
+            <div class="progress-track"><div class="progress-fill" id="kpi-beachhead-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="bar-chart-3" style="width:16px;height:16px;color:var(--sage)"></i> 14-Day Signup Velocity</h2>
+              <span class="badge">Live Firebase Auth</span>
+            </div>
+            <div class="chart-bars" id="signup-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="globe-2" style="width:16px;height:16px;color:var(--orange)"></i> Local Density — Corridors &amp; Cities</h2>
+              <button class="pill-btn sm" id="btn-beachhead" type="button"><span id="beachhead-pill-label">Target: Tanzania → Houston</span></button>
+            </div>
+            <div class="tabs" id="density-tabs">
+              <button class="tab-btn active" data-density="corridors" type="button">Home → Host</button>
+              <button class="tab-btn" data-density="cities" type="button">Host Cities</button>
+              <button class="tab-btn" data-density="countries" type="button">Home Countries</button>
+            </div>
+            <div class="list-stack" id="density-list" style="max-height:240px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="clock" style="width:16px;height:16px;color:var(--info)"></i> Recent Platform &amp; Automation Activity</h2>
+            <button class="pill-btn sm" id="cmd-log-activity-ov" type="button">+ Log Entry</button>
+          </div>
+          <div class="list-stack" id="overview-activity-list"></div>
+        </div>
+      </section>
+
+      <!-- ════════════ 2. USERS DIRECTORY ════════════ -->
+      <section class="section-view" id="sec-users">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="users" style="width:16px;height:16px;color:var(--sage)"></i> User Directory &amp; Account Controls</h2>
+            <span class="badge sage" id="users-summary-badge">0 users</span>
+          </div>
+          <div class="toolbar-row">
+            <input id="user-search-input" placeholder="Search by name, city, home country, email, or UID..." style="max-width:380px;">
+            <div class="tabs" id="user-filter-tabs" style="margin-bottom:0;">
+              <button class="tab-btn active" data-ufilter="all" type="button">All</button>
+              <button class="tab-btn" data-ufilter="complete" type="button">Profile Ready</button>
+              <button class="tab-btn" data-ufilter="incomplete" type="button">OTP Only</button>
+              <button class="tab-btn" data-ufilter="disabled" type="button">Suspended</button>
+              <button class="tab-btn" data-ufilter="admin" type="button">Admins</button>
+            </div>
+          </div>
+          <div class="list-stack tall" id="users-directory-list"></div>
+        </div>
+      </section>
+
+      <!-- ════════════ 3. COMMUNITIES, CHAMBERS & EVENTS ════════════ -->
+      <section class="section-view" id="sec-communities">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="award" style="width:16px;height:16px;color:var(--orange)"></i> Chamber Leadership Requests (1-Click Approve / Decline)</h2>
+            <span class="badge orange" id="leadership-badge">0 pending</span>
+          </div>
+          <div class="list-stack" id="leadership-list"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="landmark" style="width:16px;height:16px;color:var(--sage)"></i> Corridor Chambers</h2>
+            </div>
+            <div class="list-stack" id="chambers-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="users-round" style="width:16px;height:16px;color:var(--info)"></i> Communities</h2>
+            </div>
+            <div class="list-stack" id="communities-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="calendar" style="width:16px;height:16px;color:var(--wa)"></i> Upcoming &amp; Recent Events</h2>
+          </div>
+          <div class="list-stack" id="events-list"></div>
+        </div>
+      </section>
+
+      <!-- ════════════ 4. MODERATION & INBOX ════════════ -->
+      <section class="section-view" id="sec-moderation">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="flag" style="width:16px;height:16px;color:var(--danger)"></i> Abuse &amp; Safety Reports</h2>
+            </div>
+            <div class="list-stack" id="reports-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="message-square" style="width:16px;height:16px;color:var(--info)"></i> User Feedback &amp; Founder 1-on-1 Requests</h2>
+            </div>
+            <div class="list-stack" id="feedback-list"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="smartphone" style="width:16px;height:16px;color:var(--sage)"></i> App Feature Requests &amp; Beta Testers</h2>
+            </div>
+            <div class="list-stack" id="testers-requests-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="heart-handshake" style="width:16px;height:16px;color:var(--orange)"></i> Emergency Fund &amp; Treasury Interest</h2>
+            </div>
+            <div class="list-stack" id="interest-leads-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ 5. MARKETPLACE & HOSTING ════════════ -->
+      <section class="section-view" id="sec-marketplace">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="store" style="width:16px;height:16px;color:var(--orange)"></i> Marketplace, Peer Hosting &amp; Real Estate Listings</h2>
+            <div class="tabs" id="listing-filter-tabs" style="margin-bottom:0;">
+              <button class="tab-btn active" data-lfilter="all" type="button">All</button>
+              <button class="tab-btn" data-lfilter="Marketplace" type="button">Marketplace</button>
+              <button class="tab-btn" data-lfilter="Peer / Hosting" type="button">Peer / Hosting</button>
+              <button class="tab-btn" data-lfilter="Real Estate" type="button">Real Estate</button>
+              <button class="tab-btn" data-lfilter="reported" type="button">Reported</button>
+            </div>
+          </div>
+          <div class="list-stack tall" id="listings-list"></div>
+        </div>
+      </section>
+
+      <!-- ════════════ 6. ECONOMY, GOVERNANCE & TRUST ════════════ -->
+      <section class="section-view" id="sec-economy">
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label"><span>Total DSP Points Issued</span><i data-lucide="coins" style="width:15px;height:15px;color:var(--orange)"></i></div>
+            <div class="kpi-value" id="eco-dsp">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Smart Wallets Deployed</span><i data-lucide="wallet" style="width:15px;height:15px;color:var(--sage)"></i></div>
+            <div class="kpi-value" id="eco-wallets">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>QR Handshakes (PoH)</span><i data-lucide="qr-code" style="width:15px;height:15px;color:var(--wa)"></i></div>
+            <div class="kpi-value" id="eco-qr">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label"><span>Proximity Matches Logged</span><i data-lucide="radar" style="width:15px;height:15px;color:var(--info)"></i></div>
+            <div class="kpi-value" id="eco-prox">—</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="trophy" style="width:16px;height:16px;color:var(--orange)"></i> Top DSP Point Holders</h2>
+            </div>
+            <div class="list-stack" id="eco-leaders-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="receipt" style="width:16px;height:16px;color:var(--sage)"></i> Recent DSP Ledger Transactions</h2>
+            </div>
+            <div class="list-stack" id="eco-tx-list"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="vote" style="width:16px;height:16px;color:var(--info)"></i> Governance Proposals</h2>
+            </div>
+            <div class="list-stack" id="eco-gov-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <h2 class="section-title"><i data-lucide="arrow-left-right" style="width:16px;height:16px;color:var(--wa)"></i> Peer Transfer Requests</h2>
+            </div>
+            <div class="list-stack" id="eco-transfers-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════ 7. GROWTH, MEDIA & DISCOVERY RADAR ════════════ -->
+      <section class="section-view" id="sec-growth">
+        <!-- Automation Controls -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="zap" style="width:16px;height:16px;color:var(--orange)"></i> 24/7 Growth &amp; Media Controls</h2>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge wa" id="schedule-status-badge">3x/Day Schedule: ON</span>
+              <button class="pill-btn sm" id="cmd-toggle-schedule" type="button">Pause / Resume Schedule</button>
+            </div>
+          </div>
+          <div class="command-grid">
+            <div class="cmd-tile">
+              <div>
+                <h3>Publish Nearby Discovery Post</h3>
+                <p>Broadcast a fresh nearby-discovery post across configured social channels.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-direction:column;">
+                <select id="broadcast-corridor" style="padding:8px 10px;font-size:12px;">
+                  <option value="tz_abroad">Tanzanians Abroad (Kiswahili)</option>
+                  <option value="expat_in_tz">Expats in Tanzania (English)</option>
+                  <option value="global">Global Diaspora (English)</option>
+                </select>
+                <button class="pill-btn primary" id="cmd-broadcast" type="button" style="width:100%;justify-content:center;">Publish Now</button>
+              </div>
+            </div>
+
+            <div class="cmd-tile">
+              <div>
+                <h3>24/7 Engagement Sweep</h3>
+                <p>Auto-reply to new comments on Facebook Page, Instagram Reels (@diasporanearby) &amp; YouTube.</p>
+              </div>
+              <button class="pill-btn info" id="cmd-poll-fb" type="button" style="width:100%;justify-content:center;">Sweep FB · IG · YT Now</button>
+            </div>
+
+            <div class="cmd-tile">
+              <div>
+                <h3>Scour Diaspora Radar</h3>
+                <p>Scan YouTube for fresh Kenyan, Nigerian &amp; African diaspora discussions and draft warm replies.</p>
+              </div>
+              <button class="pill-btn wa" id="cmd-run-radar" type="button" style="width:100%;justify-content:center;">Scour Discussions Now</button>
+            </div>
+
+            <div class="cmd-tile">
+              <div>
+                <h3>Publish Next Queued Video</h3>
+                <p>Drop the next scheduled funny/informative video straight to FB Page, IG Reels &amp; YouTube.</p>
+              </div>
+              <button class="pill-btn orange" id="cmd-publish-queue" type="button" style="width:100%;justify-content:center;">Fire Next Queue Slot</button>
+            </div>
+
+            <div class="cmd-tile">
+              <div>
+                <h3>Generate Viral Video Script</h3>
+                <p>Generate a 15–30s vertical hook, spoken script &amp; visual beats for your beachhead city.</p>
+              </div>
+              <button class="pill-btn" id="cmd-viral-video" type="button" style="width:100%;justify-content:center;">Generate Script</button>
+            </div>
+
+            <div class="cmd-tile">
+              <div>
+                <h3>Log Campaign / Group Action</h3>
+                <p>Record an Admin outreach DM, meetup, or group activity into the live timeline.</p>
+              </div>
+              <button class="pill-btn" id="cmd-log-activity" type="button" style="width:100%;justify-content:center;">Add Campaign Entry</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart /go Install Attribution Card (Strictly Borderless) -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="smartphone" style="width:16px;height:16px;color:var(--sage)"></i> Smart <code>/go</code> App Download Attribution (Play Store · TestFlight · Web)</h2>
+            <span class="badge sage" id="go-clicks-total">0 clicks</span>
+          </div>
+          <div class="kpi-grid" style="margin-bottom:14px;">
+            <div class="cmd-tile" style="padding:12px 14px;">
+              <div class="kpi-label" style="margin-bottom:4px;">Android (Google Play)</div>
+              <div class="kpi-value" id="go-clicks-android">0</div>
+            </div>
+            <div class="cmd-tile" style="padding:12px 14px;">
+              <div class="kpi-label" style="margin-bottom:4px;">iPhone (TestFlight)</div>
+              <div class="kpi-value" id="go-clicks-ios">0</div>
+            </div>
+            <div class="cmd-tile" style="padding:12px 14px;">
+              <div class="kpi-label" style="margin-bottom:4px;">Desktop / Web</div>
+              <div class="kpi-value" id="go-clicks-web">0</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="pill-btn sm" type="button" onclick="copyText('https://diasporanearby.com/go?src=yt')">Copy YouTube Link</button>
+            <button class="pill-btn sm" type="button" onclick="copyText('https://diasporanearby.com/go?src=ig')">Copy Instagram Link</button>
+            <button class="pill-btn sm" type="button" onclick="copyText('https://diasporanearby.com/go?src=fb')">Copy Facebook Link</button>
+            <button class="pill-btn sm" type="button" onclick="copyText('https://diasporanearby.com/go?src=tt')">Copy TikTok Link</button>
+          </div>
+          <div class="list-stack" id="go-sources-list"></div>
+        </div>
+
+        <!-- Discovery Radar, Queue, Podcasts, Leads & Social Tabs -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="radar" style="width:16px;height:16px;color:var(--wa)"></i> Growth Feeds &amp; Media Pipeline</h2>
+            <div class="tabs" id="growth-tabs" style="margin-bottom:0;">
+              <button class="tab-btn active" data-gtab="radar" type="button">Discovery Radar &amp; Inbox</button>
+              <button class="tab-btn" data-gtab="queue" type="button">3x/Day Queue &amp; Podcasts</button>
+              <button class="tab-btn" data-gtab="leads" type="button">WA &amp; FB Leads</button>
+              <button class="tab-btn" data-gtab="social" type="button">Published Social Feed</button>
+            </div>
+          </div>
+
+          <div id="gtab-radar" class="sub-panel active">
+            <div class="grid-2">
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">Diaspora Discovery Radar (Trending Discussions + Warm Replies)</div>
+                <div class="list-stack" id="radar-list"></div>
+              </div>
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">24/7 Engagement Inbox (IG Reels &amp; YouTube Comments)</div>
+                <div class="list-stack" id="engagement-inbox-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="gtab-queue" class="sub-panel">
+            <div class="grid-2">
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">3x/Day Scheduled Video Queue (9:00 AM · 1:30 PM · 6:30 PM CT)</div>
+                <div class="list-stack" id="video-queue-list"></div>
+              </div>
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">Long-Form YouTube Video Podcasts (Tue &amp; Fri · 16:9 Studio)</div>
+                <div class="list-stack" id="podcasts-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="gtab-leads" class="sub-panel">
+            <div class="grid-2">
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">WhatsApp &amp; Web Roll-Call Leads</div>
+                <div class="list-stack" id="leads-list"></div>
+              </div>
+              <div>
+                <div class="muted" style="font-weight:700;margin-bottom:8px;">Facebook Comment-to-DM Auto-Replies</div>
+                <div class="list-stack" id="fb-replies-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="gtab-social" class="sub-panel">
+            <div class="list-stack" id="social-list"></div>
+          </div>
+        </div>
+
+        <!-- Viral Video Studio Gallery -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title"><i data-lucide="film" style="width:16px;height:16px;color:var(--orange)"></i> Produced AI Viral Reels &amp; Podcast Clips</h2>
+            <span class="badge orange">Veo 3.1 · Wan 2.2 · Gemini TTS · Lyria 3</span>
+          </div>
+          <div class="command-grid">
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/podcast-ep1-clip-1-funny.mp4" type="video/mp4">
+              </video>
+              <div><h3>6-Min Podcast Ep.1 Clip #1 (Real Studio)</h3><p>Real Peter Swai &amp; Amara · Moving Look #5 Studio · Local Seed-VC Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/podcast-ep1-clip-1-funny.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/podcast-ep1-clip-2-informative.mp4" type="video/mp4">
+              </video>
+              <div><h3>6-Min Podcast Ep.1 Clip #2 (Real Studio)</h3><p>My Tanzanian Neighbor Was 3 Blocks Away · Real Studio Video &amp; Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/podcast-ep1-clip-2-informative.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/podcast-ep1-clip-3-rollcall.mp4" type="video/mp4">
+              </video>
+              <div><h3>6-Min Podcast Ep.1 Clip #3 (Real Studio)</h3><p>Why Nearby Community Helps You Thrive Abroad · Real Studio Video &amp; Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/podcast-ep1-clip-3-rollcall.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/viral-5-veo3-find-your-people.mp4" type="video/mp4">
+              </video>
+              <div><h3>Veo 3.1 Full-Motion POV</h3><p>Google Flow Veo 3.1 · Grocery &amp; Café scenes · Live on YT/FB/IG/TikTok.</p></div>
+              <a class="pill-btn primary" href="video/reels/viral-5-veo3-find-your-people.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/viral-6-wan22-full-motion.mp4" type="video/mp4">
+              </video>
+              <div><h3>Wan 2.2 Pure Full-Motion</h3><p>4/4 open-source Wan 2.2 scenes · Never Start From Zero.</p></div>
+              <a class="pill-btn primary" href="video/reels/viral-6-wan22-full-motion.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/remake-1-grocery-home-language.mp4" type="video/mp4">
+              </video>
+              <div><h3>Grocery Home Language (Real Voice)</h3><p>100% Full-Motion Veo 3.1 · Peter Swai Real Voice · QA Passed.</p></div>
+              <a class="pill-btn primary" href="video/reels/remake-1-grocery-home-language.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/remake-2-whatsapp-group-chaos.mp4" type="video/mp4">
+              </video>
+              <div><h3>WhatsApp Chaos (Real Voice)</h3><p>100% Full-Motion Wan 2.2 · Peter Swai Real Voice · QA Passed.</p></div>
+              <a class="pill-btn primary" href="video/reels/remake-2-whatsapp-group-chaos.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/remake-3-never-start-from-zero.mp4" type="video/mp4">
+              </video>
+              <div><h3>Never Start From Zero (Real Voice)</h3><p>100% Full-Motion Wan 2.2 · Peter Swai Real Voice · QA Passed.</p></div>
+              <a class="pill-btn primary" href="video/reels/remake-3-never-start-from-zero.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/remake-4-neighbor-3-blocks-away.mp4" type="video/mp4">
+              </video>
+              <div><h3>3 Blocks From Home (Real Voice)</h3><p>100% Full-Motion Veo 3.1 + Wan 2.2 · Peter Swai Real Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/remake-4-neighbor-3-blocks-away.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/veo3-podcast-ep1-short-1-funny.mp4" type="video/mp4">
+              </video>
+              <div><h3>Podcast Ep.1 Short (Real Hosts)</h3><p>Real Peter Swai &amp; Amara · Veo 3.1 Studio · Local Seed-VC Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/veo3-podcast-ep1-short-1-funny.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+            <div class="cmd-tile">
+              <video controls playsinline preload="metadata" style="width:100%;aspect-ratio:9/16;max-height:280px;border-radius:12px;background:#000;object-fit:cover;">
+                <source src="video/reels/veo3-podcast-ep1-short-2-informative.mp4" type="video/mp4">
+              </video>
+              <div><h3>Podcast Ep.1 Short #2 (Real Hosts)</h3><p>Real Peter Swai &amp; Amara · Veo 3.1 Studio · Local Seed-VC Voice.</p></div>
+              <a class="pill-btn primary" href="video/reels/veo3-podcast-ep1-short-2-informative.mp4" download style="width:100%;justify-content:center;">Download MP4</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Gate Modal (Strictly Borderless + Blurred Backdrop + <= 8px Mobile Margin) -->
+  <div class="modal-backdrop open" id="auth-modal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="icons/Icon-192.png" alt="Diaspora Nearby" style="width:46px;height:46px;border-radius:12px;" onerror="this.src='favicon.png'">
+        <div>
+          <h2 style="margin:0;font-size:19px;">Diaspora Nearby Admin</h2>
+          <div class="muted">Sign in with your Founder Admin Passkey to manage the entire platform.</div>
+        </div>
+      </div>
+      <div class="input-wrap">
+        <input type="password" id="auth-key-input" placeholder="Paste Founder Admin Passkey..." autocomplete="current-password">
+        <button class="eye-btn" id="btn-toggle-eye" type="button" title="Show/Hide Passkey">
+          <i data-lucide="eye" style="width:16px;height:16px"></i>
+        </button>
+      </div>
+      <div id="auth-error" class="muted" style="color:var(--danger);display:none;"></div>
+      <button class="pill-btn primary" id="btn-unlock" type="button" style="width:100%;justify-content:center;padding:13px;font-size:14px;">
+        <i data-lucide="unlock" style="width:16px;height:16px"></i>
+        <span>Sign In to Unified Admin</span>
+      </button>
+      <div class="muted" style="line-height:1.45;">
+        Your passkey stays stored locally in this browser until you click Lock. Once signed in, you can set your own custom passphrase anytime via <strong>Change Passkey</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Passkey Modal -->
+  <div class="modal-backdrop" id="security-modal">
+    <div class="modal-card">
+      <div class="section-head" style="margin:0;">
+        <h2 style="margin:0;font-size:17px;">Change Founder Admin Passkey</h2>
+        <button class="pill-btn sm" data-close="security-modal" type="button">✕</button>
+      </div>
+      <div class="muted">Set your own memorable passphrase (at least 10 characters). Only its SHA-256 hash is stored in Firestore.</div>
+      <input type="password" id="input-new-passkey" placeholder="Enter new Admin Passkey (10+ chars)...">
+      <input type="password" id="input-confirm-passkey" placeholder="Confirm new Admin Passkey...">
+      <button class="pill-btn primary" id="btn-save-passkey" type="button" style="width:100%;justify-content:center;padding:12px;">Update Passkey</button>
+    </div>
+  </div>
+
+  <!-- Beachhead Config Modal -->
+  <div class="modal-backdrop" id="beachhead-modal">
+    <div class="modal-card">
+      <div class="section-head" style="margin:0;">
+        <h2 style="margin:0;font-size:17px;">Configure Beachhead City</h2>
+        <button class="pill-btn sm" data-close="beachhead-modal" type="button">✕</button>
+      </div>
+      <div><div class="muted" style="margin-bottom:6px;">Home Country</div><input id="input-beachhead-country" value="Tanzania"></div>
+      <div><div class="muted" style="margin-bottom:6px;">Beachhead Host City</div><input id="input-beachhead-city" value="Houston"></div>
+      <div><div class="muted" style="margin-bottom:6px;">Density Target</div><input id="input-beachhead-target" type="number" min="10" max="10000" value="100"></div>
+      <button class="pill-btn primary" id="btn-save-beachhead" type="button" style="width:100%;justify-content:center;padding:12px;">Save Beachhead Target</button>
+    </div>
+  </div>
+
+  <!-- Dynamic Action / User Detail / Push / Kit Modal -->
+  <div class="modal-backdrop" id="output-modal">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="section-head" style="margin:0;">
+        <h2 style="margin:0;font-size:17px;" id="output-modal-title">Details</h2>
+        <button class="pill-btn sm" data-close="output-modal" type="button">✕</button>
+      </div>
+      <div id="output-modal-body" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js?v=20261128b"></script>
+</body>
+</html>

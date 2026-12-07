@@ -1,0 +1,528 @@
+{
+  "season": 1,
+  "showTitle": "The Diaspora Nearby Podcast",
+  "officialSubtitle": "Discover and Connect with people from your home country nearby and across the world",
+  "hosts": {
+    "peter": "Peter Swai (Founder, Tanzania -> 5 US cities)",
+    "amara": "Amara (Co-host, warm East African / diaspora energy)"
+  },
+  "productionWorkflow": {
+    "cadence": "DAILY (7 days/week): Produce 1 complete native Veo 3.1 Look #5 full episode per day, publish 1 full episode daily at 10:00 AM CT across all social accounts, and cut 3 native 9:16 Podcast Shorts from each episode for daily 3x/day drops (9:00 AM, 1:30 PM, 6:30 PM CT).",
+    "videoEngine": "Google Flow Veo 3.1 Look #5 (16:9 Landscape, 720p, 8s, Veo 3.1 - Fast, 4-scene calm batches ~12s apart)",
+    "voiceEngine": "Local Seed-VC (peter_real_voice.wav + amara_real_voice.wav, 20-25 steps)",
+    "mastering": "assemble_veo3_podcast.cjs (integer settb=1/30 + asettb=1/48000, 1600 samples/frame, locked CFR 30/1, 0 PTS gaps)",
+    "disclosure": "Compliant native AI labels (YouTube containsSyntheticMedia: true, Instagram Add AI label, TikTok AI-generated content toggle)",
+    "featurePillars": [
+      "Nearby & Global Discovery (living nearby or passing through)",
+      "Dual Geographic Identity",
+      "Dual-Geography Community Chats",
+      "Home Country Live Radio Broadcasts",
+      "Community Events"
+    ]
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "scheduledPublishDate": "2026-11-29",
+      "scheduledSlot": "Sun 10:00 AM CT (Launch)",
+      "status": "published",
+      "featurePillar": "Nearby & Global Discovery",
+      "title": "The Diaspora Nearby Podcast Ep. 1: Unspoken Rules Abroad, WhatsApp Chaos & Finding Your People",
+      "theme": "Grocery store language moments, 500-person WhatsApp chaos, starting from zero across 5 US cities, and why Diaspora Nearby lets you discover and connect with people from your home country nearby and across the world.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Grocery Store Language Moments & Unspoken Rules"
+        },
+        {
+          "time": "00:48",
+          "label": "The 500-Person WhatsApp Vortex"
+        },
+        {
+          "time": "01:35",
+          "label": "Starting From Zero & Discovering a Neighbor 3 Blocks Away"
+        },
+        {
+          "time": "02:31",
+          "label": "Connecting With Your People Nearby & Across the World"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "500-Person Diaspora WhatsApp Groups Be Like... #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Discovering a Neighbor From Back Home 3 Blocks Away #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Houston, Dallas, Atlanta, or London — Drop Your Flag + City! #Shorts"
+        }
+      ],
+      "mp4Path": "c:/Projects/DiasporaNearby/scripts/video-studio/podcasts/veo3-podcast-ep1-full.mp4",
+      "socialMp4Path": "c:/Projects/DiasporaNearby/landing/video/podcasts/veo3-podcast-ep1-full.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pHuFze6YKoI",
+      "facebookUrl": "https://www.facebook.com/455143491012634/videos/1721826699656755/",
+      "instagramUrl": "https://www.instagram.com/reel/DgVnRkZytgP/",
+      "tiktokUrl": "https://www.tiktok.com/@peter_kilaba/video/7713684547140848909",
+      "linkedinUrl": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532893136306757632"
+    },
+    {
+      "episode": 2,
+      "scheduledPublishDate": "2026-11-30",
+      "scheduledSlot": "Mon 10:00 AM CT",
+      "status": "published",
+      "featurePillar": "Nearby & Global Discovery",
+      "title": "The Diaspora Nearby Podcast Ep. 2: First 90 Days in a New City Abroad — The Survival Kit Nobody Gives You",
+      "theme": "Landing in a new city with two suitcases: finding a barber or braider who knows your hair, trusted doctors & mechanics, authentic home food, and how Diaspora Nearby helps you discover and connect with people from your home country nearby and across the world from day one.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Two Suitcases & The Week-One Reality Check"
+        },
+        {
+          "time": "00:48",
+          "label": "The Great Barber & Braider Emergency Abroad"
+        },
+        {
+          "time": "01:35",
+          "label": "Trusted Doctors, Mechanics & Skipping Rookie Mistakes"
+        },
+        {
+          "time": "02:23",
+          "label": "Discover & Connect Nearby and Across the World"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Finding a Barber Who Knows Your Hair in a New City Abroad 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "First 90 Days in a New City Abroad: Don't Make This Mistake #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which City Was Hardest Your First 90 Days Abroad? Drop Flag + City! #Shorts"
+        }
+      ],
+      "mp4Path": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\veo3-podcast-ep2-full.mp4",
+      "thumbPath": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\ep2_thumb_1280x720.jpg",
+      "durationSec": 190.4,
+      "shortFiles": [
+        {
+          "vibe": "funny",
+          "title": "Finding a Barber Who Knows Your Hair in a New City Abroad 😂 #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep2-clip-1-funny.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep2-clip-1-funny.mp4"
+        },
+        {
+          "vibe": "informative",
+          "title": "First 90 Days in a New City Abroad: Don't Make This Mistake #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep2-clip-2-informative.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep2-clip-2-informative.mp4"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which City Was Hardest Your First 90 Days Abroad? Drop Flag + City! #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep2-clip-3-rollcall.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep2-clip-3-rollcall.mp4"
+        }
+      ],
+      "publishedAt": "2026-11-30T16:10:36.910Z",
+      "socialMp4Path": "c:\\Projects\\DiasporaNearby\\landing\\video\\podcasts\\veo3-podcast-ep2-full.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Br7SMrVjqMc",
+      "facebookUrl": "https://www.facebook.com/455143491012634/videos/2404076343752214/",
+      "instagramUrl": "https://www.instagram.com/reel/DgXzMOEhsQW/",
+      "tiktokUrl": "https://www.tiktok.com/@peter_kilaba/video/7714051924089212174",
+      "facebookPersonalUrl": "https://www.facebook.com/PeterKilabaSwai/posts/pfbid02um5AyNy32S8aK78ptPsEqn2ompudCKnVNLDmz9Y7dGGVRfz5RMTHWH6FymNKGRZBl"
+    },
+    {
+      "episode": 3,
+      "scheduledPublishDate": "2026-12-01",
+      "scheduledSlot": "Tue 10:00 AM CT",
+      "status": "published",
+      "featurePillar": "Dual Geographic Identity",
+      "title": "The Diaspora Nearby Podcast Ep. 3: Dual Geographic Identity — Carrying Your Home Roots & Host City Together",
+      "theme": "Living between two worlds: how Dual Geographic Identity on Diaspora Nearby lets you represent both your home country/hometown AND your current city — so compatriots recognize their exact roots wherever you are.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "When 'Where Are You From?' Always Needs Two Answers"
+        },
+        {
+          "time": "00:47",
+          "label": "Why Standard Social Apps Miss Your Real Roots"
+        },
+        {
+          "time": "01:35",
+          "label": "How Dual Geographic Identity Matches Home + Host City"
+        },
+        {
+          "time": "02:22",
+          "label": "Represent Both Your Flags Proudly Worldwide"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "When Someone Asks 'Where Are You From?' Abroad 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "What Dual Geographic Identity Means for Diaspora Worldwide #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Drop Your Dual Identity Below: Home Flag + Host City! #Shorts"
+        }
+      ],
+      "mp4Path": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\veo3-podcast-ep3-full.mp4",
+      "thumbPath": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\ep3_thumb_1280x720.jpg",
+      "durationSec": 190.4,
+      "shortFiles": [
+        {
+          "vibe": "funny",
+          "title": "When Someone Asks 'Where Are You From?' Abroad 😂 #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep3-clip-1-funny.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep3-clip-1-funny.mp4"
+        },
+        {
+          "vibe": "informative",
+          "title": "What Dual Geographic Identity Means for Diaspora Worldwide #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep3-clip-2-informative.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep3-clip-2-informative.mp4"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Drop Your Dual Identity Below: Home Flag + Host City! #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep3-clip-3-rollcall.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep3-clip-3-rollcall.mp4"
+        }
+      ],
+      "publishedAt": "2026-12-01T16:05:47.026Z",
+      "socialMp4Path": "c:\\Projects\\DiasporaNearby\\landing\\video\\podcasts\\veo3-podcast-ep3-full.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r5KR_LRQNxI",
+      "facebookUrl": "https://www.facebook.com/455143491012634/videos/1050882498055990/",
+      "instagramUrl": "https://www.instagram.com/reel/DgaXbTkhQpD/"
+    },
+    {
+      "episode": 4,
+      "scheduledPublishDate": "2026-12-02",
+      "scheduledSlot": "Wed 10:00 AM CT",
+      "status": "published",
+      "featurePillar": "Dual-Geography Community Chats",
+      "title": "The Diaspora Nearby Podcast Ep. 4: Dual-Geography Community Chats — Replacing 500-Person Group Chaos",
+      "theme": "Why mega group chats drown real local questions — and how dedicated Dual-Geography Community Chats (like Tanzanians in Houston, Kenyans in Dallas, Nigerians in London) connect you instantly with people sharing your exact corridor.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Why Everyone Mutes Giant Diaspora Group Chats"
+        },
+        {
+          "time": "00:47",
+          "label": "Inside a Real Dual-Geography Community Chat"
+        },
+        {
+          "time": "01:35",
+          "label": "Getting Instant Local Answers From Your Exact Corridor"
+        },
+        {
+          "time": "02:22",
+          "label": "Join Your Home + Host City Chat Today"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Trying to Find One Answer in a 500-Person Chat vs Corridor Chat 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "How Dual-Geography Community Chats Work (Home + Host City) #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which Corridor Chat Should We Shout Out Next? Drop Flag + City! #Shorts"
+        }
+      ],
+      "mp4Path": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\veo3-podcast-ep4-full.mp4",
+      "thumbPath": "c:\\Projects\\DiasporaNearby\\scripts\\video-studio\\podcasts\\ep4_thumb_1280x720.jpg",
+      "durationSec": 190.4,
+      "shortFiles": [
+        {
+          "vibe": "funny",
+          "title": "Trying to Find One Answer in a 500-Person Chat vs Corridor Chat 😂 #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep4-clip-1-funny.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep4-clip-1-funny.mp4"
+        },
+        {
+          "vibe": "informative",
+          "title": "How Dual-Geography Community Chats Work (Home + Host City) #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep4-clip-2-informative.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep4-clip-2-informative.mp4"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which Corridor Chat Should We Shout Out Next? Drop Flag + City! #Shorts",
+          "url": "https://diasporanearby.com/video/reels/podcast-ep4-clip-3-rollcall.mp4",
+          "localPath": "c:\\Projects\\DiasporaNearby\\landing\\video\\reels\\podcast-ep4-clip-3-rollcall.mp4"
+        }
+      ],
+      "publishedAt": "2026-12-02T19:16:53.477Z",
+      "socialMp4Path": "c:\\Projects\\DiasporaNearby\\landing\\video\\podcasts\\veo3-podcast-ep4-full.mp4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LvvphlibRJw",
+      "facebookUrl": "https://www.facebook.com/455143491012634/videos/1519538793429022/",
+      "instagramUrl": "https://www.instagram.com/reel/DgdSG7khKWz/"
+    },
+    {
+      "episode": 5,
+      "scheduledPublishDate": "2026-12-03",
+      "scheduledSlot": "Thu 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Home Country Live Radio Broadcasts",
+      "title": "The Diaspora Nearby Podcast Ep. 5: Home Country Live Radio Abroad — Instant Cure for Homesickness",
+      "theme": "The magic of hearing morning radio hosts, music, news, and laughter straight from Dar es Salaam, Nairobi, Lagos, or Accra while cooking or commuting abroad — built right into Diaspora Nearby's Home Country Live Radio Broadcasts.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "The Nostalgia of Hearing Radio From Back Home"
+        },
+        {
+          "time": "00:48",
+          "label": "Cooking Dinner Abroad While Listening Live to Home Stations"
+        },
+        {
+          "time": "01:35",
+          "label": "Staying Connected to Culture, Music & Breaking News Live"
+        },
+        {
+          "time": "02:23",
+          "label": "Tune Into Your Home Country Live Radio on Diaspora Nearby"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Instant Homesickness Cure: Turning On Live Radio From Home Abroad 📻 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Stream Home Country Live Radio Broadcasts Right Inside Diaspora Nearby #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which Radio Station Back Home Do You Miss Most? Comment Below! #Shorts"
+        }
+      ]
+    },
+    {
+      "episode": 6,
+      "scheduledPublishDate": "2026-12-04",
+      "scheduledSlot": "Fri 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Community Events",
+      "title": "The Diaspora Nearby Podcast Ep. 6: Community Events — Never Miss a Diaspora Meetup or Cultural Night Again",
+      "theme": "Always finding out about the Independence Day picnic, Afrobeats mixer, or cultural festival two days AFTER it happened — and how Community Events on Diaspora Nearby keep you plugged into real gatherings nearby and across the world.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Finding Out About the Best Diaspora Event Two Days Late"
+        },
+        {
+          "time": "00:48",
+          "label": "From Weekend Coffee Mixers to Independence Day Celebrations"
+        },
+        {
+          "time": "01:35",
+          "label": "Hosting & Promoting Community Events in Your Corridor"
+        },
+        {
+          "time": "02:23",
+          "label": "See What Diaspora Events Are Happening Near You"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Finding Out About the Best Diaspora Party Two Days Too Late 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Never Miss Local Diaspora Community Events Again #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Hosting or Looking for a Diaspora Event in Your City? Drop It Below! #Shorts"
+        }
+      ]
+    },
+    {
+      "episode": 7,
+      "scheduledPublishDate": "2026-12-05",
+      "scheduledSlot": "Sat 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Nearby & Global Discovery",
+      "title": "The Diaspora Nearby Podcast Ep. 7: Just Passing Through? Layovers, Work Trips & Meeting Compatriots Worldwide",
+      "theme": "Turning lonely airport hotels and work trips in Houston, Atlanta, DC, London, or Dubai into real dinner and warm local tips with people from your home country living there or passing through too.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "The Lonely Hotel Room on Work Trips Abroad"
+        },
+        {
+          "time": "00:48",
+          "label": "Meeting People From Home When You Are Just Passing By"
+        },
+        {
+          "time": "01:35",
+          "label": "Instant Local Tips From Compatriots Already There"
+        },
+        {
+          "time": "02:23",
+          "label": "Never Feel Like a Stranger in Any City"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Hotel Room Service vs Finding Real Home Food on a Work Trip 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Traveling Abroad? Connect With People From Home Nearby & Worldwide #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Which City Are You Traveling To Next? Drop Your Flag + City! #Shorts"
+        }
+      ]
+    },
+    {
+      "episode": 8,
+      "scheduledPublishDate": "2026-12-06",
+      "scheduledSlot": "Sun 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Community Discovery & Food",
+      "title": "The Diaspora Nearby Podcast Ep. 8: The Home-Food Hunt Abroad — Plantains, Nyama Choma, Jollof & Secret Local Spots",
+      "theme": "Why Google Maps misses the best auntie making chapati, samosas, suya, or jollof — and how your local Dual-Geography Community Chat unlocks authentic home food anywhere in the world.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Driving 45 Minutes for Green Plantains & Real Spices"
+        },
+        {
+          "time": "00:48",
+          "label": "The Secret Home-Food Spots Google Maps Never Lists"
+        },
+        {
+          "time": "01:35",
+          "label": "The Great Jollof, Pilau & Nyama Choma Debate"
+        },
+        {
+          "time": "02:23",
+          "label": "Ask Your Local Corridor Chat for Tonight's Dinner Spot"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "Driving 45 Minutes Across Town Just for Real Plantains 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Why Google Maps Never Shows the Best Home Food Abroad #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Best African / Home Food Spot in Your City? Drop It Below! #Shorts"
+        }
+      ]
+    },
+    {
+      "episode": 9,
+      "scheduledPublishDate": "2026-12-07",
+      "scheduledSlot": "Mon 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Friendships & Local Diaspora Ecosystem",
+      "title": "The Diaspora Nearby Podcast Ep. 9: Making Real Friends Abroad After 25 & Supporting Local Diaspora Businesses",
+      "theme": "Breaking the 8-month 'let's catch up soon' loop, the Two-Friend Rule, and supporting trusted diaspora barbers, caterers, doctors, tailors, and founders in your community.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "The 'Let's Catch Up Soon' Text That Lasts 8 Months"
+        },
+        {
+          "time": "00:48",
+          "label": "The Two-Friend Rule That Changes Any City"
+        },
+        {
+          "time": "01:35",
+          "label": "Supporting Trusted Local Diaspora Businesses"
+        },
+        {
+          "time": "02:23",
+          "label": "Turn Online Hellos Into Real Community"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "The 'We Should Link Up Soon' Loop Abroad Be Like... 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "The Two-Friend Rule That Changes Living Abroad Forever #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Shout Out Your Favorite Diaspora Business + City Below! #Shorts"
+        }
+      ]
+    },
+    {
+      "episode": 10,
+      "scheduledPublishDate": "2026-12-08",
+      "scheduledSlot": "Tue 10:00 AM CT",
+      "status": "planned",
+      "featurePillar": "Global Community & Family",
+      "title": "The Diaspora Nearby Podcast Ep. 10: Holidays Far From Home, Raising Kids Abroad & Global Diaspora Roll Call",
+      "theme": "Season 1 Finale: spending holidays away from home, keeping home language alive for kids, connecting families across corridors, and our worldwide diaspora roll call.",
+      "chapters": [
+        {
+          "time": "00:00",
+          "label": "Building Sunday-Dinner Family Thousands of Miles From Home"
+        },
+        {
+          "time": "00:48",
+          "label": "When Your Kids Answer Your Language in an American Accent"
+        },
+        {
+          "time": "01:35",
+          "label": "Connecting Families Nearby & Across the World"
+        },
+        {
+          "time": "02:23",
+          "label": "Global Diaspora Roll Call — Find Your People Today"
+        }
+      ],
+      "shortHooks": [
+        {
+          "vibe": "funny",
+          "title": "When Your Kid Understands 100% of Your Language But Replies in English 😂 #Shorts"
+        },
+        {
+          "vibe": "informative",
+          "title": "Spending the Holidays Far From Home? Build Community Nearby #Shorts"
+        },
+        {
+          "vibe": "rollcall",
+          "title": "Global Diaspora Roll Call — Drop Your Home Flag + City! #Shorts"
+        }
+      ]
+    }
+  ]
+}

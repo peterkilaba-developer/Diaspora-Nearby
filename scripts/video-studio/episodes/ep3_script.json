@@ -1,0 +1,276 @@
+{
+  "episode": 3,
+  "featurePillar": "Dual Geographic Identity",
+  "title": "The Diaspora Nearby Podcast Ep. 3: Dual Geographic Identity — Carrying Your Home Roots & Host City Together",
+  "chapters": [
+    { "sceneStart": 1, "label": "When 'Where Are You From?' Always Needs Two Answers" },
+    { "sceneStart": 7, "label": "Why Standard Social Apps Miss Your Real Roots" },
+    { "sceneStart": 13, "label": "How Dual Geographic Identity Matches Home + Host City" },
+    { "sceneStart": 19, "label": "Represent Both Your Flags Proudly Worldwide" }
+  ],
+  "shortSpecs": [
+    {
+      "vibe": "funny",
+      "title": "When Someone Asks 'Where Are You From?' Abroad 😂 #Shorts",
+      "startScene": 2,
+      "endScene": 6,
+      "captionHook": "When someone asks 'Where are you from?' abroad and your brain freezes 😂 Drop your home flag + host city below!"
+    },
+    {
+      "vibe": "informative",
+      "title": "What Dual Geographic Identity Means for Diaspora Worldwide #Shorts",
+      "startScene": 13,
+      "endScene": 18,
+      "captionHook": "Your home roots AND your current city belong together 🌍 Discover how Dual Geographic Identity works on Diaspora Nearby!"
+    },
+    {
+      "vibe": "rollcall",
+      "title": "Drop Your Dual Identity Below: Home Flag + Host City! #Shorts",
+      "startScene": 19,
+      "endScene": 24,
+      "captionHook": "Global Dual Identity Roll Call! 🌍 Drop your HOME FLAG + HOST CITY below to meet compatriots nearby!"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "sceneNum": 1,
+      "host": "wide",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "3_wide_two_hosts_look5.png",
+      "dialogue": "Welcome back to the Diaspora Nearby podcast. Today we are talking about something every diaspora member lives: Dual Geographic Identity.",
+      "prompt": "Warm cinematic podcast studio medium wide two-shot anchored strictly to the starting frame. On the left, a bald Black man with a clean bare face and bare ears in an olive green collared overshirt over a white crewneck tee speaks warmly toward camera and his co-host with expressive natural hand gestures. On the right, a Black woman with dark box braids and bare ears in a tan knit sweater smiles and nods warmly while listening. Everything resting on the wooden table stays completely still and untouched. Static locked camera, natural warm studio lighting, clean crisp studio audio, zero background music. The man on the left says clearly and warmly: \"Welcome back to the Diaspora Nearby podcast. Today we are talking about something every diaspora member lives: Dual Geographic Identity.\""
+    },
+    {
+      "id": "S02",
+      "sceneNum": 2,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Honestly, my favorite awkward moment abroad is when someone casually asks, where are you from, and my brain immediately freezes.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and an expressive smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, chuckling warmly and gesturing naturally with her hands as she talks to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly with playful humor: \"Honestly, my favorite awkward moment abroad is when someone casually asks, where are you from, and my brain immediately freezes.\""
+    },
+    {
+      "id": "S03",
+      "sceneNum": 3,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Right? Because do they mean the city I live in today, or the home country where my accent and roots started?",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling knowingly and gesturing naturally with his hands as he speaks toward his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and conversationally: \"Right? Because do they mean the city I live in today, or the home country where my accent and roots started?\""
+    },
+    {
+      "id": "S04",
+      "sceneNum": 4,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "If I say Houston, they ask where I am really from. If I say Nairobi, they think I am just visiting.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids, bare ears, and a lively smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, gesturing expressively with her own two hands as she tells a funny story. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly with animated humor: \"If I say Houston, they ask where I am really from. If I say Nairobi, they think I am just visiting.\""
+    },
+    {
+      "id": "S05",
+      "sceneNum": 5,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And when you fly back home to Tanzania, everybody greets you like the cousin from America who forgot how to bargain.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, laughing warmly and gesturing expressively toward his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly with warm laughter: \"And when you fly back home to Tanzania, everybody greets you like the cousin from America who forgot how to bargain.\""
+    },
+    {
+      "id": "S06",
+      "sceneNum": 6,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "That is so true. Abroad you represent back home, and back home you represent abroad. You carry two places inside one life.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and an empathetic warm expression wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, nodding thoughtfully and gesturing softly with both hands toward her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"That is so true. Abroad you represent back home, and back home you represent abroad. You carry two places inside one life.\""
+    },
+    {
+      "id": "S07",
+      "sceneNum": 7,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And here is the frustrating part. Almost every mainstream social app forces you to pick just one city on your profile.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, leaning slightly forward with calm focus and open hand gestures as he explains a point to his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and steadily: \"And here is the frustrating part. Almost every mainstream social app forces you to pick just one city on your profile.\""
+    },
+    {
+      "id": "S08",
+      "sceneNum": 8,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Yes! If you list Dallas, nobody knows your roots are from Dar es Salaam, Lagos, or Accra without digging.",
+      "prompt": "Warm cinematic podcast studio solo single-person medium closeup anchored strictly to the starting frame; she is completely alone in frame. A Black woman with dark box braids, bare ears, and an engaged expression wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, nodding emphatically and counting on her fingers as she speaks. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and energetically: \"Yes! If you list Dallas, nobody knows your roots are from Dar es Salaam, Lagos, or Accra without digging.\""
+    },
+    {
+      "id": "S09",
+      "sceneNum": 9,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And if you only put your home country on your bio, you look like you live six thousand miles away from your neighbors.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling ruefully and opening his palms while speaking to his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and conversationally: \"And if you only put your home country on your bio, you look like you live six thousand miles away from your neighbors.\""
+    },
+    {
+      "id": "S10",
+      "sceneNum": 10,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "So two people from the exact same hometown end up shopping at the same supermarket ten minutes apart and never even know.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a relatable expression wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, gesturing warmly with her hands while speaking to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and naturally: \"So two people from the exact same hometown end up shopping at the same supermarket ten minutes apart and never even know.\""
+    },
+    {
+      "id": "S11",
+      "sceneNum": 11,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "I lived through that across five American cities. My own people were right around the corner, completely invisible to standard apps.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, speaking sincerely with genuine warmth and calm hand gestures toward his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says sincerely and clearly: \"I lived through that across five American cities. My own people were right around the corner, completely invisible to standard apps.\""
+    },
+    {
+      "id": "S12",
+      "sceneNum": 12,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Because normal apps only track where your phone is standing right now. They completely ignore the roots you carry in your heart.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a heartfelt expression wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, placing a hand gently near her chest as she speaks to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"Because normal apps only track where your phone is standing right now. They completely ignore the roots you carry in your heart.\""
+    },
+    {
+      "id": "S13",
+      "sceneNum": 13,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "That is why we built Dual Geographic Identity into Diaspora Nearby. Your profile proudly honors both sides of your story.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling with quiet pride and gesturing cleanly as he speaks to his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and confidently: \"That is why we built Dual Geographic Identity into Diaspora Nearby. Your profile proudly honors both sides of your story.\""
+    },
+    {
+      "id": "S14",
+      "sceneNum": 14,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "First, you carry your home country and hometown roots. Second, you carry the host city where you live or travel today.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a bright smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, counting one and two gently on her fingers as she speaks to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and warmly: \"First, you carry your home country and hometown roots. Second, you carry the host city where you live or travel today.\""
+    },
+    {
+      "id": "S15",
+      "sceneNum": 15,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "Instant clarity. A Tanzanian engineer in Houston, a Kenyan nurse in London, or a Ghanaian student in Toronto is recognized immediately.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, smiling enthusiastically and gesturing naturally as he gives examples to his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and enthusiastically: \"Instant clarity. A Tanzanian engineer in Houston, a Kenyan nurse in London, or a Ghanaian student in Toronto is recognized immediately.\""
+    },
+    {
+      "id": "S16",
+      "sceneNum": 16,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "When you travel or visit a new city, your host city updates while your home roots stay right with you.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and an upbeat smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, gesturing smoothly with her hands as she talks to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says clearly and smoothly: \"When you travel or visit a new city, your host city updates while your home roots stay right with you.\""
+    },
+    {
+      "id": "S17",
+      "sceneNum": 17,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "That single idea unlocks everything else on the platform: nearby compatriots, corridor community chats, local events, and live radio from back home.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, speaking warmly and emphasizing key points with natural open-palm gestures toward his co-host off-camera right. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly and warmly: \"That single idea unlocks everything else on the platform: nearby compatriots, corridor community chats, local events, and live radio from back home.\""
+    },
+    {
+      "id": "S18",
+      "sceneNum": 18,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "You never have to choose between where you came from and where you are building your future. Both belong together.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a warm inspiring smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, bringing her hands gently together as she speaks to her co-host off-camera left. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"You never have to choose between where you came from and where you are building your future. Both belong together.\""
+    },
+    {
+      "id": "S19",
+      "sceneNum": 19,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "That is the mission of Diaspora Nearby: to discover and connect with people from your home country nearby and across the world.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, looking warmly toward the camera with relaxed confidence and calm hand gestures. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly, steadily, and warmly: \"That is the mission of Diaspora Nearby: to discover and connect with people from your home country nearby and across the world.\""
+    },
+    {
+      "id": "S20",
+      "sceneNum": 20,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Whether you just landed this month or you have lived abroad for twenty years, your roots deserve to be seen effortlessly.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a glowing warm smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, gesturing gracefully as she speaks toward the camera. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says warmly and clearly: \"Whether you just landed this month or you have lived abroad for twenty years, your roots deserve to be seen effortlessly.\""
+    },
+    {
+      "id": "S21",
+      "sceneNum": 21,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "No more awkward introductions and no more feeling invisible in a crowded city. Your people are already closer than you think.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, nodding encouragingly with an approachable smile toward the camera. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says warmly and clearly: \"No more awkward introductions and no more feeling invisible in a crowded city. Your people are already closer than you think.\""
+    },
+    {
+      "id": "S22",
+      "sceneNum": 22,
+      "host": "amara",
+      "speaker": "amara",
+      "voiceConvert": "amara",
+      "startFrame": "2_amara_closeup_look5.png",
+      "dialogue": "Let us do a dual identity roll call right now. Drop your home flag and your host city in the comments.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A Black woman with dark box braids, bare ears, and a cheerful enthusiastic smile wearing a tan knit sweater sits at the wooden studio table in front of her broadcast boom microphone, looking directly into the camera and inviting viewers warmly with open hand gestures. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. She says brightly and clearly: \"Let us do a dual identity roll call right now. Drop your home flag and your host city in the comments.\""
+    },
+    {
+      "id": "S23",
+      "sceneNum": 23,
+      "host": "peter",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "1_peter_closeup_look5.png",
+      "dialogue": "And share this episode with one friend abroad who always laughs whenever someone asks them where they are really from.",
+      "prompt": "Warm cinematic podcast studio medium closeup anchored strictly to the starting frame. A bald Black man with a clean bare face and bare ears wearing an olive green collared overshirt over a white crewneck tee sits at the wooden studio table in front of his broadcast boom microphone, chuckling warmly and gesturing toward the camera. Static locked camera, natural warm studio lighting, crisp studio vocal audio, zero background music. He says clearly with warm humor: \"And share this episode with one friend abroad who always laughs whenever someone asks them where they are really from.\""
+    },
+    {
+      "id": "S24",
+      "sceneNum": 24,
+      "host": "wide",
+      "speaker": "peter",
+      "voiceConvert": "peter",
+      "startFrame": "3_wide_two_hosts_look5.png",
+      "dialogue": "Carry your roots proudly everywhere. Download Diaspora Nearby free today at diasporanearby.com and connect with your people worldwide.",
+      "prompt": "Warm cinematic podcast studio medium wide two-shot anchored strictly to the starting frame. On the left, a bald Black man with a clean bare face and bare ears in an olive green collared overshirt over a white crewneck tee looks warmly into the camera and gestures welcomingly as he closes the episode. On the right, a Black woman with dark box braids and bare ears in a tan knit sweater smiles brightly and waves warmly at the end. Everything resting on the wooden table stays completely still and untouched. Static locked camera, natural warm studio lighting, clean crisp studio audio, zero background music. The man on the left says clearly and warmly: \"Carry your roots proudly everywhere. Download Diaspora Nearby free today at diasporanearby.com and connect with your people worldwide.\""
+    }
+  ]
+}

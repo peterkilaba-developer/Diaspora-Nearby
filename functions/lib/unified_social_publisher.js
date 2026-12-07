@@ -67,7 +67,7 @@ async function checkUnifiedApiStatus() {
  */
 async function broadcastUnifiedPost({
   post,
-  platforms = ["twitter", "linkedin", "facebook", "instagram", "youtube", "tiktok"],
+  platforms = ["facebook", "instagram", "youtube", "tiktok"],
   mediaUrls = [],
   isVideo = false,
   videoTitle = null,

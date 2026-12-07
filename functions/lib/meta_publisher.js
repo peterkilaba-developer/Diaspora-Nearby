@@ -15,38 +15,19 @@ const axios = require("axios");
 
 const GRAPH_API_BASE = "https://graph.facebook.com/v19.0";
 
+// Consumer-first visual pool: strictly human nearby discovery & community cards (zero crypto/token/treasury cards)
 const VISUAL_CARD_POOL = [
   {
     url: "https://diasporanearby.com/images/social-cards/card-1-find-your-people.png",
-    keywords: ["nearby", "proximity", "find your people", "city", "landing"],
+    keywords: ["nearby", "proximity", "find your people", "city", "landing", "neighbor", "roll call"],
   },
   {
     url: "https://diasporanearby.com/images/social-cards/card-2-dual-identity.png",
-    keywords: ["dual", "identity", "home", "host"],
-  },
-  {
-    url: "https://diasporanearby.com/images/social-cards/card-3-dsp-base-blockchain.png",
-    keywords: ["epoch", "web3", "web2", "token", "mint"],
-  },
-  {
-    url: "https://diasporanearby.com/images/social-cards/card-4-ubuntu-treasury.png",
-    keywords: ["ubuntu", "1:1", "treasury", "match", "homeland"],
-  },
-  {
-    url: "https://diasporanearby.com/images/social-cards/card-5-proof-of-trust.png",
-    keywords: ["pct", "proof of community trust", "efficiency", "reputation"],
-  },
-  {
-    url: "https://diasporanearby.com/images/social-cards/card-6-trust-vouching.png",
-    keywords: ["hosting", "stranger", "family", "vouch", "travel"],
+    keywords: ["dual", "identity", "home", "host", "hometown", "abroad"],
   },
   {
     url: "https://diasporanearby.com/images/social-cards/card-7-communities-chambers.png",
-    keywords: ["chamber", "community", "neighborhood", "campus"],
-  },
-  {
-    url: "https://diasporanearby.com/images/social-cards/card-8-sovereign-ecosystem.png",
-    keywords: ["wealth", "ecosystem", "prosper", "sovereign", "locations"],
+    keywords: ["community", "neighborhood", "campus", "meetup", "group", "friends"],
   },
 ];
 
@@ -280,6 +261,120 @@ async function postPhotoToInstagram({ imageUrl, caption = "" }) {
   };
 }
 
+/**
+ * Post Native Video directly to Diaspora Nearby Facebook Page via public HTTPS videoUrl
+ */
+async function postVideoToFacebookPage({ videoUrl, title = "", description = "" }) {
+  const { pageAccessToken, pageId } = getMetaCredentials();
+  if (!pageAccessToken) {
+    throw new Error("META_PAGE_ACCESS_TOKEN is required in functions/.env");
+  }
+
+  const res = await axios.post(
+    `https://graph-video.facebook.com/v19.0/${pageId}/videos`,
+    {
+      file_url: videoUrl,
+      title: String(title || "").slice(0, 200),
+      description: String(description || "").trim(),
+      access_token: pageAccessToken,
+    },
+    { timeout: 120000 }
+  );
+
+  const videoId = res.data?.id;
+  return {
+    success: true,
+    platform: "facebook_video",
+    videoId,
+    postUrl: videoId ? `https://www.facebook.com/${pageId}/videos/${videoId}/` : null,
+  };
+}
+
+/**
+ * Post Native Instagram Reel directly to @diasporanearby via public HTTPS videoUrl
+ */
+async function postReelToInstagram({ videoUrl, caption = "" }) {
+  const { pageAccessToken, pageId, igAccountId } = getMetaCredentials();
+  if (!pageAccessToken) {
+    throw new Error("META_PAGE_ACCESS_TOKEN is required in functions/.env");
+  }
+
+  let targetIgId = igAccountId;
+  if (!targetIgId) {
+    const pageInfo = await axios.get(`${GRAPH_API_BASE}/${pageId}`, {
+      params: { fields: "instagram_business_account", access_token: pageAccessToken },
+    });
+    targetIgId = pageInfo.data?.instagram_business_account?.id;
+    if (!targetIgId) {
+      throw new Error("No linked Instagram Business Account found on Facebook Page.");
+    }
+  }
+
+  // 1. Create REELS media container
+  const containerRes = await axios.post(`${GRAPH_API_BASE}/${targetIgId}/media`, {
+    media_type: "REELS",
+    video_url: videoUrl,
+    caption: String(caption || "").trim(),
+    share_to_feed: true,
+    access_token: pageAccessToken,
+  });
+
+  const creationId = containerRes.data?.id;
+  if (!creationId) {
+    throw new Error("Failed to create Instagram Reel media container.");
+  }
+
+  // 2. Poll container processing status (videos take ~10-45s to process on Meta)
+  let finished = false;
+  let lastStatus = "IN_PROGRESS";
+  for (let attempt = 0; attempt < 24; attempt++) {
+    await new Promise((r) => setTimeout(r, 4000));
+    try {
+      const statusRes = await axios.get(`${GRAPH_API_BASE}/${creationId}`, {
+        params: { fields: "status_code,status", access_token: pageAccessToken },
+      });
+      lastStatus = statusRes.data?.status_code || lastStatus;
+      if (lastStatus === "FINISHED") {
+        finished = true;
+        break;
+      }
+      if (lastStatus === "ERROR" || lastStatus === "EXPIRED") {
+        throw new Error(`Instagram Reel processing failed: ${JSON.stringify(statusRes.data)}`);
+      }
+    } catch (pollErr) {
+      if (pollErr.message.includes("Instagram Reel processing failed")) throw pollErr;
+    }
+  }
+
+  if (!finished) {
+    throw new Error(`Instagram Reel container still processing after timeout (status: ${lastStatus}, id: ${creationId}).`);
+  }
+
+  // 3. Publish Reel
+  const publishRes = await axios.post(`${GRAPH_API_BASE}/${targetIgId}/media_publish`, {
+    creation_id: creationId,
+    access_token: pageAccessToken,
+  });
+
+  const igMediaId = publishRes.data?.id;
+  let postUrl = `https://www.instagram.com/reel/${igMediaId}/`;
+  if (igMediaId) {
+    try {
+      const mediaInfo = await axios.get(`${GRAPH_API_BASE}/${igMediaId}`, {
+        params: { fields: "permalink,shortcode", access_token: pageAccessToken },
+      });
+      if (mediaInfo.data?.permalink) postUrl = mediaInfo.data.permalink;
+    } catch (_e) {}
+  }
+
+  return {
+    success: true,
+    platform: "instagram_reel",
+    mediaId: igMediaId,
+    postUrl,
+  };
+}
+
 module.exports = {
   VISUAL_CARD_POOL,
   getRotatingVisualCardUrl,
@@ -288,4 +383,6 @@ module.exports = {
   postToFacebookPage,
   postPhotoToFacebookPage,
   postPhotoToInstagram,
+  postVideoToFacebookPage,
+  postReelToInstagram,
 };
