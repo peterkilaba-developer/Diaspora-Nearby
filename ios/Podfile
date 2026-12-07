@@ -51,7 +51,7 @@ post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
     target.build_configurations.each do |config|
-      # Modern Firebase, Google ML Kit, and Stripe require iOS 15.5+
+      # Modern Firebase and Google ML Kit require iOS 15.5+
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
 
       # Support permission_handler on iOS
@@ -83,96 +83,6 @@ post_install do |installer|
     unless content.include?('VisionCompatibility')
       patch = "@interface NSProcessInfo (VisionCompatibility)\n- (BOOL)isiOSAppOnVision;\n@end\n\n@implementation FPPDeviceInfoPlusPlugin"
       File.write(device_info_file, content.sub('@implementation FPPDeviceInfoPlusPlugin', patch))
-    end
-  end
-
-  # Fix parameter pack compiler crash in StripeCore Timeout.swift for Xcode 15
-  timeout_file = File.join(installer.sandbox.root, 'StripeCore/StripeCore/StripeCore/Source/Helpers/Timeout.swift')
-  if File.exist?(timeout_file)
-    content = File.read(timeout_file)
-    if content.include?('<each T>')
-      patch = "@_spi(STP) public func withTimeout<T1, T2>(\n    _ timeout: TimeInterval,\n    _ op1: @escaping () async throws -> T1,\n    _ op2: @escaping () async throws -> T2\n) async -> (Result<T1, Error>, Result<T2, Error>) {\n    async let t1 = Task<T1, Error> { try await withTimeout(timeout) { try await op1() } }.result\n    async let t2 = Task<T2, Error> { try await withTimeout(timeout) { try await op2() } }.result\n    return await (t1, t2)\n}\n\n@_spi(STP) public func withTimeout<T1>(\n    _ timeout: TimeInterval,\n    _ op1: @escaping () async throws -> T1\n) async -> (Result<T1, Error>) {\n    let t1 = await Task<T1, Error> { try await withTimeout(timeout) { try await op1() } }.result\n    return (t1)\n}\n\n@_spi(STP) public func withTimeout<T1, T2, T3>(\n    _ timeout: TimeInterval,\n    _ op1: @escaping () async throws -> T1,\n    _ op2: @escaping () async throws -> T2,\n    _ op3: @escaping () async throws -> T3\n) async -> (Result<T1, Error>, Result<T2, Error>, Result<T3, Error>) {\n    async let t1 = Task<T1, Error> { try await withTimeout(timeout) { try await op1() } }.result\n    async let t2 = Task<T2, Error> { try await withTimeout(timeout) { try await op2() } }.result\n    async let t3 = Task<T3, Error> { try await withTimeout(timeout) { try await op3() } }.result\n    return await (t1, t2, t3)\n}"
-      File.chmod(0644, timeout_file)
-      File.write(timeout_file, content.sub(/@_spi\(STP\)\s+public\s+func\s+withTimeout<each T>.*?return\s+await\s+\(repeat\s+\(each\s+timeoutTasks\)\.result\)\s*\}/m, patch))
-    end
-  end
-
-  # Fix StripePaymentSheet Xcode 15 missing SPI imports and keypath closure
-  Dir.glob(File.join(installer.sandbox.root, 'StripePaymentSheet/**/*.swift')).each do |full_path|
-    content = File.read(full_path)
-    changed = false
-    unless content.include?('import StripeCore')
-      if content.include?('@_spi(STP) import StripePayments')
-        content = content.sub('@_spi(STP) import StripePayments', "@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments")
-        changed = true
-      elsif content.include?('import StripePayments')
-        content = content.sub('import StripePayments', "@_spi(STP) import StripeCore\nimport StripePayments")
-        changed = true
-      elsif content.include?('@_spi(STP) import StripePaymentsUI')
-        content = content.sub('@_spi(STP) import StripePaymentsUI', "@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments\n@_spi(STP) import StripePaymentsUI")
-        changed = true
-      elsif content.include?('import UIKit')
-        content = content.sub('import UIKit', "import UIKit\n@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments")
-        changed = true
-      elsif content.include?('import Foundation')
-        content = content.sub('import Foundation', "import Foundation\n@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments")
-        changed = true
-      end
-    end
-    unless content =~ /import\s+StripePayments\b/
-      if content.include?('@_spi(STP) import StripeCore')
-        content = content.sub('@_spi(STP) import StripeCore', "@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments")
-        changed = true
-      end
-    end
-    if content.include?('.compactMap(\.self)')
-      content = content.sub('.compactMap(\.self)', '.compactMap { $0 }')
-      changed = true
-    end
-    if content.include?('var nillableContinuation: CheckedContinuation<String, Error>? = continuation')
-      box_def = "private final class ContinuationBox<T, E: Error>: @unchecked Sendable {\n    var continuation: CheckedContinuation<T, E>?\n    init(_ continuation: CheckedContinuation<T, E>) {\n        self.continuation = continuation\n    }\n}\n"
-      content = content.sub('@_spi(STP) import StripePayments', "@_spi(STP) import StripePayments\n\n#{box_def}")
-      content = content.sub('var nillableContinuation: CheckedContinuation<String, Error>? = continuation', 'let continuationBox = ContinuationBox(continuation)')
-      content = content.sub('Task { @MainActor in', 'Task { @MainActor [weak self] in')
-      content = content.gsub('nillableContinuation', 'continuationBox.continuation')
-      changed = true
-    end
-    if changed
-      File.chmod(0644, full_path)
-      File.write(full_path, content)
-    end
-  end
-
-  # Fix stripe_ios plugin SPI imports for Xcode 15
-  stripe_sdk_file = File.expand_path('.symlinks/plugins/stripe_ios/ios/stripe_ios/Sources/stripe_ios/Stripe Sdk/StripeSdkImpl.swift', __dir__)
-  if File.exist?(stripe_sdk_file)
-    content = File.read(stripe_sdk_file)
-    changed = false
-    if content.include?('@_spi(STP) import StripeCore') && !content.include?('@_spi(DashboardOnly) @_spi(STP) import StripeCore')
-      content = content.sub('@_spi(STP) import StripeCore', '@_spi(DashboardOnly) @_spi(STP) import StripeCore')
-      changed = true
-    end
-    if content.include?("\nimport StripePaymentsUI\n")
-      content = content.sub("\nimport StripePaymentsUI\n", "\n@_spi(STP) import StripePaymentsUI\n")
-      changed = true
-    end
-    if content.include?("@_spi(EmbeddedPaymentElementPrivateBeta) @_spi(CustomerSessionBetaAccess) import StripePaymentSheet")
-      content = content.sub("@_spi(EmbeddedPaymentElementPrivateBeta) @_spi(CustomerSessionBetaAccess) import StripePaymentSheet", "@_spi(STP) @_spi(AppearanceAPIAdditionsPreview) @_spi(EmbeddedPaymentElementPrivateBeta) @_spi(CustomerSessionBetaAccess) import StripePaymentSheet")
-      changed = true
-    end
-    if changed
-      File.chmod(0644, stripe_sdk_file)
-      File.write(stripe_sdk_file, content)
-    end
-  end
-
-  stripe_ps_file = File.expand_path('.symlinks/plugins/stripe_ios/ios/stripe_ios/Sources/stripe_ios/Stripe Sdk/StripeSdkImpl+PaymentSheet.swift', __dir__)
-  if File.exist?(stripe_ps_file)
-    content = File.read(stripe_ps_file)
-    unless content.include?('import StripePayments')
-      content = content.sub('import Foundation', "import Foundation\n@_spi(STP) import StripeCore\n@_spi(STP) import StripePayments\n@_spi(STP) import StripePaymentsUI")
-      File.chmod(0644, stripe_ps_file)
-      File.write(stripe_ps_file, content)
     end
   end
 

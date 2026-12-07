@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account &amp; Data Deletion — Diaspora Nearby</title>
+    <meta name="description"
+        content="Request deletion of your Diaspora Nearby account and associated personal data in-app or via web request.">
+    <link rel="canonical" href="https://diasporanearby.com/delete-account">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function() {
+            try {
+                var mode = localStorage.getItem('dn_theme_mode') || 'system';
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-mode', mode);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        .legal-content {
+            max-width: 800px;
+            margin: 100px auto 60px;
+            padding: 0 24px;
+        }
+
+        .legal-content h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .legal-content .date {
+            font-size: 14px;
+            color: var(--fg-muted);
+            margin-bottom: 28px;
+        }
+
+        .legal-content h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+        }
+
+        .legal-content p,
+        .legal-content li {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--fg-muted);
+            margin-bottom: 10px;
+        }
+
+        .legal-content ul,
+        .legal-content ol {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .surface-card {
+            background: rgba(107, 155, 122, 0.08);
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin: 18px 0;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: var(--sage, #6B9B7A);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .legal-content a {
+            color: var(--sage, #6B9B7A);
+        }
+
+        .legal-content a.cta-btn {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="nav-brand">
+                <img src="favicon.png" alt="Diaspora Nearby" class="nav-logo">
+                <span>Diaspora Nearby</span>
+            </a>
+            <a href="/" class="nav-cta" style="text-decoration:none;">Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="legal-content">
+        <h1>Account &amp; Data Deletion</h1>
+        <p class="date">App: <strong>Diaspora Nearby</strong> (<code>com.diasporanearby.diasporanearby</code> / iOS App ID <code>6821194997</code>) · Developer: <strong>Dydeviar Group LLC</strong></p>
+
+        <p>You can permanently delete your <strong>Diaspora Nearby</strong> account and associated personal data at any time — either directly inside the mobile app or by submitting a web request below.</p>
+
+        <div class="surface-card">
+            <h2 style="margin-top: 0;">Option 1: Delete Instantly Inside the App</h2>
+            <ol>
+                <li>Open the <strong>Diaspora Nearby</strong> app on Android or iOS and sign in.</li>
+                <li>Open the top-right menu or go to <strong>Profile &rarr; Settings</strong>.</li>
+                <li>Tap <strong>Delete Account</strong> and confirm your choice.</li>
+            </ol>
+            <p style="margin-bottom: 0;">Your authentication credentials and personal profile are queued for immediate permanent deletion.</p>
+        </div>
+
+        <div class="surface-card">
+            <h2 style="margin-top: 0;">Option 2: Request Deletion Without the App</h2>
+            <p>If you no longer have the app installed or cannot sign in, email our support team from any email address and include the <strong>phone number (with country code)</strong> linked to your Diaspora Nearby account:</p>
+            <a class="cta-btn" href="mailto:support@diasporanearby.com?subject=Account%20Deletion%20Request%20%E2%80%94%20Diaspora%20Nearby&body=Please%20permanently%20delete%20my%20Diaspora%20Nearby%20account%20and%20associated%20personal%20data.%0A%0AAccount%20Phone%20Number%20(with%20country%20code)%3A%20%0AOptional%20Notes%3A%20">
+                Email Account Deletion Request
+            </a>
+            <p style="margin-top: 12px; margin-bottom: 0;">Email: <a href="mailto:support@diasporanearby.com">support@diasporanearby.com</a> · Subject: <code>Account Deletion Request</code>. Verified requests are completed within <strong>7 business days</strong>, and we send a confirmation reply once finished.</p>
+        </div>
+
+        <h2>What Data Is Deleted</h2>
+        <ul>
+            <li><strong>Account &amp; Identity:</strong> Firebase Authentication account, phone number, display name, bio, occupation, and profile photos.</li>
+            <li><strong>Location Data:</strong> Stored home/host location selections and live proximity coordinates.</li>
+            <li><strong>Device &amp; Preferences:</strong> Push notification tokens (FCM), active sessions, and app preferences.</li>
+            <li><strong>User Content:</strong> User-created listings, media uploads stored in Firebase Storage, and direct chat profile associations.</li>
+        </ul>
+
+        <h2>What Data May Be Retained Temporarily</h2>
+        <ul>
+            <li><strong>Safety &amp; Legal Compliance:</strong> Minimal abuse, fraud, or child safety (CSAE/CSAM) moderation logs may be retained only as required by applicable law or to enforce platform bans (up to 90 days unless a longer statutory retention period applies).</li>
+            <li><strong>Public Community Messages:</strong> Anonymized/unlinked messages in public community channels may remain without personal profile identifiers if needed for thread continuity.</li>
+            <li><strong>Public Blockchain Records:</strong> Any historical public on-chain records on Base are immutable by design and contain no personal name or phone number.</li>
+        </ul>
+
+        <h2>Related Policies</h2>
+        <ul>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-of-service">Terms of Service</a></li>
+            <li><a href="/child-safety">Child Safety Standards (CSAE Policy)</a></li>
+        </ul>
+    </main>
+
+    <footer class="footer" style="margin-top: 40px;">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 Diaspora Nearby · Dydeviar Group LLC. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

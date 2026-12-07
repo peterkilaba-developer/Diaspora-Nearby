@@ -69,6 +69,10 @@
                     "destination": "/privacy-policy.html"
                 },
                 {
+                    "source": "/delete-account",
+                    "destination": "/delete-account.html"
+                },
+                {
                     "source": "/terms-of-service",
                     "destination": "/terms-of-service.html"
                 },

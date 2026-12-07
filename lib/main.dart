@@ -24,7 +24,6 @@ import 'dart:convert';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 
-import 'package:flutter_stripe/flutter_stripe.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -258,21 +257,6 @@ Future<ProviderContainer> _bootstrapContainer() async {
     ),
   ]);
   final preferences = results[0] as SharedPreferences;
-
-  try {
-    const stripeKey = String.fromEnvironment(
-      'STRIPE_PUBLISHABLE_KEY',
-      defaultValue: '',
-    );
-    if (stripeKey.isNotEmpty) {
-      Stripe.publishableKey = stripeKey;
-      unawaited(Stripe.instance.applySettings());
-    } else if (AppEnvironmentConfig.isProduction) {
-      debugPrint('▶ Stripe disabled: publishable key was not injected');
-    }
-  } catch (error) {
-    debugPrint('▶ Stripe init skipped: $error');
-  }
 
   final container = ProviderContainer(
     overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
