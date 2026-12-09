@@ -47,13 +47,6 @@ import 'package:diaspora_nearby/features/organization/screens/organization_manag
 import 'package:diaspora_nearby/features/organization/screens/organization_detail_screen.dart';
 import 'features/shared/screens/error_screen.dart';
 import 'features/home/screens/home_screen.dart';
-import 'features/dsp/screens/points_system_screen.dart';
-import 'features/dsp/screens/remittances_screen.dart';
-import 'features/dsp/screens/emergency_fund_screen.dart';
-import 'features/dsp/screens/emergency_fund_transparency_screen.dart';
-import 'features/dsp/screens/airline_portal_screen.dart';
-import 'features/dsp/screens/dfdi_screen.dart';
-import 'features/dsp/screens/diaspora_crypto_screen.dart';
 import 'features/dsp/screens/economy_hub_screen.dart';
 import 'features/travel/screens/flight_search_screen.dart';
 import 'features/travel/screens/hotel_search_screen.dart';
@@ -714,33 +707,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         },
       ),
 
-      // DSP Feature Routes
-      GoRoute(
-        path: '/dsp/points',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PointsSystemScreen(),
-      ),
-      GoRoute(
-        path: '/dsp/remittances',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const RemittancesScreen(),
-      ),
-      GoRoute(
-        path: '/dsp/emergency-fund',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const EmergencyFundScreen(),
-      ),
-      GoRoute(
-        path: '/dsp/emergency-fund/transparency',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const EmergencyFundTransparencyScreen(),
-      ),
-      GoRoute(
-        path: '/dsp/airline',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const AirlinePortalScreen(),
-      ),
-
       // Travel Portal
       GoRoute(
         path: '/dsp/travel/flights',
@@ -831,17 +797,6 @@ final routerProvider = Provider<GoRouter>((ref) {
             existing: extras?['listing'] as RealEstateListing?,
           );
         },
-      ),
-
-      GoRoute(
-        path: '/dsp/dfdi',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const DFDIScreen(),
-      ),
-      GoRoute(
-        path: '/dsp/crypto',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const DiasporaCryptoScreen(),
       ),
 
       // Economy Hub

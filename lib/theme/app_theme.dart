@@ -11,11 +11,10 @@ class AppTheme {
   static const Color accentDark = Color(0xFF557A63); // Darker variant
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // ASSET COLORS — Use these for DSP / $DIASPORA / Fiat throughout the app
+  // ACCENT & CURRENCY DISPLAY COLORS
   // ═══════════════════════════════════════════════════════════════════════════
-  static const Color dspColor = accent; // DSP = brand sage green
-  static const Color tokenColor = Color(0xFFE67E22); // $DIASPORA = warm orange
-  static const Color fiatColor = Color(0xFF22C55E); // Fiat = green
+  static const Color dspColor = accent; // Brand sage green
+  static const Color fiatColor = Color(0xFF22C55E); // Currency display green
 
   // ═══════════════════════════════════════════════════════════════════════════
   // ELEVATION SURFACE SYSTEM

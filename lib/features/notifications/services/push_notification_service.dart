@@ -869,17 +869,17 @@ class PushNotificationService {
     } else if (type == 'money_transfer' ||
         type == 'money-transfer' ||
         type == 'points_update') {
-      return '/dsp/points';
+      return '/profile';
     } else if (type == 'proximity_reward') {
       if (data['userId'] != null && data['userId'].toString().isNotEmpty) {
         return '/profile/${data['userId']}';
       }
-      return '/dsp/points';
+      return '/profile';
     } else if (type == 'grassroots_gathering_reward') {
       if (data['eventId'] != null && data['eventId'].toString().isNotEmpty) {
         return '/events/${data['eventId']}';
       }
-      return '/dsp/points';
+      return '/events';
     } else if (type == 'nearby_compatriot' && data['userId'] != null) {
       return '/profile/${data['userId']}';
     } else if (type == 'relationship_request' && data['fromUserId'] != null) {
@@ -889,7 +889,7 @@ class PushNotificationService {
     } else if (type == 'group_invitation' && data['chatId'] != null) {
       return '/chats/${data['chatId']}/info';
     } else if (type == 'proxy_request') {
-      return '/dsp/emergency-fund';
+      return '/profile';
     } else if ((type == 'hosting_interest_chat' ||
             type == 'hosting_interest' ||
             type == 'hosting_request_new') &&
@@ -990,12 +990,12 @@ class PushNotificationService {
     } else if (type == 'org_invitation' || type == 'org_announcement') {
       return '/notifications';
 
-      // ── Emergency Fund ────────────────────────────────────────────
+      // ── Legacy Community Activity ─────────────────────────────────
     } else if (type == 'emergency_fund_staked' ||
         type == 'emergency_fund_payment_success' ||
         type == 'emergency_fund_membership_active' ||
         type == 'emergency_fund_dsp_refunded') {
-      return '/dsp/emergency-fund';
+      return '/profile';
     } else {
       return '/notifications';
     }

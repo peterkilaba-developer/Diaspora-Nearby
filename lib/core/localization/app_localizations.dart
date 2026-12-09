@@ -110,12 +110,6 @@ class AppLocalizations {
   static const Set<String> _protectedAcronyms = {
     'DSP',
     'PCT',
-    'DDI',
-    'POH',
-    'PoH',
-    'TDE',
-    'TGE',
-    'DEX',
     'PWA',
     'IOS',
     'iOS',
@@ -855,19 +849,12 @@ class AppLocalizations {
     'sent you a request',
     'wants to host you!',
     'selected as your host!',
-    'wants you to be their emergency fund proxy.',
-    'wants you to be their emergency fund proxy. Tap to respond.',
-    'Sovereign Bond Treasury',
-    'Continental Treasury',
-    'Reserve Treasury',
-    'DDI Treasury',
     'Community',
     'Replying to',
     'To:',
     'Bereaving',
     'Hosted by',
     'Organized by',
-    'Remittance',
     'sent',
     'received',
     'Sent',
@@ -885,8 +872,6 @@ class AppLocalizations {
   };
 
   static const List<String> _namePreservingSystemSuffixes = [
-    ' wants you to be their emergency fund proxy. Tap to respond.',
-    ' wants you to be their emergency fund proxy.',
     ' joined the community.',
     ' joined the community',
     ' joined the group.',
@@ -899,10 +884,6 @@ class AppLocalizations {
     ' is typing...',
     ' was removed',
     ' was added',
-    ' Sovereign Bond Treasury',
-    ' Continental Treasury',
-    ' Reserve Treasury',
-    ' DDI Treasury',
     ' Community',
   ];
 
@@ -918,7 +899,7 @@ class AppLocalizations {
     final trimmed = text.trim();
     if (trimmed.length < 2 || trimmed.length > 1200) return false;
     if (_protectedAcronyms.contains(trimmed)) return false;
-    if (trimmed == r'$DIASPORA' || trimmed == 'Diaspora Nearby') return false;
+    if (trimmed == 'Diaspora Nearby') return false;
     if ( _templateSystemTokens.contains(trimmed)) return true;
     if (RegExp(r'^[A-Z]{2}$').hasMatch(trimmed)) return false;
     if (trimmed.startsWith('http://') ||
@@ -992,30 +973,6 @@ class AppLocalizations {
     ).firstMatch(trimmed);
     if (typingCountMatch != null) {
       return '${typingCountMatch.group(1)} ${_translateExactSystemString(norm, 'people typing...')}';
-    }
-
-    // D. Remittance / Token / DSP transfer system preview
-    final remittanceMatch = RegExp(
-      r'^Remittance\s+([A-Z]{3})\s+([\d,.]+)\s+(sent|received)$',
-    ).firstMatch(trimmed);
-    if (remittanceMatch != null) {
-      final remLabel = _translateExactSystemString(norm, 'Remittance');
-      final dirLabel = _translateExactSystemString(
-        norm,
-        remittanceMatch.group(3)!,
-      );
-      return '$remLabel ${remittanceMatch.group(1)} ${remittanceMatch.group(2)} $dirLabel';
-    }
-
-    final dspTransferMatch = RegExp(
-      r'^([\d,.]+)\s+(DSP|\$DIASPORA)\s+(Sent|Received|Converted)$',
-    ).firstMatch(trimmed);
-    if (dspTransferMatch != null) {
-      final dirLabel = _translateExactSystemString(
-        norm,
-        dspTransferMatch.group(3)!,
-      );
-      return '${dspTransferMatch.group(1)} ${dspTransferMatch.group(2)} $dirLabel';
     }
 
     // E. System UI label with parenthesized count/number (e.g., "All Official Languages (105)")
@@ -1286,14 +1243,7 @@ class AppLocalizations {
   }
 
   static String _restoreProtectedTokens(String source, String translated) {
-    var out = translated;
-    if (source.contains(r'$DIASPORA') && !out.contains(r'$DIASPORA')) {
-      out = out.replaceAll(
-        RegExp(r'\$\s*DIASPORA', caseSensitive: false),
-        r'$DIASPORA',
-      );
-    }
-    return out;
+    return translated;
   }
 
   static const List<String> _coreVocabulary = [
@@ -1329,9 +1279,6 @@ class AppLocalizations {
     'Recommended for Your Countries',
     'No matching languages or countries found.',
     'No matching countries found.',
-    'SAFETY NET',
-    'Ubuntu Emergency Fund',
-    'Medical, Legal, Bereavement & Repatriation',
     'MARKETPLACE',
     'Products',
     'Buy from diaspora businesses',
@@ -1353,14 +1300,6 @@ class AppLocalizations {
     'Farms',
     'Houses',
     'Rent, Lease or Buy',
-    'MY WALLET',
-    'Diaspora Social Points (DSP)',
-    'Earn & convert to tokens',
-    r'$DIASPORA Token',
-    'Hold, Invest, Spend, Swap or Trade',
-    'International Remittances',
-    'Town DDI Loans',
-    'Country DDI Loans',
     'Coming Soon',
     'QUICK SETTINGS',
     'Push Notifications',
@@ -1440,10 +1379,6 @@ class AppLocalizations {
       'Light Mode': 'Mwonekano Angavu',
       'Dark Mode': 'Mwonekano wa Giza',
       'System Default': 'Chaguo la Mfumo',
-      'SAFETY NET': 'MFUKO WA KINGA NA DHARURA',
-      'Ubuntu Emergency Fund': 'Mfuko wa Dharura wa Ubuntu',
-      'Medical, Legal, Bereavement & Repatriation':
-          'Matibabu, Sheria, Msiba na Kusafirisha Mwili',
       'MARKETPLACE': 'SOKO LA BIASHARA',
       'Products': 'Bidhaa',
       'Buy from diaspora businesses': 'Nunua kutoka biashara za diaspora',
@@ -1465,15 +1400,6 @@ class AppLocalizations {
       'Farms': 'Mashamba',
       'Houses': 'Nyumba',
       'Rent, Lease or Buy': 'Panga, Kodisha au Nunua',
-      'MY WALLET': 'POCHI YANGU',
-      'Diaspora Social Points (DSP)': 'Pointi za Kijamii za Diaspora (DSP)',
-      'Earn & convert to tokens': 'Kusanya na ubadilishe kuwa tokeni',
-      r'$DIASPORA Token': r'Tokeni ya $DIASPORA',
-      'Hold, Invest, Spend, Swap or Trade':
-          'Hifadhi, Wekeza, Tumia, Badilisha au Fanya Biashara',
-      'International Remittances': 'Kutuma Pesa Kimataifa',
-      'Town DDI Loans': 'Mikopo ya Uwekezaji wa Mji (DDI)',
-      'Country DDI Loans': 'Mikopo ya Uwekezaji wa Taifa (DDI)',
       'Coming Soon': 'Inakuja Hivi Karibuni',
       'QUICK ACTIONS': 'HATUA ZA HARAKA',
       'Invite family and friends': 'Alika familia na marafiki',
@@ -1557,10 +1483,6 @@ class AppLocalizations {
       'Light Mode': 'Mode clair',
       'Dark Mode': 'Mode sombre',
       'System Default': 'Par défaut du système',
-      'SAFETY NET': 'FILET DE SÉCURITÉ',
-      'Ubuntu Emergency Fund': 'Fonds d\'urgence Ubuntu',
-      'Medical, Legal, Bereavement & Repatriation':
-          'Médical, juridique, deuil et rapatriement',
       'MARKETPLACE': 'MARCHÉ',
       'Products': 'Produits',
       'Buy from diaspora businesses':
@@ -1583,15 +1505,6 @@ class AppLocalizations {
       'Farms': 'Fermes et terres agricoles',
       'Houses': 'Maisons',
       'Rent, Lease or Buy': 'Louer, prendre à bail ou acheter',
-      'MY WALLET': 'MON PORTEFEUILLE',
-      'Diaspora Social Points (DSP)': 'Points Sociaux Diaspora (DSP)',
-      'Earn & convert to tokens': 'Gagner et convertir en jetons',
-      r'$DIASPORA Token': r'Jeton $DIASPORA',
-      'Hold, Invest, Spend, Swap or Trade':
-          'Détenir, investir, dépenser, échanger',
-      'International Remittances': 'Transferts internationaux',
-      'Town DDI Loans': 'Prêts DDI municipaux',
-      'Country DDI Loans': 'Prêts DDI nationaux',
       'Coming Soon': 'Bientôt disponible',
       'QUICK ACTIONS': 'ACTIONS RAPIDES',
       'Invite family and friends': 'Inviter famille et amis',
@@ -1677,10 +1590,6 @@ class AppLocalizations {
       'Light Mode': 'Modo claro',
       'Dark Mode': 'Modo oscuro',
       'System Default': 'Predeterminado del sistema',
-      'SAFETY NET': 'RED DE SEGURIDAD',
-      'Ubuntu Emergency Fund': 'Fondo de Emergencia Ubuntu',
-      'Medical, Legal, Bereavement & Repatriation':
-          'Médico, legal, duelo y repatriación',
       'MARKETPLACE': 'MERCADO',
       'Products': 'Productos',
       'Buy from diaspora businesses': 'Compra en negocios de la diáspora',
@@ -1702,15 +1611,6 @@ class AppLocalizations {
       'Farms': 'Granjas y fincas',
       'Houses': 'Casas',
       'Rent, Lease or Buy': 'Alquilar, arrendar o comprar',
-      'MY WALLET': 'MI BILLETERA',
-      'Diaspora Social Points (DSP)': 'Puntos Sociales de la Diáspora (DSP)',
-      'Earn & convert to tokens': 'Gana y convierte en tokens',
-      r'$DIASPORA Token': r'Token $DIASPORA',
-      'Hold, Invest, Spend, Swap or Trade':
-          'Guardar, invertir, gastar o intercambiar',
-      'International Remittances': 'Remesas internacionales',
-      'Town DDI Loans': 'Prêts DDI municipales',
-      'Country DDI Loans': 'Préstamos DDI nacionales',
       'Coming Soon': 'Próximamente',
       'QUICK ACTIONS': 'ACCIONES RÁPIDAS',
       'Invite family and friends': 'Invitar a familiares y amigos',
@@ -1788,10 +1688,6 @@ class AppLocalizations {
       'Light Mode': 'Modo claro',
       'Dark Mode': 'Modo escuro',
       'System Default': 'Padrão do sistema',
-      'SAFETY NET': 'REDE DE PROTEÇÃO',
-      'Ubuntu Emergency Fund': 'Fundo de Emergência Ubuntu',
-      'Medical, Legal, Bereavement & Repatriation':
-          'Médico, jurídico, luto e repatriação',
       'MARKETPLACE': 'MERCADO',
       'Products': 'Produtos',
       'Buy from diaspora businesses': 'Compre de empresas da diáspora',
@@ -1813,12 +1709,6 @@ class AppLocalizations {
       'Farms': 'Fazendas e sítios',
       'Houses': 'Casas',
       'Rent, Lease or Buy': 'Alugar, arrendar ou comprar',
-      'MY WALLET': 'MINHA CARTEIRA',
-      'Diaspora Social Points (DSP)': 'Pontos Sociais da Diáspora (DSP)',
-      'Earn & convert to tokens': 'Ganhe e converta em tokens',
-      r'$DIASPORA Token': r'Token $DIASPORA',
-      'Hold, Invest, Spend, Swap or Trade':
-          'Guardar, investir, gastar ou negociar',
       'Coming Soon': 'Em breve',
       'QUICK ACTIONS': 'AÇÕES RÁPIDAS',
       'Invite family and friends': 'Convidar família e amigos',
@@ -1890,10 +1780,6 @@ class AppLocalizations {
       'Light Mode': 'الوضع الفاتح',
       'Dark Mode': 'الوضع الداكن',
       'System Default': 'افتراضي النظام',
-      'SAFETY NET': 'شبكة الأمان',
-      'Ubuntu Emergency Fund': 'صندوق طوارئ أوبونتو',
-      'Medical, Legal, Bereavement & Repatriation':
-          'الطوارئ الطبية والقانونية والعزاء وإعادة الجثمان',
       'MARKETPLACE': 'السوق',
       'Products': 'المنتجات',
       'Buy from diaspora businesses': 'اشترِ من شركات المغتربين',
@@ -1915,11 +1801,6 @@ class AppLocalizations {
       'Farms': 'المزارع',
       'Houses': 'المنازل',
       'Rent, Lease or Buy': 'استئجار أو تأجير أو شراء',
-      'MY WALLET': 'محفظتي',
-      'Diaspora Social Points (DSP)': 'نقاط الدياسبورا الاجتماعية (DSP)',
-      'Earn & convert to tokens': 'اكسب وحوّل إلى عملات رقمية',
-      r'$DIASPORA Token': r'عملة $DIASPORA',
-      'Hold, Invest, Spend, Swap or Trade': 'احتفظ أو استثمر أو أنفق أو تداول',
       'Coming Soon': 'قريباً',
       'QUICK ACTIONS': 'إجراءات سريعة',
       'Invite family and friends': 'دعوة العائلة والأصدقاء',
@@ -2039,8 +1920,6 @@ class AppLocalizations {
       'Light': '浅色',
       'Dark': '深色',
       'System': '跟随系统',
-      'SAFETY NET': '安全保障',
-      'Ubuntu Emergency Fund': 'Ubuntu 应急互助基金',
       'MARKETPLACE': '市场',
       'Products': '商品',
       'Services': '服务',
@@ -2054,7 +1933,6 @@ class AppLocalizations {
       'Land & Plots': '土地与地块',
       'Farms': '农场',
       'Houses': '房屋',
-      'MY WALLET': '我的钱包',
       'QUICK SETTINGS': '快捷设置',
     },
     'de': {

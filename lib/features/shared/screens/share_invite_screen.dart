@@ -311,7 +311,7 @@ class _ShareInviteBodyState extends ConsumerState<ShareInviteBody> {
     // ── Subtitle (multi-line)
     _drawText(
       canvas,
-      'Invite your family and friends—whether\nback home or abroad—to connect on\nDiaspora Nearby. Every person you bring\nearns you both crypto tokens!',
+      'Invite your family and friends—whether\nback home or abroad—to discover and\nconnect on Diaspora Nearby.',
       w / 2,
       400,
       fontSize: 24,
@@ -335,7 +335,7 @@ class _ShareInviteBodyState extends ConsumerState<ShareInviteBody> {
     // Progress header
     _drawText(
       canvas,
-      'Global TGE Progress',
+      'Global Community Growth',
       cardMargin + 24,
       555,
       fontSize: 21,
@@ -392,7 +392,7 @@ class _ShareInviteBodyState extends ConsumerState<ShareInviteBody> {
     );
     _drawText(
       canvas,
-      'Pulse TDE releases occur as we grow.',
+      'Discover and connect with your community worldwide.',
       w / 2,
       636,
       fontSize: 17,
@@ -533,7 +533,7 @@ class _ShareInviteBodyState extends ConsumerState<ShareInviteBody> {
 
   Widget _buildDirectShareButtons(BuildContext context, String code) {
     final message =
-        'Join me on Diaspora Nearby! Connect with people from your home country nearby or anywhere in the world. Connect with family and friends back home. Earn crypto tokens while doing it!';
+        'Join me on Diaspora Nearby! Discover and connect with people from your home country nearby and across the world.';
 
     return SizedBox(
       width: double.infinity,

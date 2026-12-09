@@ -70,7 +70,6 @@ import 'package:diaspora_nearby/features/governance/models/governance_unit.dart'
 // [NEW]
 import 'package:diaspora_nearby/features/more/widgets/business_registration_modal.dart'; // [NEW]
 import 'package:diaspora_nearby/features/community/widgets/share_community_dialog.dart'; // [NEW]
-import 'package:diaspora_nearby/features/dsp/screens/ddi_loans_screen.dart'; // [NEW]
 import 'package:diaspora_nearby/features/organization/screens/organization_detail_screen.dart'; // [NEW]
 import 'package:diaspora_nearby/features/dsp/screens/gvi_corridor_list_screen.dart'; // [NEW]
 
@@ -1707,8 +1706,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             // [UPDATED] Split location logic
             onPickLocation: _pickLocation,
             onSendLocation: _sendLocationMessage,
-            onSendToken: _sendToken,
-            onSendFiat: _sendFiat,
             onMediaSelected: _onMediaPicked, // [NEW] Callback for preview
             replyingTo: _replyingTo,
             onCancelReply: _clearReply,
@@ -2653,8 +2650,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       onSendDocument: _sendDocument,
                       onPickLocation: _pickLocation,
                       onSendLocation: _sendLocationMessage,
-                      onSendToken: _sendToken,
-                      onSendFiat: _sendFiat,
                       onMediaSelected: _onMediaPicked,
                       onCancelReply: _clearReply,
                       replyingTo: _replyingTo,
@@ -2699,8 +2694,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                   // [UPDATED] Split location logic
                   onPickLocation: _pickLocation,
                   onSendLocation: _sendLocationMessage,
-                  onSendToken: _sendToken,
-                  onSendFiat: _sendFiat,
                   onMediaSelected: _onMediaPicked, // [NEW] Callback for preview
                   onCancelReply: _clearReply,
                   replyingTo: _replyingTo,
@@ -3323,18 +3316,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                   ),
                 );
               },
-              onDDILoans: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  outerContext,
-                  MaterialPageRoute(
-                    builder: (context) => DdiLoansScreen(
-                      communityId: chat.communityId,
-                      community: community,
-                    ),
-                  ),
-                );
-              },
               onChamberOfCommerce: () {
                 Navigator.pop(context);
                 final profile =
@@ -3486,270 +3467,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           content: Text('Governance not initialized for this community.'),
         ),
       );
-    }
-  }
-
-  // $DIASPORA Token Transfer Logic (Smart Wallet) — 0ms Optimistic Bubble
-  Future<void> _sendToken(int amount, String? caption) async {
-    final chatRepo = ref.read(chatRepositoryProvider);
-    final currentUserId = chatRepo.currentUserId;
-    if (currentUserId == null) return;
-
-    String? toUserId = widget.pendingUserId ?? _activePartnerUserId;
-    if (toUserId == null && _activeChatId != null) {
-      final cachedChat = chatRepo.getCachedChat(_activeChatId!);
-      toUserId = cachedChat?.getOtherParticipantId(currentUserId);
-    }
-
-    final identity = ref.read(chatIdentityProvider);
-    final initialKey = _pendingDmCacheKey;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final tempId = 'temp_token_$now';
-    final displayContent = caption?.isNotEmpty == true
-        ? caption!
-        : 'Sent $amount \$DIASPORA';
-
-    // [PERF] Insert optimistic token transfer bubble on frame 0
-    final optimisticMessage = Message(
-      id: tempId,
-      chatId: initialKey,
-      senderId: identity?['id'] ?? currentUserId,
-      senderName: identity?['businessName'] ?? identity?['name'] ?? 'Me',
-      senderImage: identity?['profileImage'],
-      content: displayContent,
-      type: 'dsp_transfer',
-      timestamp: now,
-      status: 'sending',
-      metadata: {
-        'amount': amount,
-        'currency': 'DIASPORA',
-        'assetType': 'token',
-      },
-    );
-
-    ref
-        .read(pendingMessagesProvider.notifier)
-        .addMessage(initialKey, optimisticMessage);
-    _scrollToBottom(false);
-
-    final chatId = await _ensureChatCreated();
-    if (chatId == null) {
-      ref
-          .read(pendingMessagesProvider.notifier)
-          .removeMessage(initialKey, tempId);
-      return;
-    }
-
-    if (toUserId == null) {
-      final chat =
-          chatRepo.getCachedChat(chatId) ?? await chatRepo.getChat(chatId);
-      toUserId = chat?.getOtherParticipantId(currentUserId);
-    }
-
-    if (toUserId == null || toUserId.isEmpty) {
-      ref
-          .read(pendingMessagesProvider.notifier)
-          .removeMessage(initialKey, tempId);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              r'$DIASPORA token transfer currently only supported in Direct Messages.',
-            ),
-          ),
-        );
-      }
-      return;
-    }
-
-    final participants = _getParticipantsSync(chatId);
-
-    try {
-      await ref
-          .read(pointsServiceProvider)
-          .transferAsset(
-            fromUserId: currentUserId,
-            toUserId: toUserId,
-            amount: amount,
-            assetType: 'token',
-          );
-
-      await chatRepo.sendTextMessage(
-        chatId,
-        displayContent,
-        type: 'dsp_transfer',
-        senderIdOverride: identity?['id'],
-        senderNameOverride: identity?['businessName'] ?? identity?['name'],
-        senderImageOverride: identity?['profileImage'],
-        metadata: {
-          'amount': amount,
-          'currency': 'DIASPORA',
-          'assetType': 'token',
-        },
-        participants: participants,
-      );
-    } catch (e) {
-      debugPrint('TOKEN_TRANSFER: Error transferring token: $e');
-      if (mounted) {
-        final cleanMsg = e
-            .toString()
-            .split('\n')
-            .first
-            .replaceFirst(RegExp(r'^\[firebase_functions/[^\]]+\]\s*'), '');
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Transfer failed: $cleanMsg')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        ref
-            .read(pendingMessagesProvider.notifier)
-            .removeMessage(initialKey, tempId);
-        if (chatId != initialKey) {
-          ref
-              .read(pendingMessagesProvider.notifier)
-              .removeMessage(chatId, tempId);
-        }
-      }
-    }
-  }
-
-  // Fiat Remittance Send Logic — 0ms Optimistic Bubble
-  Future<void> _sendFiat(
-    double amount,
-    String currency,
-    double convertedAmount,
-    String receiverCurrency,
-    double exchangeRate,
-    String? caption,
-  ) async {
-    final chatRepo = ref.read(chatRepositoryProvider);
-    final currentUserId = chatRepo.currentUserId;
-    if (currentUserId == null) return;
-
-    String? toUserId = widget.pendingUserId ?? _activePartnerUserId;
-    if (toUserId == null && _activeChatId != null) {
-      final cachedChat = chatRepo.getCachedChat(_activeChatId!);
-      toUserId = cachedChat?.getOtherParticipantId(currentUserId);
-    }
-
-    final identity = ref.read(chatIdentityProvider);
-    final formattedAmount = amount.toStringAsFixed(
-      amount.truncateToDouble() == amount ? 0 : 2,
-    );
-    final formattedConverted = convertedAmount.toStringAsFixed(
-      convertedAmount.truncateToDouble() == convertedAmount ? 0 : 2,
-    );
-    final defaultCaption = currency != receiverCurrency && convertedAmount > 0
-        ? 'Sent $formattedAmount $currency (≈ $formattedConverted $receiverCurrency)'
-        : 'Sent $formattedAmount $currency';
-    final displayContent = caption?.isNotEmpty == true
-        ? caption!
-        : defaultCaption;
-
-    final initialKey = _pendingDmCacheKey;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final tempId = 'temp_fiat_$now';
-    final txMetadata = <String, dynamic>{
-      'amount': amount,
-      'currency': currency,
-      'convertedAmount': convertedAmount,
-      'convertedCurrency': receiverCurrency,
-      'exchangeRate': exchangeRate,
-      'deliveryMethod': 'Mobile Money / Bank Settlement',
-      'fee': 0.0,
-      'status': 'Completed',
-      'assetType': 'fiat',
-      'recipientId': ?toUserId,
-      'timestamp': now,
-    };
-
-    // [PERF] Insert optimistic fiat transfer bubble on frame 0
-    final optimisticMessage = Message(
-      id: tempId,
-      chatId: initialKey,
-      senderId: identity?['id'] ?? currentUserId,
-      senderName: identity?['businessName'] ?? identity?['name'] ?? 'Me',
-      senderImage: identity?['profileImage'],
-      content: displayContent,
-      type: 'money-transfer',
-      timestamp: now,
-      status: 'sending',
-      metadata: txMetadata,
-    );
-
-    ref
-        .read(pendingMessagesProvider.notifier)
-        .addMessage(initialKey, optimisticMessage);
-    _scrollToBottom(false);
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Remittance of $formattedAmount $currency sent successfully!',
-          ),
-          backgroundColor: Colors.green.shade700,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
-
-    final chatId = await _ensureChatCreated();
-    if (chatId == null) {
-      ref
-          .read(pendingMessagesProvider.notifier)
-          .removeMessage(initialKey, tempId);
-      return;
-    }
-
-    if (toUserId == null) {
-      final chat =
-          chatRepo.getCachedChat(chatId) ?? await chatRepo.getChat(chatId);
-      toUserId = chat?.getOtherParticipantId(currentUserId);
-      if (toUserId != null) {
-        txMetadata['recipientId'] = toUserId;
-      }
-    }
-
-    if (toUserId == null || toUserId.isEmpty) {
-      ref
-          .read(pendingMessagesProvider.notifier)
-          .removeMessage(initialKey, tempId);
-      return;
-    }
-
-    final participants = _getParticipantsSync(chatId);
-
-    try {
-      await chatRepo.sendTextMessage(
-        chatId,
-        displayContent,
-        type: 'money-transfer',
-        senderIdOverride: identity?['id'],
-        senderNameOverride: identity?['businessName'] ?? identity?['name'],
-        senderImageOverride: identity?['profileImage'],
-        metadata: txMetadata,
-        participants: participants,
-      );
-    } catch (e) {
-      debugPrint('FIAT_TRANSFER: Error sending fiat remittance: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Remittance failed: ${e.toString()}')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        ref
-            .read(pendingMessagesProvider.notifier)
-            .removeMessage(initialKey, tempId);
-        if (chatId != initialKey) {
-          ref
-              .read(pendingMessagesProvider.notifier)
-              .removeMessage(chatId, tempId);
-        }
-      }
     }
   }
 

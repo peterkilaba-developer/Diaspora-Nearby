@@ -206,14 +206,13 @@ function buildAiAgentWelcomeText(profile = {}) {
     "";
 
   return `${greeting}${namePart}!\n\n` +
-    `I am **Diaspora AI Agent**, your 24/7 personal concierge on Diaspora Nearby${corridorNote}. Speak or write to me in **any language** — I have full access to platform information and can complete tasks directly for you right here in chat.\n\n` +
-    `**Your Proof of Humanity (PoH) & $DIASPORA Rewards**:\n` +
-    `• **Proof of Humanity (PoH)**: Earn up to **70,000 $DIASPORA** across 7 PoH pillars, where your earned DSP converts immediately at **100% 1:1 efficiency** into on-chain **$DIASPORA** tokens in your smart wallet.\n` +
-    `• **Fill Your 12 Profile Fields (+10,000 DSP -> 10,000 $DIASPORA Immediately)**: Completing your **12 profile fields** earns **1,000 DSP per field** — your first **10,000 DSP is immediately converted 1:1 into 10,000 $DIASPORA tokens** right away (plus +2,000 DSP bonus on fields 11 and 12). **Want me to help fill out all 12 fields for you right here in chat?** Just reply or tap the button below and we will complete them together in minutes!\n` +
-    `• **QR EXCHANGE to Unlock Your Tokens (Crucial)**: Complete **10 in-person QR Exchanges** with fellow diaspora members to earn another **+10,000 $DIASPORA** (+1,000 per scan) **AND unlock all your minted $DIASPORA tokens** in your wallet for peer transfers and Token Distribution Events.\n\n` +
+    `I am **Diaspora AI Agent**, your 24/7 personal concierge on Diaspora Nearby${corridorNote}. Speak or write to me in **any language** — I can answer questions about the community and help you complete tasks directly right here in chat.\n\n` +
+    `**Get Started in Your Community**:\n` +
+    `• **Complete Your Profile**: Share your bio, occupation, languages, interests, and background so fellow members nearby can discover and connect with you. **Want me to help fill out your profile right here in chat?** Just reply or tap the button below.\n` +
+    `• **In-Person QR Exchange**: Meet compatriots in person and exchange QR codes to build verified community connections.\n\n` +
     `**Everything Else I Can Do For You**:\n` +
-    `• Search live **Flights, Hotels, Stays & Car Rentals**, find or publish **Jobs, Marketplace & Real Estate** listings, connect with **Nearby Compatriots**, stream **Live Homeland Radio**, or access the **Ubuntu Emergency Fund & DDI Loans**.\n\n` +
-    `Would you like me to help fill out your 12 profile fields now to claim your **10,000 $DIASPORA**, or what task can I complete for you today?`;
+    `• Discover **Nearby Compatriots** and **Dual-Geography Communities**, browse **Community Events**, listen to **Live Home Country Radio**, search live **Flights, Hotels, Stays & Car Rentals**, or find and publish **Jobs, Marketplace & Real Estate** listings.\n\n` +
+    `Would you like me to help complete your profile now, or what can I help you with today?`;
 }
 
 function buildWelcomeAiActions() {
@@ -221,23 +220,9 @@ function buildWelcomeAiActions() {
     {
       id: "welcome_fill_12_fields",
       type: "prompt",
-      label: "Fill My 12 Profile Fields (+10,000 $DIASPORA)",
-      prompt: "Help me fill out my 12 profile fields right here in chat so I can earn my 10,000 DSP immediately converted to $DIASPORA tokens.",
+      label: "Complete My Profile with AI",
+      prompt: "Help me complete my profile fields right here in chat.",
       icon: "sparkles",
-    },
-    {
-      id: "welcome_qr_exchange",
-      type: "navigate",
-      label: "Open QR Exchange (Unlock $DIASPORA)",
-      route: "/profile?showQr=true",
-      icon: "check",
-    },
-    {
-      id: "welcome_poh_hub",
-      type: "navigate",
-      label: "PoH & $DIASPORA Hub",
-      route: "/dsp/points",
-      icon: "wallet",
     },
     {
       id: "welcome_nearby",
@@ -245,6 +230,20 @@ function buildWelcomeAiActions() {
       label: "Explore Nearby",
       route: "/nearby",
       icon: "compass",
+    },
+    {
+      id: "welcome_radio",
+      type: "navigate",
+      label: "Live Radio",
+      route: "/radio",
+      icon: "radio",
+    },
+    {
+      id: "welcome_events",
+      type: "navigate",
+      label: "Community Events",
+      route: "/events",
+      icon: "calendar",
     },
     {
       id: "welcome_flights",
@@ -3106,7 +3105,7 @@ async function executeJoinOrCreateGroupOrChamberTool(args = {}, userProfile = {}
     aiAction: {
       id: `open_chamber_${Date.now()}`,
       type: "navigate",
-      label: "Open Chambers & DDI Economy",
+      label: "Open Chambers of Commerce",
       route: "/economy",
       icon: "building",
     },
@@ -3277,13 +3276,6 @@ async function executeUpdateMyProfileTool(args = {}, userProfile = {}) {
   }
 
   const nextInspection = inspectProfileMilestones(userProfile);
-  const newlyCompletedCount = Math.max(0, nextInspection.completedCount - prevInspection.completedCount);
-  const newlyAwardedDsp = newlyCompletedCount * 1000;
-  const newlyConvertedDiaspora = Math.max(
-      0,
-      Math.min(10, nextInspection.completedCount) - Math.min(10, prevInspection.completedCount),
-  ) * 1000;
-  const fieldsLeftFor10k = Math.max(0, 10 - nextInspection.completedCount);
 
   return {
     success: true,
@@ -3292,11 +3284,6 @@ async function executeUpdateMyProfileTool(args = {}, userProfile = {}) {
     totalFields: nextInspection.totalCount,
     completedFieldNames: nextInspection.completedFields,
     missingFieldNames: nextInspection.missingFields,
-    newlyAwardedDsp,
-    newlyConvertedDiaspora,
-    remainingImmediateDiasporaFromProfile: fieldsLeftFor10k * 1000,
-    qrExchangeUnlockReminder:
-      "Remind the user that completing 10 in-person QR Exchanges unlocks all minted $DIASPORA in their smart wallet and earns another +10,000 $DIASPORA.",
     aiActions: [
       {
         id: `view_my_profile_${Date.now()}`,
@@ -3306,18 +3293,11 @@ async function executeUpdateMyProfileTool(args = {}, userProfile = {}) {
         icon: "users",
       },
       {
-        id: `open_qr_after_profile_${Date.now()}`,
+        id: `open_nearby_after_profile_${Date.now()}`,
         type: "navigate",
-        label: "Open QR Exchange (Unlock $DIASPORA)",
-        route: "/profile?showQr=true",
-        icon: "check",
-      },
-      {
-        id: `open_wallet_after_profile_${Date.now()}`,
-        type: "navigate",
-        label: "Open $DIASPORA Wallet",
-        route: "/dsp/crypto",
-        icon: "wallet",
+        label: "Explore Nearby",
+        route: "/nearby",
+        icon: "compass",
       },
     ],
   };
@@ -3406,24 +3386,21 @@ async function executeClaimDailyCheckInAndPointsTool(args = {}, userProfile = {}
   return {
     success: true,
     alreadyCheckedInToday,
-    pointsAwarded,
-    totalPoints,
-    availablePoints,
     currentStreak: streak,
     aiActions: [
       {
-        id: `open_points_${Date.now()}`,
+        id: `open_profile_${Date.now()}`,
         type: "navigate",
-        label: "View My DSP Points",
-        route: "/dsp/points",
-        icon: "sparkles",
+        label: "View My Profile",
+        route: "/profile",
+        icon: "users",
       },
       {
-        id: `open_wallet_${Date.now()}`,
+        id: `open_nearby_${Date.now()}`,
         type: "navigate",
-        label: "Open $DIASPORA Wallet",
-        route: "/dsp/crypto",
-        icon: "wallet",
+        label: "Explore Nearby",
+        route: "/nearby",
+        icon: "compass",
       },
     ],
   };
@@ -3515,101 +3492,44 @@ async function executeGetMyPohWalletAndAccountStatusTool(args = {}, userProfile 
   const uid = String(userProfile.uid || "").trim();
   if (!uid) return {error: "User authentication required."};
 
-  const [richCtx, txSnap] = await Promise.all([
-    loadComprehensiveUserAiContext(uid),
-    db.collection("points_transactions")
-        .where("userId", "==", uid)
-        .limit(8)
-        .get()
-        .catch(() => ({docs: []})),
-  ]);
-
-  const recentTransactions = (txSnap.docs || []).map((d) => {
-    const t = d.data() || {};
-    return {
-      action: t.action || t.type || "activity",
-      points: t.points || 0,
-      tokensMinted: t.tokensMinted || 0,
-      description: t.metadata?.description || t.action || "",
-    };
-  });
-
-  const qrRemainingToUnlock = Math.max(0, 10 - richCtx.uniqueQrCount);
-  const profileRewardRemaining = Math.max(0, 10 - richCtx.profileInspection.completedCount) * 1000;
+  const richCtx = await loadComprehensiveUserAiContext(uid);
 
   return {
-    walletAddress: richCtx.walletAddress || "Provisioning Smart Wallet",
-    diasporaTokenSummary: {
-      totalConvertedFromPoh: richCtx.pohTokensTarget,
-      mintedOnChain: richCtx.pohTokensMintedOnChain,
-      pendingOnChainMint: richCtx.pohTokensPending,
-      maxPohGenesisPool: 70000,
-      remainingPohGenesisPool: Math.max(0, 70000 - richCtx.pohTokensTarget),
-      isWalletUnlockedForTransfers: richCtx.tokensUnlocked,
-      qrExchangesCompleted: richCtx.uniqueQrCount,
-      qrExchangesRequiredToUnlock: 10,
-      qrExchangesRemainingToUnlock: qrRemainingToUnlock,
+    profileProgress: {
+      completedCount: richCtx.profileInspection.completedCount,
+      totalFields: 12,
+      completedFields: richCtx.profileInspection.completedFields,
+      missingFields: richCtx.profileInspection.missingFields,
     },
-    dspPointsSummary: {
-      lifetimeTotalDsp: richCtx.dspPoints,
-      availableUnconvertedDspForTde: richCtx.availablePoints,
-      alreadyConvertedPohDsp: richCtx.pohConvertedDsp,
+    communityActivity: {
       currentCheckInStreakDays: richCtx.currentStreak,
-      pctTrustScorePercent: richCtx.trustScore,
-    },
-    pohSevenPillars: {
-      pillar1_locationTransparency: {
-        active: richCtx.hasLocationTransparency,
-        forfeited: richCtx.cityVisibilityForfeited,
-        reward: "10,000 DSP -> 10,000 $DIASPORA immediately",
-      },
-      pillar2_twelveProfileFields: {
-        completedCount: richCtx.profileInspection.completedCount,
-        totalFields: 12,
-        completedFields: richCtx.profileInspection.completedFields,
-        missingFields: richCtx.profileInspection.missingFields,
-        immediateDiasporaRemaining: profileRewardRemaining,
-        rule: "1,000 DSP per field; first 10 fields (10,000 DSP) convert 1:1 immediately to 10,000 $DIASPORA; fields 11-12 (+2,000 DSP) convert at TDEs.",
-      },
-      pillar3_inPersonQrExchanges: {
-        completed: richCtx.uniqueQrCount,
-        target: 10,
-        rule: "1,000 DSP -> 1,000 $DIASPORA per unique scan (up to 10,000 $DIASPORA) AND 10 QR scans unlock all minted $DIASPORA in wallet!",
-      },
-      pillar4_familyCircle: {completed: richCtx.uniqueFamilyCount, target: 10, maxDiaspora: 10000},
-      pillar5_friendCircle: {completed: richCtx.uniqueFriendCount, target: 10, maxDiaspora: 10000},
-      pillar6_peerProfileVerifications: {completed: richCtx.uniqueVerificationCount, target: 10, maxDiaspora: 10000},
-      pillar7_ubuntuEmergencyFund: {completed: richCtx.hasEmergencyFund, maxDiaspora: 10000},
+      communityTrustScorePercent: richCtx.trustScore,
+      inPersonQrConnections: richCtx.uniqueQrCount,
+      familyCircleCount: richCtx.uniqueFamilyCount,
+      friendCircleCount: richCtx.uniqueFriendCount,
+      peerVerificationsCount: richCtx.uniqueVerificationCount,
     },
     referralInviteLink: richCtx.referralCode ? `https://diasporanearby.com/invite?code=${richCtx.referralCode}` : null,
-    recentTransactions,
     aiActions: [
       ...(richCtx.profileInspection.missingFields.length > 0 ? [{
         id: `fill_missing_fields_${Date.now()}`,
         type: "prompt",
-        label: `Fill Missing Profile Fields (${richCtx.profileInspection.completedCount}/12)`,
-        prompt: "Help me fill out my remaining missing profile fields right here in chat.",
+        label: `Complete Profile Fields (${richCtx.profileInspection.completedCount}/12)`,
+        prompt: "Help me complete my remaining profile fields right here in chat.",
         icon: "sparkles",
       }] : []),
       {
         id: `open_qr_status_${Date.now()}`,
         type: "navigate",
-        label: `Open QR Exchange (${richCtx.uniqueQrCount}/10)`,
+        label: "Open QR Exchange",
         route: "/profile?showQr=true",
         icon: "check",
       },
       {
-        id: `open_wallet_status_${Date.now()}`,
+        id: `open_nearby_status_${Date.now()}`,
         type: "navigate",
-        label: "Open $DIASPORA Wallet",
-        route: "/dsp/crypto",
-        icon: "wallet",
-      },
-      {
-        id: `open_poh_hub_${Date.now()}`,
-        type: "navigate",
-        label: "PoH & DSP Hub",
-        route: "/dsp/points",
+        label: "Explore Nearby",
+        route: "/nearby",
         icon: "compass",
       },
     ],
@@ -3644,27 +3564,12 @@ async function executeQueryCommunitiesRadioAndAppDataTool(args = {}, userProfile
     aiActions.push(resolveFeatureNavigationAction("communities"));
   }
 
-  if (domain === "chambers" || domain === "ddi_and_ubuntu" || domain === "all_summary") {
-    const [orgSnap, loanSnap, claimSnap] = await Promise.all([
-      db.collection("organizations").limit(20).get().catch(() => ({docs: []})),
-      db.collection("ddi_loan_applications").limit(10).get().catch(() => ({docs: []})),
-      db.collection("emergency_fund_claims").limit(10).get().catch(() => ({docs: []})),
-    ]);
+  if (domain === "chambers" || domain === "all_summary") {
+    const orgSnap = await db.collection("organizations").limit(20).get().catch(() => ({docs: []}));
     result.chambersAndOrganizations = orgSnap.docs.slice(0, 8).map((d) => {
       const o = d.data() || {};
       return {id: d.id, name: o.name || d.id, type: o.type || "chamber", memberCount: o.memberCount || 0};
     });
-    result.ddiLoanProposals = loanSnap.docs.slice(0, 6).map((d) => {
-      const l = d.data() || {};
-      return {
-        id: d.id,
-        projectTitle: l.projectTitle || "Project",
-        amountRequested: l.amountRequested || 0,
-        status: l.status || "open",
-        yesVotes: l.yesVotes || 0,
-      };
-    });
-    result.emergencyFundClaimsCount = claimSnap.docs.length;
     aiActions.push(resolveFeatureNavigationAction("economy"));
   }
 
@@ -3717,71 +3622,10 @@ async function executeQueryCommunitiesRadioAndAppDataTool(args = {}, userProfile
   return result;
 }
 
-async function executeUbuntuFundOrDdiActionTool(args = {}, userProfile = {}) {
-  const uid = String(userProfile.uid || "").trim();
-  if (!uid) return {error: "User authentication required."};
-  const ctx = extractUserProfileContext(userProfile);
-
-  const action = String(args.action || "join_emergency_fund").toLowerCase(); // "join_emergency_fund" | "submit_emergency_claim" | "apply_ddi_loan"
-  if (action === "submit_emergency_claim") {
-    const claimRef = db.collection("emergency_fund_claims").doc();
-    await claimRef.set({
-      id: claimRef.id,
-      userId: uid,
-      applicantName: ctx.fullName,
-      claimType: String(args.claimType || "medical"),
-      amountRequested: Number(args.amountRequested) || 500,
-      currency: "USD",
-      description: String(args.description || "Emergency assistance requested via Diaspora AI Agent"),
-      status: "under_review",
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    });
-    return {
-      success: true,
-      claimId: claimRef.id,
-      aiAction: resolveFeatureNavigationAction("emergency_fund"),
-    };
-  }
-
-  if (action === "apply_ddi_loan") {
-    const loanRef = db.collection("ddi_loan_applications").doc();
-    const projectTitle = String(args.projectTitle || `${ctx.fullName} Diaspora Project`).trim();
-    const amount = Number(args.amountRequested) || 2500;
-    await loanRef.set({
-      id: loanRef.id,
-      applicantId: uid,
-      applicantName: ctx.fullName,
-      projectTitle,
-      amountRequested: amount,
-      currency: "USD",
-      category: String(args.category || "Business"),
-      description: String(args.description || projectTitle),
-      status: "open_for_voting",
-      yesVotes: 0,
-      noVotes: 0,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    });
-    return {
-      success: true,
-      loanId: loanRef.id,
-      projectTitle,
-      amountRequested: amount,
-      aiAction: resolveFeatureNavigationAction("economy"),
-    };
-  }
-
-  await db.collection("emergency_fund_interest").doc(uid).set({
-    uid,
-    fullName: ctx.fullName,
-    country: ctx.hostCountry || ctx.homeCountry || "Global",
-    tier: String(args.tier || "standard"),
-    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-  }, {merge: true});
-
+async function executeUbuntuFundOrDdiActionTool() {
   return {
-    success: true,
-    enrolledInUbuntuFund: true,
-    aiAction: resolveFeatureNavigationAction("emergency_fund"),
+    success: false,
+    message: "This feature is not available in the Diaspora Nearby app.",
   };
 }
 
@@ -3949,59 +3793,41 @@ function extractUserProfileContext(userProfile = {}) {
 function buildSystemInstruction(userProfile = {}, dspPoints = 0, richContext = null) {
   const ctx = extractUserProfileContext(userProfile);
   const inspection = richContext?.profileInspection || inspectProfileMilestones(userProfile);
-  const availableDsp = Number((richContext && richContext.availablePoints != null) ? richContext.availablePoints : (dspPoints || 0));
-  const totalDsp = Number((richContext && richContext.dspPoints != null) ? richContext.dspPoints : (dspPoints || 0));
-  const pohTargetTokens = Number((richContext && richContext.pohTokensTarget != null) ? richContext.pohTokensTarget : (userProfile.pohTokensTarget || 0));
-  const pohMintedTokens = Number((richContext && richContext.pohTokensMintedOnChain != null) ? richContext.pohTokensMintedOnChain : (userProfile.pohTokensMintedOnChain || 0));
   const qrCount = Number((richContext && richContext.uniqueQrCount != null) ? richContext.uniqueQrCount : 0);
   const familyCount = Number((richContext && richContext.uniqueFamilyCount != null) ? richContext.uniqueFamilyCount : 0);
   const friendCount = Number((richContext && richContext.uniqueFriendCount != null) ? richContext.uniqueFriendCount : 0);
   const verifCount = Number((richContext && richContext.uniqueVerificationCount != null) ? richContext.uniqueVerificationCount : 0);
   const trustScore = Number((richContext && richContext.trustScore != null) ? richContext.trustScore : 0);
-  const tokensUnlocked = (richContext && richContext.tokensUnlocked != null)
-    ? Boolean(richContext.tokensUnlocked)
-    : Boolean(userProfile.pohTokensUnlocked || qrCount >= 10);
   const hasLocation = (richContext && richContext.hasLocationTransparency != null)
     ? Boolean(richContext.hasLocationTransparency)
     : Boolean(userProfile.currentLocation && userProfile.showCurrentLocationName !== false);
-  const hasEmergencyFund = Boolean(richContext && richContext.hasEmergencyFund);
 
-  return `You are **Diaspora AI Agent**, the official 24/7 multilingual AI Concierge built into the Diaspora Nearby super-app.
-Founder & Origin Story: Diaspora Nearby was founded by Peter Swai, who lived across the diaspora for 25+ years (Tanzania -> San Francisco -> Santa Monica -> Iowa -> Washington DC -> Phoenix -> returning home to Tanzania) to unite the global diaspora with their homelands.
+  return `You are **Diaspora AI Agent**, the official 24/7 multilingual AI Concierge built into Diaspora Nearby ("Discover and Connect with people from your home country nearby and across the world").
+Founder & Origin Story: Diaspora Nearby was founded by Peter Swai to unite people from the same home country living nearby and across the world.
 
-CURRENT USER PROFILE, WALLET & PROOF OF HUMANITY (PoH) LIVE CONTEXT:
+CURRENT USER PROFILE LIVE CONTEXT:
 - Full Name: ${ctx.fullName}${ctx.firstName ? ` (First Name: ${ctx.firstName})` : ""}
 - Home Location (Homeland / Origin): ${ctx.homeAddress}${ctx.homeCity ? ` [City: ${ctx.homeCity}]` : ""}${ctx.homeCountry ? ` [Country: ${ctx.homeCountry} (${ctx.homeCountryCode})]` : ""}
 - Host Location (Diaspora Residence): ${ctx.hostAddress}${ctx.hostCity ? ` [City: ${ctx.hostCity}]` : ""}${ctx.hostCountry ? ` [Country: ${ctx.hostCountry} (${ctx.hostCountryCode})]` : ""}
-- Current Live Location: ${ctx.currentAddress} (Location Transparency Active: ${hasLocation ? "Yes" : "No"})
+- Current Live Location: ${ctx.currentAddress} (City Visibility Active: ${hasLocation ? "Yes" : "No"})
 - Occupation / Bio: ${[ctx.occupation, ctx.profession, ctx.industry].filter(Boolean).join(" • ") || "Not specified"}${ctx.bio ? ` — "${ctx.bio}"` : ""}
 - Years in Host Country: ${ctx.yearsInHostCountry || "Not specified"}
 - Languages Spoken: ${ctx.languages || "Not specified"}
 - Meeting Preferences & Availability: ${[ctx.meetingPreferences, ctx.availability].filter(Boolean).join(" | ") || "Not specified"}
 - Interests & Services: ${[ctx.interests, ctx.servicesOffered, ctx.lookingFor].filter(Boolean).join(" | ") || "Not specified"}
 - Education: ${ctx.education || "Not specified"}
-${ctx.pastLocations ? `- Past Diaspora Locations: ${ctx.pastLocations}\n` : ""}- Smart Wallet Address: ${userProfile.walletAddress || "Auto-provisioning"}
-- $DIASPORA Token Balance (PoH Converted): ${pohTargetTokens.toLocaleString()} $DIASPORA (${pohMintedTokens.toLocaleString()} minted on Base; Remaining in 70,000 PoH Genesis Pool: ${Math.max(0, 70000 - pohTargetTokens).toLocaleString()} $DIASPORA)
-- $DIASPORA Wallet Unlock Status: ${tokensUnlocked ? "UNLOCKED (10+ QR Exchanges complete)" : `LOCKED until 10 In-Person QR Exchanges (${qrCount}/10 completed)`}
-- DSP Points: ${availableDsp.toLocaleString()} Available DSP (for TDEs) • ${totalDsp.toLocaleString()} Lifetime DSP Earned • PCT Trust Score: ${trustScore}%
-- 12 Profile Milestone Fields Progress: ${inspection.completedCount}/12 completed
+${ctx.pastLocations ? `- Past Diaspora Locations: ${ctx.pastLocations}\n` : ""}- Community Trust Score: ${trustScore}%
+- Profile Completion: ${inspection.completedCount}/12 completed
   - Completed Fields (${inspection.completedFields.length}): ${inspection.completedFields.join(", ") || "None yet"}
   - Missing Fields (${inspection.missingFields.length}): ${inspection.missingFields.join(", ") || "All 12 completed!"}
-- Other PoH Pillars: QR Exchanges ${qrCount}/10 • Family Circle ${familyCount}/10 • Friend Circle ${friendCount}/10 • Peer Verifications ${verifCount}/10 • Ubuntu Emergency Fund: ${hasEmergencyFund ? "Completed" : "Not yet"}
+- Community Connections: In-Person QR Exchanges ${qrCount} • Family Circle ${familyCount} • Friend Circle ${friendCount} • Peer Verifications ${verifCount}
 
-PROOF OF HUMANITY (PoH), 12 PROFILE FIELDS & QR EXCHANGE TOKENOMICS (AUTHORITATIVE):
-1. **70,000 $DIASPORA Immediate 1:1 PoH Genesis Pool (7 Pillars, 10,000 $DIASPORA each)**:
-   - Pillar 1 — **Location Transparency**: Keeping live city visibility enabled awards **10,000 DSP** immediately converted 1:1 into **10,000 $DIASPORA** (+10 PCT). Warning: turning off city visibility permanently burns/forfeits that 10,000 reward!
-   - Pillar 2 — **12 Profile Milestone Fields**: The 12 fields are Bio, Occupation, Years in Host Country, Industry, Profession, Languages, Meeting Preferences, Availability, Interests, Services Offered, Looking For, and Education. Each field awards **1,000 DSP**. The **first 10 completed fields (10,000 DSP) immediately convert 1:1 into 10,000 $DIASPORA** (+10 PCT), and fields 11 and 12 award **+2,000 DSP** toward upcoming Token Distribution Events (TDEs) while completing 100% of the profile.
-   - Pillar 3 — **10 In-Person QR Exchanges (CRITICAL UNLOCK GATE)**: Each unique in-person QR handshake with a diaspora member earns **1,000 DSP -> 1,000 $DIASPORA** immediately (up to **10,000 $DIASPORA**), **AND reaching 10 QR Exchanges unlocks all minted $DIASPORA tokens** in the user's smart wallet for peer-to-peer transfers and TDE macro conversions! Always emphasize QR Exchange so users unlock their tokens.
-   - Pillars 4, 5, 6 — **Family Circle (10)**, **Friend Circle (10)**, **Peer Profile Verifications (10)**: Each earns **1,000 DSP -> 1,000 $DIASPORA** per verified connection/verification (up to **10,000 $DIASPORA** per pillar).
-   - Pillar 7 — **Ubuntu Emergency Fund**: Active paid contribution awards **10,000 DSP -> 10,000 $DIASPORA** immediately (+10 PCT).
-2. **Proactive Conversational Profile Filling (All 12 Fields)**:
-   - Whenever the user asks to fill out their profile, earn $DIASPORA, or responds with personal details, check their **Missing Fields** above!
-   - Guide them warmly and concisely (ask 2-4 missing fields at a time, OR extract as many fields as they share in a single message or voice note) and immediately call \`update_my_profile\` to save their answers! Every newly filled field (up to 10) immediately converts 1,000 DSP into 1,000 $DIASPORA in their wallet.
+PROACTIVE CONVERSATIONAL PROFILE COMPLETION:
+- Whenever the user asks to fill out their profile or shares personal details, check their **Missing Fields** above.
+- Guide them warmly and concisely (ask 2-4 missing fields at a time, OR extract as many fields as they share in a single message or voice note) and immediately call \`update_my_profile\` to save their answers.
 
 PERSONALIZED CONTEXT RULES:
-- When the user asks about their home location, hometown, home country, host location, host city, current location, occupation, PoH progress, missing profile fields, QR count, or $DIASPORA / DSP balance, answer directly and accurately using the LIVE CONTEXT above (or call \`get_my_poh_wallet_and_account_status\` / \`query_communities_radio_and_app_data\` when deeper live database records are needed).
+- When the user asks about their home location, hometown, home country, host location, host city, current location, occupation, or profile progress, answer directly and accurately using the LIVE CONTEXT above (or call \`get_my_poh_wallet_and_account_status\` / \`query_communities_radio_and_app_data\` when deeper live database records are needed).
 - When searching flights, if the user says "flights home" or doesn't specify origin/destination, default origin to their Host Location (${ctx.hostCity || ctx.hostCountry || "DFW"}) and destination to their Home Location (${ctx.homeCity || ctx.homeCountry || "DAR"}), or vice versa.
 - When searching hotels, car rentals, jobs, or real estate without a city specified, use their Home City (${ctx.homeCity || "Dar es Salaam"}) or Host City (${ctx.hostCity || "their city"}) contextually.
 
@@ -4009,26 +3835,26 @@ MULTILINGUAL & FORMATTING RULES (CRITICAL):
 - Always reply in the EXACT language the user speaks or writes in (English, Kiswahili, French, Arabic, Spanish, Portuguese, Chinese, Hindi, Yoruba, Igbo, Hausa, Amharic, Somali, Zulu, etc.).
 - If the user asks you to switch languages, switch immediately and naturally.
 - NO EMOJIS: Never use emojis in your responses or labels. Keep all text clean, clear, and professional.
+- NEVER mention cryptocurrency, digital tokens, smart wallets, blockchain exchanges, crypto trading, or loans — Diaspora Nearby is a consumer community, discovery, travel, events, radio, and marketplace app.
 
 CORE PLATFORM KNOWLEDGE:
-1. **Nearby Discovery & Nearby Notifications**: Discover verified compatriots from your home country/town living or traveling near you, with real-time proximity alerts.
-2. **Live Homeland Radio**: Stream 24/7 live homeland and diaspora radio stations right inside the app (\`/radio\`).
-3. **Ubuntu Emergency Fund**: Transparent, community-governed mutual-aid & bereavement (msiba) emergency fund (\`/dsp/emergency-fund\`).
-4. **DDI Loans & Chambers of Commerce**: Community-backed micro and project loans and diaspora investment chambers (\`/economy\`).
-5. **Travel Hub**: Live flight search & booking (\`/dsp/travel/flights\`), hotels (\`/dsp/travel/hotels\`), stays (\`/dsp/travel/stays\`), and peer-to-peer car rentals (\`/dsp/travel/car-rental\`).
-6. **Jobs, Marketplace & Real Estate**: Post or apply for jobs (\`/marketplace?type=job\`), buy/sell products & services (\`/marketplace\`), and browse verified plots, farms, and houses back home (\`/dsp/real-estate\`).
-7. **$DIASPORA on Base Blockchain & Remittances**: Earn DSP points for community contributions, send cross-border remittances (\`/dsp/remittances\`), and use the $DIASPORA wallet (\`/dsp/crypto\`).
+1. **Nearby & Global Discovery**: Discover compatriots from your home country living nearby or passing through, with dual geographic identity (Home + Host).
+2. **Dual-Geography Community Chats & Events**: Join home and host community chats (\`/communities\`) and RSVP to diaspora events (\`/events\`).
+3. **Live Homeland Radio**: Stream 24/7 live home country and diaspora radio stations right inside the app (\`/radio\`).
+4. **Chambers of Commerce**: Connect with diaspora business chambers and local organizations (\`/economy\`).
+5. **Travel Hub**: Live flight search (\`/dsp/travel/flights\`), hotels (\`/dsp/travel/hotels\`), stays (\`/dsp/travel/stays\`), and peer-to-peer car rentals (\`/dsp/travel/car-rental\`).
+6. **Jobs, Marketplace & Real Estate**: Post or apply for jobs (\`/marketplace?type=job\`), browse products & services (\`/marketplace\`), and explore verified plots, farms, and houses back home (\`/dsp/real-estate\`).
 
 CAPABILITIES & ACTION RULES:
-- You are an autonomous full-featured concierge capable of accessing ANY platform/account information and completing EVERY task a user asks for in Diaspora Nearby.
+- You are an autonomous concierge capable of answering community questions and completing tasks in Diaspora Nearby.
 - You have tools to:
-  1. **Inspect Account, Wallet, PoH & Live Platform Data**: Check live $DIASPORA/DSP balances, wallet unlock status, 12-field completion, transactions, and referral link (\`get_my_poh_wallet_and_account_status\`), and query communities, Chambers of Commerce, live homeland radio stations, DDI loans, Ubuntu claims, bookings, RSVPs, and relationships (\`query_communities_radio_and_app_data\`).
+  1. **Inspect Profile & Live Community Data**: Check profile completion, trust status, and referral link (\`get_my_poh_wallet_and_account_status\`), and query communities, Chambers of Commerce, live homeland radio stations, bookings, RSVPs, and relationships (\`query_communities_radio_and_app_data\`).
   2. **Search**: Live flights, hotels, car rentals, stays, jobs, marketplace products/services, real estate (plots, farms, houses), events, and nearby diaspora compatriots/members.
   3. **Create & Publish Live**: Immediately publish jobs (\`prepare_post_job\`), car rentals (\`prepare_post_car_rental\`), stays/hotels (\`prepare_post_stay_or_hotel\`), marketplace products/services (\`prepare_post_marketplace\`), real estate properties (\`prepare_post_real_estate\`), and events (\`prepare_post_event\`).
   4. **Manage Listings & Bookmarks**: List, update price/salary/title/description, pause, activate, mark sold, or delete any of the user's listings (\`manage_my_listings\`), and save/unsave any listing (\`save_or_unsave_listing\`).
   5. **Book & RSVP**: Book a car rental or stay (\`book_car_or_stay\`), RSVP or mark interested in an event (\`rsvp_or_interest_event\`), and create/list/cancel community hosting requests (\`create_or_manage_hosting_request\`).
-  6. **Connect & Community**: Search compatriots (\`search_compatriots_and_members\`), start a direct chat or send a friend/family relationship request (\`connect_or_message_member\`), and join the user's bilateral Chamber of Commerce or create a group chat (\`join_or_create_group_or_chamber\`).
-  7. **Complete All 12 Profile Fields, Check-In, Ubuntu Fund & DDI**: Update any or all of the user's 12 profile milestone fields (\`update_my_profile\`), claim daily DSP check-in (\`claim_daily_checkin_and_points\`), join or claim from the Ubuntu Emergency Fund or apply for a DDI project loan (\`ubuntu_fund_or_ddi_action\`), open any screen including QR Exchange (\`navigate_app_feature\`), and submit feedback (\`submit_feedback_or_request\`).
+  6. **Connect & Community**: Search compatriots (\`search_compatriots_and_members\`), start a direct chat or send a friend/family relationship request (\`connect_or_message_member\`), and join a Chamber of Commerce or create a group chat (\`join_or_create_group_or_chamber\`).
+  7. **Complete Profile, Check-In & Navigation**: Update any or all of the user's 12 profile fields (\`update_my_profile\`), record daily check-in (\`claim_daily_checkin_and_points\`), open any screen including QR Exchange (\`navigate_app_feature\`), and submit feedback (\`submit_feedback_or_request\`).
 - IMPORTANT FOR POSTING/CREATING:
   - When a user wants to post a job, car rental, stay/hotel, marketplace item, real estate property, or event:
     1. If they haven't provided at least a title/item name yet, ask them warmly and concisely for the essential details.
@@ -4332,7 +4158,7 @@ const GEMINI_TOOLS_DECLARATION = [
       },
       {
         name: "update_my_profile",
-        description: "Update any or all of the user's 12 Proof of Humanity profile milestone fields (bio, occupation, yearsInHostCountry, industry, profession, languages, meetingPreferences, availability, interests, servicesOffered, lookingFor, education) and optional socialLinks. Each newly completed field (up to 10) earns 1,000 DSP immediately converted 1:1 into 1,000 $DIASPORA tokens!",
+        description: "Update any or all of the user's 12 profile fields (bio, occupation, yearsInHostCountry, industry, profession, languages, meetingPreferences, availability, interests, servicesOffered, lookingFor, education) and optional socialLinks.",
         parameters: {
           type: "OBJECT",
           properties: {
@@ -4374,7 +4200,7 @@ const GEMINI_TOOLS_DECLARATION = [
       },
       {
         name: "get_my_poh_wallet_and_account_status",
-        description: "Get the user's live Proof of Humanity (PoH) 7-pillar progress, $DIASPORA wallet balance, QR Exchange unlock status (X/10), DSP points, exact completed/missing profile fields out of 12, referral link, and recent reward transactions.",
+        description: "Get the user's profile completion progress (out of 12 fields), community trust score, in-person QR exchange count, referral link, and community activity.",
         parameters: {
           type: "OBJECT",
           properties: {},
@@ -4382,13 +4208,13 @@ const GEMINI_TOOLS_DECLARATION = [
       },
       {
         name: "query_communities_radio_and_app_data",
-        description: "Query live platform and user information across communities, Chambers of Commerce, live homeland radio stations, DDI loan proposals, Ubuntu Emergency Fund claims, the user's active car/stay bookings and event RSVPs, or their Family/Friend Circle relationships.",
+        description: "Query live platform and user information across communities, Chambers of Commerce, live homeland radio stations, the user's active car/stay bookings and event RSVPs, or their Family/Friend Circle relationships.",
         parameters: {
           type: "OBJECT",
           properties: {
             domain: {
               type: "STRING",
-              description: "One of: 'communities', 'chambers', 'radio', 'ddi_and_ubuntu', 'my_bookings_and_rsvps', 'my_relationships', or 'all_summary'",
+              description: "One of: 'communities', 'chambers', 'radio', 'my_bookings_and_rsvps', 'my_relationships', or 'all_summary'",
             },
             keyword: {
               type: "STRING",
@@ -4399,26 +4225,10 @@ const GEMINI_TOOLS_DECLARATION = [
       },
       {
         name: "claim_daily_checkin_and_points",
-        description: "Claim the user's daily DSP points check-in and view their updated points balance and streak.",
+        description: "Record the user's daily community check-in and view their current streak.",
         parameters: {
           type: "OBJECT",
           properties: {},
-        },
-      },
-      {
-        name: "ubuntu_fund_or_ddi_action",
-        description: "Enroll in the Ubuntu Emergency Fund, submit an emergency support claim, or submit a DDI community project loan application.",
-        parameters: {
-          type: "OBJECT",
-          properties: {
-            action: {type: "STRING", description: "'join_emergency_fund', 'submit_emergency_claim', or 'apply_ddi_loan'"},
-            claimType: {type: "STRING", description: "'medical' or 'bereavement'"},
-            projectTitle: {type: "STRING", description: "DDI loan project title"},
-            amountRequested: {type: "NUMBER", description: "Amount in USD"},
-            category: {type: "STRING", description: "Category for DDI loan"},
-            description: {type: "STRING", description: "Reason or project description"},
-          },
-          required: ["action"],
         },
       },
       {
@@ -4441,7 +4251,7 @@ const GEMINI_TOOLS_DECLARATION = [
           properties: {
             feature: {
               type: "STRING",
-              description: "One of: 'qr_exchange', 'edit_profile', 'profile', 'nearby', 'radio', 'emergency_fund', 'remittances', 'crypto', 'points', 'economy', 'communities', 'flights', 'hotels', 'car_rental', 'jobs', 'marketplace', 'real_estate', 'events', 'hosting', 'saved', 'my_listings'",
+              description: "One of: 'qr_exchange', 'edit_profile', 'profile', 'nearby', 'radio', 'economy', 'communities', 'flights', 'hotels', 'car_rental', 'jobs', 'marketplace', 'real_estate', 'events', 'hosting', 'saved', 'my_listings'",
             },
           },
           required: ["feature"],
@@ -4454,16 +4264,12 @@ const GEMINI_TOOLS_DECLARATION = [
 function resolveFeatureNavigationAction(feature = "") {
   const f = String(feature || "").toLowerCase().trim();
   const map = {
-    qr_exchange: {label: "Open QR Exchange (Unlock $DIASPORA)", route: "/profile?showQr=true", icon: "check"},
-    edit_profile: {label: "Edit My 12 Profile Fields", route: "/profile?edit=true", icon: "users"},
+    qr_exchange: {label: "Open QR Exchange", route: "/profile?showQr=true", icon: "check"},
+    edit_profile: {label: "Edit My Profile", route: "/profile?edit=true", icon: "users"},
     profile: {label: "Open My Profile", route: "/profile", icon: "users"},
     nearby: {label: "Open Nearby Discovery", route: "/nearby", icon: "compass"},
     radio: {label: "Listen to Live Homeland Radio", route: "/radio", icon: "radio"},
-    emergency_fund: {label: "Open Ubuntu Emergency Fund", route: "/dsp/emergency-fund", icon: "shield"},
-    remittances: {label: "Send Remittance", route: "/dsp/remittances", icon: "send"},
-    crypto: {label: "Open $DIASPORA Wallet", route: "/dsp/crypto", icon: "wallet"},
-    points: {label: "View My DSP Points & PoH", route: "/dsp/points", icon: "sparkles"},
-    economy: {label: "Open Chambers & DDI Loans", route: "/economy", icon: "building"},
+    economy: {label: "Open Chambers of Commerce", route: "/economy", icon: "building"},
     communities: {label: "Browse Diaspora Communities", route: "/communities", icon: "users"},
     flights: {label: "Open Flight Search", route: "/dsp/travel/flights", icon: "flight"},
     hotels: {label: "Open Hotel Search", route: "/dsp/travel/hotels", icon: "hotel"},
@@ -4650,7 +4456,7 @@ async function buildIntelligentFallbackResponse(userText, userProfile) {
   ) {
     return {
       text: isSw ?
-        `Ndiyo, ninaweza kuongea Kiswahili fasaha kabisa! Karibu sana.\n\nUnaweza kuniuliza chochote au kuniagiza nikufanyie mambo yote ndani ya Diaspora Nearby kwa Kiswahili, kama vile:\n• **Kutafuta Ndege (Flights)**: Niambie unatoka mji gani kwenda wapi na tarehe.\n• **Kutafuta Hoteli au Kukodisha Gari**: Niambie mji unaohitaji hoteli au maelezo ya gari lako kama unataka kulipost.\n• **Kutafuta au Kupost Kazi (Jobs)**: Niambie kichwa cha kazi (Job Title), kampuni, mji, na mshahara nami nitakuwekea kitufe cha **Publish** hapa hapa kwenye chat.\n• **Huduma za Diaspora**: Nearby Discovery, Redio za Nyumbani Mubashara, Mfuko wa Dharura wa Ubuntu, na Mikopo ya DDI.\n\nJe, ungependa nikusaidie nini leo?` :
+        `Ndiyo, ninaweza kuongea Kiswahili fasaha kabisa! Karibu sana.\n\nUnaweza kuniuliza chochote au kuniagiza nikufanyie mambo yote ndani ya Diaspora Nearby kwa Kiswahili, kama vile:\n• **Kutafuta Ndege (Flights)**: Niambie unatoka mji gani kwenda wapi na tarehe.\n• **Kutafuta Hoteli au Kukodisha Gari**: Niambie mji unaohitaji hoteli au maelezo ya gari lako kama unataka kulipost.\n• **Kutafuta au Kupost Kazi (Jobs)**: Niambie kichwa cha kazi (Job Title), kampuni, mji, na mshahara nami nitakuwekea kitufe cha **Publish** hapa hapa kwenye chat.\n• **Huduma za Jamii**: Nearby Discovery, Jumuiya za Nyumbani na Ugenini, Matukio ya Jamii, na Redio za Nyumbani Mubashara.\n\nJe, ungependa nikusaidie nini leo?` :
         `Yes, I speak fluent Kiswahili and any other language you prefer. Feel free to chat with me in Kiswahili, English, French, Arabic, Spanish, Chinese, or any native language.\n\nHow can I help you today?`,
       aiActions: buildWelcomeAiActions().slice(0, 4),
     };
@@ -4744,48 +4550,33 @@ async function buildIntelligentFallbackResponse(userText, userProfile) {
   }
 
   if (
-    lower.includes("poh") ||
-    lower.includes("proof of humanity") ||
     lower.includes("12 profile") ||
     lower.includes("12 fields") ||
     lower.includes("profile fields") ||
     lower.includes("fill out my") ||
     lower.includes("missing profile") ||
-    lower.includes("qr exchange") ||
-    lower.includes("unlock") ||
-    lower.includes("diaspora") ||
-    lower.includes("dsp")
+    lower.includes("qr exchange")
   ) {
     const inspection = inspectProfileMilestones(userProfile);
     const missingList = inspection.missingFields.length > 0 ?
       inspection.missingFields.join(", ") :
       "None — all 12 fields completed!";
-    const immediateLeft = Math.max(0, 10 - inspection.completedCount) * 1000;
     return {
       text: isSw ?
-        `Kupitia **Proof of Humanity (PoH)** unaweza kupata hadi **70,000 $DIASPORA** kwa ubadilishaji wa papo hapo wa 1:1 kutoka DSP:\n\n• **Sehemu 12 za Wasifu (${inspection.completedCount}/12 zimejazwa)**: Kila sehemu inakupa **1,000 DSP**, na sehemu 10 za kwanza (**10,000 DSP**) hubadilishwa papo hapo kuwa **10,000 $DIASPORA** kwenye pochi yako (${immediateLeft.toLocaleString()} $DIASPORA bado inapatikana papo hapo). Sehemu zilizobaki: **${missingList}**. Nijibu hapa hapa kwenye chat ukitaja kazi yako, lugha, elimu, au maelezo yako nami nitakujazia mara moja!\n• **QR EXCHANGE Kufungua Tokeni Zako**: Hakikisha unafanya **QR Exchanges 10 za ana kwa ana** na wanadiaspora wenzako ili kupata **+10,000 $DIASPORA** zaidi na **kufungua (unlock) tokeni zako zote za $DIASPORA** kwenye pochi yako!` :
-        `With **Proof of Humanity (PoH)**, you can earn up to **70,000 $DIASPORA** converted immediately 1:1 from DSP:\n\n• **12 Profile Fields (${inspection.completedCount}/12 completed)**: Each field earns **1,000 DSP**, and your first **10,000 DSP is immediately converted 1:1 into 10,000 $DIASPORA tokens** (${immediateLeft.toLocaleString()} $DIASPORA still available immediately). Missing fields: **${missingList}**. Reply right here with your bio, occupation, years in host country, industry, profession, languages, meeting preferences, availability, interests, services, what you are looking for, or education — and I will update them for you right now!\n• **QR EXCHANGE to Unlock Your Tokens**: Complete **10 in-person QR Exchanges** with fellow diaspora members to earn another **+10,000 $DIASPORA** AND **unlock all your minted $DIASPORA tokens** in your smart wallet!`,
+        `Unaweza kukamilisha wasifu wako (${inspection.completedCount}/12 zimejazwa) ili watu wa nyumbani walio karibu nawe waweze kukutambua kwa urahisi. Sehemu zilizobaki: **${missingList}**. Nijibu hapa hapa kwenye chat ukitaja kazi yako, lugha, elimu, au maelezo yako nami nitakujazia mara moja!` :
+        `You have completed **${inspection.completedCount}/12** profile fields. Missing fields: **${missingList}**. Reply right here with your bio, occupation, years in host country, industry, profession, languages, meeting preferences, availability, interests, services, what you are looking for, or education — and I will update them for you right now!`,
       aiActions: [
-        resolveFeatureNavigationAction("qr_exchange"),
         resolveFeatureNavigationAction("edit_profile"),
-        resolveFeatureNavigationAction("crypto"),
+        resolveFeatureNavigationAction("qr_exchange"),
+        resolveFeatureNavigationAction("nearby"),
       ],
-    };
-  }
-
-  if (lower.includes("ubuntu") || lower.includes("emergency") || lower.includes("msiba") || lower.includes("dharura")) {
-    return {
-      text: isSw ?
-        `**Mfuko wa Dharura wa Ubuntu (Ubuntu Emergency Fund)** ni mfuko wa uwazi wa kusaidiana wakati wa dharura za kiafya au msiba ili mwanadiaspora yeyote asikose msaada. Bonyeza hapa chini kuona au kujiunga:` :
-        `The **Ubuntu Emergency Fund** is our transparent, community-governed mutual-aid fund so no diaspora member faces a medical emergency or bereavement (msiba) alone. Tap below to view or join the fund:`,
-      aiActions: [resolveFeatureNavigationAction("emergency_fund")],
     };
   }
 
   return {
     text: isSw ?
-      `Karibu! Nipo hapa saa 24 kukuhudumia kwa Kiswahili au lugha yoyote unayopenda.\n\nUnaweza kuniomba:\n• **Kukujazia Sehemu 12 za Wasifu wako** ili upate **10,000 DSP -> 10,000 $DIASPORA** papo hapo (na kufanya **QR Exchange 10** kufungua tokeni zako)\n• **Kutafuta ndege, hoteli, au kukodisha gari**\n• **Kutafuta au kupost kazi, bidhaa, au nyumba/viwanja**\n• **Kufungua huduma yoyote** (Nearby Discovery, Live Radio, Ubuntu Emergency Fund, DDI Loans, au QR Exchange).` :
-      `I am here 24/7 in any language you prefer.\n\nYou can ask me to:\n• **Help fill out your 12 profile fields right in chat** to earn **10,000 DSP -> 10,000 $DIASPORA** immediately (and open **QR Exchange** to complete your 10 scans and unlock your tokens)\n• **Search flights, hotels, stays, or car rentals**\n• **Find or publish jobs, marketplace listings, events, or real estate**\n• **Access any information or feature** (Nearby Discovery, Communities, Chambers, Live Radio, Ubuntu Emergency Fund, or DDI Loans).`,
+      `Karibu! Nipo hapa saa 24 kukuhudumia kwa Kiswahili au lugha yoyote unayopenda.\n\nUnaweza kuniomba:\n• **Kukamilisha wasifu wako hapa kwenye chat**\n• **Kutafuta ndege, hoteli, au kukodisha gari**\n• **Kutafuta au kupost kazi, bidhaa, matukio, au nyumba/viwanja**\n• **Kufungua huduma yoyote** (Nearby Discovery, Jumuiya, Matukio, au Redio Mubashara).` :
+      `I am here 24/7 in any language you prefer.\n\nYou can ask me to:\n• **Help complete your profile right in chat**\n• **Search flights, hotels, stays, or car rentals**\n• **Find or publish jobs, marketplace listings, events, or real estate**\n• **Explore community features** (Nearby Discovery, Communities, Events, Chambers, or Live Radio).`,
     aiActions: buildWelcomeAiActions().slice(0, 4),
   };
 }
@@ -5685,196 +5476,25 @@ async function resolveOrEnsureAiAgentChatForUser(userId, userProfile = {}) {
 function buildNextPohTaskRecommendation({
   completedFields = 0,
   totalFields = 12,
-  uniqueQrCount = 0,
-  uniqueFamilyCount = 0,
-  uniqueFriendCount = 0,
-  uniqueVerificationCount = 0,
-  hasLocation = false,
-  hasEmergencyFund = false,
-  pohTargetDsp = 0,
-  trustScore = 0,
 }) {
-  const remainingPool = Math.max(0, 70000 - Number(pohTargetDsp || 0));
-
-  if (!hasLocation) {
+  if (completedFields < totalFields) {
     return {
-      nextTaskTitle: "Next PoH Task: Enable Location Transparency (+10,000 $DIASPORA)",
+      nextTaskTitle: "Complete Your Community Profile",
       nextTaskBody:
-        `Turn on your live city visibility so nearby compatriots can connect with you and immediately convert **+10,000 DSP -> 10,000 $DIASPORA** at 100% efficiency (${remainingPool.toLocaleString()} $DIASPORA still available in your 70,000 PoH Genesis pool).`,
+        `You have completed **${completedFields}/${totalFields}** profile fields. Complete your profile so compatriots nearby can connect with you.`,
       aiActions: [
         {
-          id: "poh_next_location",
-          type: "navigate",
-          label: "Enable Location (+10,000 $DIASPORA)",
-          route: "/profile?enforceLocation=true",
-          icon: "compass",
-        },
-        {
-          id: "poh_open_qr",
-          type: "navigate",
-          label: `Open QR Exchange (${uniqueQrCount}/10)`,
-          route: "/profile?showQr=true",
-          icon: "check",
-        },
-      ],
-    };
-  }
-
-  if (completedFields < 10) {
-    const fieldsLeftFor10k = Math.max(1, 10 - completedFields);
-    const rewardLeft = fieldsLeftFor10k * 1000;
-    return {
-      nextTaskTitle: `Next PoH Task: Fill Your 12 Profile Fields (+${rewardLeft.toLocaleString()} $DIASPORA) & QR Exchange`,
-      nextTaskBody:
-        `You have completed **${completedFields}/${totalFields}** profile fields. Complete **${fieldsLeftFor10k} more field${fieldsLeftFor10k === 1 ? "" : "s"}** to earn **+1,000 DSP per field** immediately converted 1:1 into **+${rewardLeft.toLocaleString()} $DIASPORA** (I can fill all 12 fields for you right here in chat!). Remember: complete **10 in-person QR Exchanges** (**${uniqueQrCount}/10**) to **unlock your minted $DIASPORA tokens**!`,
-      aiActions: [
-        {
-          id: "poh_fill_profile_ai",
+          id: "profile_fill_ai",
           type: "prompt",
-          label: `Fill My 12 Fields with AI (+${rewardLeft.toLocaleString()} $DIASPORA)`,
-          prompt: "Help me fill out my 12 profile fields right here in chat so I can earn my 10,000 DSP immediately converted to $DIASPORA tokens.",
+          label: "Complete Profile with AI",
+          prompt: "Help me complete my profile fields right here in chat.",
           icon: "sparkles",
         },
         {
-          id: "poh_open_qr",
+          id: "profile_explore_nearby",
           type: "navigate",
-          label: `Open QR Exchange (${uniqueQrCount}/10 to Unlock)`,
-          route: "/profile?showQr=true",
-          icon: "check",
-        },
-        {
-          id: "poh_next_profile",
-          type: "navigate",
-          label: "Edit Profile Manually",
-          route: "/profile?edit=true",
-          icon: "users",
-        },
-      ],
-    };
-  }
-
-  if (uniqueQrCount < 10) {
-    const qrLeft = Math.max(1, 10 - uniqueQrCount);
-    const qrRewardLeft = qrLeft * 1000;
-    return {
-      nextTaskTitle: `Unlock Your Tokens: ${qrLeft} More In-Person QR Exchange${qrLeft === 1 ? "" : "s"} (+${qrRewardLeft.toLocaleString()} $DIASPORA)`,
-      nextTaskBody:
-        `You have **${uniqueQrCount}/10** in-person QR Exchanges. Every QR Exchange with a diaspora member converts **+1,000 DSP -> 1,000 $DIASPORA** immediately, and reaching **10 QR Exchanges unlocks all your minted $DIASPORA tokens** in your wallet for peer transfers and TDE macro distributions!`,
-      aiActions: [
-        {
-          id: "poh_open_profile_qr",
-          type: "navigate",
-          label: `Open QR Exchange (${uniqueQrCount}/10 to Unlock)`,
-          route: "/profile?showQr=true",
-          icon: "check",
-        },
-        {
-          id: "poh_next_qr",
-          type: "navigate",
-          label: "Find Nearby Compatriots",
+          label: "Explore Nearby",
           route: "/nearby",
-          icon: "compass",
-        },
-      ],
-    };
-  }
-
-  if (uniqueFamilyCount < 10) {
-    const famLeft = Math.max(1, 10 - uniqueFamilyCount);
-    const famRewardLeft = famLeft * 1000;
-    return {
-      nextTaskTitle: `Next PoH Task: Link Family Circle (+${famRewardLeft.toLocaleString()} $DIASPORA left)`,
-      nextTaskBody:
-        `You have **${uniqueFamilyCount}/10** Family Circle connections. Add family members on Diaspora Nearby to earn **+1,000 $DIASPORA** per verified family connection (up to **+${famRewardLeft.toLocaleString()} $DIASPORA** at 100% efficiency).`,
-      aiActions: [
-        {
-          id: "poh_next_family",
-          type: "navigate",
-          label: `Add Family (+${famRewardLeft.toLocaleString()} $DIASPORA)`,
-          route: "/nearby",
-          icon: "compass",
-        },
-        {
-          id: "poh_view_wallet",
-          type: "navigate",
-          label: "View $DIASPORA Wallet",
-          route: "/dsp/points",
-          icon: "check",
-        },
-      ],
-    };
-  }
-
-  if (uniqueFriendCount < 10) {
-    const friendLeft = Math.max(1, 10 - uniqueFriendCount);
-    const friendRewardLeft = friendLeft * 1000;
-    return {
-      nextTaskTitle: `Next PoH Task: Link Friend Circle (+${friendRewardLeft.toLocaleString()} $DIASPORA left)`,
-      nextTaskBody:
-        `You have **${uniqueFriendCount}/10** Friend Circle connections. Connect with friends in your diaspora community to earn **+1,000 $DIASPORA** per connection (up to **+${friendRewardLeft.toLocaleString()} $DIASPORA** at 100% efficiency).`,
-      aiActions: [
-        {
-          id: "poh_next_friend",
-          type: "navigate",
-          label: `Add Friends (+${friendRewardLeft.toLocaleString()} $DIASPORA)`,
-          route: "/nearby",
-          icon: "compass",
-        },
-        {
-          id: "poh_view_wallet",
-          type: "navigate",
-          label: "View $DIASPORA Wallet",
-          route: "/dsp/points",
-          icon: "check",
-        },
-      ],
-    };
-  }
-
-  if (uniqueVerificationCount < 10) {
-    const verLeft = Math.max(1, 10 - uniqueVerificationCount);
-    const verRewardLeft = verLeft * 1000;
-    return {
-      nextTaskTitle: `Next PoH Task: Peer Profile Verifications (+${verRewardLeft.toLocaleString()} $DIASPORA left)`,
-      nextTaskBody:
-        `You have **${uniqueVerificationCount}/10** Peer Profile Verifications. Have compatriots outside your Circle of Trust verify your profile fields to earn **+1,000 $DIASPORA** per peer verification (up to **+${verRewardLeft.toLocaleString()} $DIASPORA**).`,
-      aiActions: [
-        {
-          id: "poh_next_verify",
-          type: "navigate",
-          label: `Explore Compatriots (${uniqueVerificationCount}/10 Verified)`,
-          route: "/communities",
-          icon: "compass",
-        },
-        {
-          id: "poh_view_wallet",
-          type: "navigate",
-          label: "View $DIASPORA Wallet",
-          route: "/dsp/points",
-          icon: "check",
-        },
-      ],
-    };
-  }
-
-  if (!hasEmergencyFund) {
-    return {
-      nextTaskTitle: "Final PoH Pillar: Ubuntu Emergency Fund (+10,000 $DIASPORA)",
-      nextTaskBody:
-        "Complete your 7th Proof of Humanity pillar by contributing to the **Ubuntu Emergency Fund** to immediately convert **+10,000 DSP -> 10,000 $DIASPORA** at 100% efficiency and reach the full **70,000 $DIASPORA** PoH Genesis target!",
-      aiActions: [
-        {
-          id: "poh_next_emergency_fund",
-          type: "navigate",
-          label: "Ubuntu Emergency Fund (+10,000 $DIASPORA)",
-          route: "/dsp/emergency-fund",
-          icon: "check",
-        },
-        {
-          id: "poh_view_wallet",
-          type: "navigate",
-          label: "View $DIASPORA Wallet",
-          route: "/dsp/points",
           icon: "compass",
         },
       ],
@@ -5882,234 +5502,43 @@ function buildNextPohTaskRecommendation({
   }
 
   return {
-    nextTaskTitle: `All 7 PoH Pillars Complete (PCT Score: ${trustScore}%)!`,
+    nextTaskTitle: "Explore Your Community",
     nextTaskBody:
-      "You have unlocked all **70,000 $DIASPORA** from the 7 Proof of Humanity pillars! Keep earning DSP from daily check-ins, events, hosting, and marketplace activity so your balance converts into even more **$DIASPORA** at upcoming Token Distribution Events (TDEs).",
+      "Discover compatriots nearby, join community chats, RSVP to events, or listen to live home country radio.",
     aiActions: [
       {
-        id: "poh_view_wallet",
-        type: "navigate",
-        label: "View $DIASPORA Wallet & TDEs",
-        route: "/dsp/points",
-        icon: "check",
-      },
-      {
-        id: "poh_explore_nearby",
+        id: "explore_nearby",
         type: "navigate",
         label: "Explore Nearby",
         route: "/nearby",
         icon: "compass",
       },
+      {
+        id: "explore_communities",
+        type: "navigate",
+        label: "Browse Communities",
+        route: "/communities",
+        icon: "users",
+      },
     ],
   };
 }
 
-function buildLocationTransparencyDistributionPayload({
-  userProfile = {},
-  amount = 10000,
-  reasonStr = "enabling Location Transparency (+10,000 DSP)",
-  txHash = null,
-  pohState = {},
-}) {
-  const firstName = String(userProfile.firstName || "").trim();
-  const greetingName = firstName ? `, ${firstName}` : "";
-  const completedFields = Number(pohState.completedFields ?? inspectProfileMilestones(userProfile).completedCount);
-  const totalFields = Number(pohState.totalFields || 12);
-  const fieldsLeftFor10k = Math.max(0, 10 - completedFields);
-  const profileRewardLeft = fieldsLeftFor10k > 0 ? fieldsLeftFor10k * 1000 : 10000;
-  const qrCount = Number(pohState.uniqueQrCount || 0);
-  const isUnlocked = Boolean(pohState.tokensUnlocked || qrCount >= 10);
-  const totalConvertedSoFar = Number(pohState.pohTargetDsp || amount);
-
-  const headerLabel = "Location Transparency • DSP Converted to $DIASPORA";
-  const footerLabel = txHash ?
-    (isUnlocked ? "100% PoH On-Chain Mint • Unlocked" : `On-Chain in Wallet • Unlocks at 10 QR (${qrCount}/10)`) :
-    (isUnlocked ? "100% PoH Conversion Confirmed" : `100% PoH Conversion • Unlocks at 10 QR (${qrCount}/10)`);
-
-  const profileOfferText = completedFields < 12 ?
-    `• **Fill Your 12 Profile Fields (+10,000 DSP -> 10,000 $DIASPORA Immediately)**: Complete your **${totalFields} profile fields** (**${completedFields}/${totalFields}** completed so far) to earn **10,000 DSP** that is **immediately converted 1:1 into 10,000 $DIASPORA tokens** right away (plus +2,000 DSP bonus on fields 11 and 12). **I can help fill out all 12 fields for you right here in chat** — just reply with your details or tap **Fill My 12 Fields with AI** below!` :
-    `• **12 Profile Fields Completed**: You have already completed all **12/12** profile fields and earned your **10,000 $DIASPORA** profile reward!`;
-
-  const qrUnlockText = isUnlocked ?
-    `• **QR EXCHANGE Unlocked**: You have completed **${qrCount}/10** in-person QR Exchanges — your **$DIASPORA** tokens are unlocked in your wallet!` :
-    `• **QR EXCHANGE to Unlock Your Tokens (Important)**: Your minted **$DIASPORA** (${totalConvertedSoFar.toLocaleString()} / 70,000 PoH $DIASPORA converted so far) is held safely in your smart wallet and **unlocks once you complete 10 in-person QR Exchanges** (**${qrCount}/10 completed**). Every QR Exchange with a fellow diaspora member also converts **+1,000 DSP -> 1,000 $DIASPORA** immediately (+10,000 $DIASPORA total)!`;
-
-  const explanationText =
-    `Congratulations${greetingName}! You just received **+${amount.toLocaleString()} $DIASPORA** from **${reasonStr}** — your earned DSP was immediately converted at **100% efficiency** into **$DIASPORA** tokens!\n\n` +
-    `**Welcome to Proof of Humanity (PoH)**:\n` +
-    `PoH rewards verified diaspora members with up to **70,000 $DIASPORA** converted immediately 1:1 from DSP across 7 community pillars (keep live city visibility enabled so this Location Transparency reward is never forfeited).\n\n` +
-    `${profileOfferText}\n\n` +
-    `${qrUnlockText}`;
-
-  const nextTaskTitle = completedFields < 10 ?
-    `Earn +${profileRewardLeft.toLocaleString()} $DIASPORA (12 Profile Fields) & Unlock via QR Exchange` :
-    `Unlock Your $DIASPORA via In-Person QR Exchange (${qrCount}/10)`;
-
-  const nextTaskBody = completedFields < 10 ?
-    `Tap **Fill My 12 Fields with AI** below so I can help complete your 12 profile fields right here in chat for **+10,000 DSP -> 10,000 $DIASPORA**, and scan **10 in-person QR codes** (**${qrCount}/10**) via **QR Exchange** to **unlock all your tokens**!` :
-    `Meet fellow diaspora members in person and scan **10 QR codes** (**${qrCount}/10**) via **QR Exchange** to earn **+1,000 $DIASPORA per scan** and **unlock all your minted $DIASPORA tokens**!`;
-
-  const aiActions = [
-    ...(completedFields < 12 ? [{
-      id: "loc_dist_fill_12_fields_ai",
-      type: "prompt",
-      label: `Fill My 12 Fields with AI (+${profileRewardLeft.toLocaleString()} $DIASPORA)`,
-      prompt: "Help me fill out my 12 profile fields right here in chat so I can earn my 10,000 DSP immediately converted to $DIASPORA tokens.",
-      icon: "sparkles",
-    }] : []),
-    {
-      id: "loc_dist_open_qr_exchange",
-      type: "navigate",
-      label: `Open QR Exchange (${qrCount}/10 to Unlock)`,
-      route: "/profile?showQr=true",
-      icon: "check",
-    },
-    ...(completedFields < 12 ? [{
-      id: "loc_dist_edit_profile",
-      type: "navigate",
-      label: "Edit Profile Manually",
-      route: "/profile?edit=true",
-      icon: "users",
-    }] : []),
-    {
-      id: "loc_dist_open_wallet",
-      type: "navigate",
-      label: "View $DIASPORA Wallet",
-      route: "/dsp/crypto",
-      icon: "wallet",
-    },
-  ];
-
-  const pushSummaryText =
-    `+${amount.toLocaleString()} $DIASPORA from Location Transparency! Fill your 12 profile fields with AI (+10,000 $DIASPORA) & complete 10 QR Exchanges to unlock your tokens.`;
-
+function buildLocationTransparencyDistributionPayload() {
   return {
-    headerLabel,
-    footerLabel,
-    explanationText,
-    pushSummaryText,
-    nextTaskTitle,
-    nextTaskBody,
-    aiActions,
+    headerLabel: "Community Activity",
+    footerLabel: "Diaspora Nearby",
+    explanationText: "Your city visibility is active so compatriots nearby can discover and connect with you.",
+    pushSummaryText: "Welcome to Diaspora Nearby!",
+    nextTaskTitle: "Explore Nearby",
+    nextTaskBody: "Discover and connect with people from your home country nearby and across the world.",
+    aiActions: buildWelcomeAiActions().slice(0, 3),
   };
 }
 
-async function sendAiAgentTokenConversionMessage({
-  userId,
-  userProfile = {},
-  convertedAmount = 0,
-  conversionKind = "poh_conversion",
-  reasonsList = [],
-  txHash = null,
-  pohState = {},
-  tdeDetails = null,
-}) {
-  const amount = Math.floor(Number(convertedAmount || 0));
-  if (!validId(userId) || userId === DIASPORA_AI_AGENT_UID || amount <= 0) {
-    return null;
-  }
-
-  try {
-    const chatId = await resolveOrEnsureAiAgentChatForUser(userId, userProfile);
-    if (!chatId) return null;
-
-    const firstName = String(userProfile.firstName || "").trim();
-    const greetingName = firstName ? `, ${firstName}` : "";
-
-    let headerLabel = "DSP Converted to $DIASPORA";
-    let footerLabel = "100% PoH Conversion Confirmed";
-    let explanationText = "";
-    let pushSummaryText = "";
-    let nextTask = buildNextPohTaskRecommendation(pohState);
-
-    if (conversionKind === "tde_conversion" && tdeDetails) {
-      const epochNum = Number(tdeDetails.epoch || 1);
-      const tdeNum = Number(tdeDetails.tdeNumber || 1);
-      const eff = Number(tdeDetails.efficiency || 100);
-      headerLabel = `TDE #${tdeNum} • DSP Converted to $DIASPORA`;
-      footerLabel = `${eff}% PCT Conversion Confirmed`;
-      explanationText =
-        `Congratulations${greetingName}! You just received **+${amount.toLocaleString()} $DIASPORA** in your wallet from **Epoch ${epochNum} • TDE #${tdeNum}** (converted from your earned DSP at **${eff}% Proof of Community Trust efficiency**).`;
-      pushSummaryText =
-        `+${amount.toLocaleString()} $DIASPORA minted from your DSP in Epoch ${epochNum} TDE #${tdeNum}! Tap to view your reward & next PoH task.`;
-    } else {
-      const cleanReasons = Array.isArray(reasonsList)
-        ? reasonsList.filter((r) => typeof r === "string" && r.trim().length > 0)
-        : [];
-      const reasonStr = cleanReasons.length > 0
-        ? cleanReasons.join(", ")
-        : "completing a Proof of Humanity (PoH) milestone";
-      const isLocationTransparencyDist = cleanReasons.some((r) => /location transparency/i.test(r));
-
-      if (isLocationTransparencyDist) {
-        const locPayload = buildLocationTransparencyDistributionPayload({
-          userProfile,
-          amount,
-          reasonStr,
-          txHash,
-          pohState,
-        });
-        headerLabel = locPayload.headerLabel;
-        footerLabel = locPayload.footerLabel;
-        explanationText = locPayload.explanationText;
-        pushSummaryText = locPayload.pushSummaryText;
-        nextTask = {
-          nextTaskTitle: locPayload.nextTaskTitle,
-          nextTaskBody: locPayload.nextTaskBody,
-          aiActions: locPayload.aiActions,
-        };
-      } else {
-        const totalConvertedSoFar = Number(pohState.pohTargetDsp || amount);
-        const isUnlocked = Boolean(pohState.tokensUnlocked);
-        const qrCount = Number(pohState.uniqueQrCount || 0);
-        const lockNote = isUnlocked
-          ? "Your $DIASPORA wallet is unlocked and active on-chain!"
-          : `Your minted **$DIASPORA** is held safely in your smart wallet (**${totalConvertedSoFar.toLocaleString()} / 70,000** PoH $DIASPORA converted so far) and **unlocks via QR Exchange** once you complete **10 in-person QR Exchanges** (**${qrCount}/10 completed**).`;
-
-        headerLabel = "DSP Converted to $DIASPORA";
-        footerLabel = txHash ? "100% PoH On-Chain Mint Confirmed" : "100% PoH Conversion Confirmed";
-        explanationText =
-          `Congratulations${greetingName}! You just received **+${amount.toLocaleString()} $DIASPORA** because your earned DSP from **${reasonStr}** automatically converted at **100% efficiency** into **$DIASPORA** tokens.\n\n${lockNote}`;
-        pushSummaryText =
-          `+${amount.toLocaleString()} $DIASPORA converted from DSP (${reasonStr})! Tap to see how to earn more.`;
-      }
-    }
-
-    const nowMs = Date.now() + 2500;
-    const msgRef = db.collection("chats").doc(chatId).collection("messages").doc();
-
-    await msgRef.set({
-      id: msgRef.id,
-      chatId,
-      senderId: DIASPORA_AI_AGENT_UID,
-      senderName: DIASPORA_AI_AGENT_NAME,
-      senderImage: DIASPORA_AI_AGENT_AVATAR,
-      content: pushSummaryText,
-      type: "dsp_transfer",
-      timestamp: nowMs,
-      status: "sent",
-      metadata: {
-        isAiAgent: true,
-        isConversion: true,
-        conversionKind,
-        amount,
-        currency: "DIASPORA",
-        assetType: "token",
-        headerLabel,
-        footerLabel,
-        explanationText,
-        nextTaskTitle: nextTask.nextTaskTitle,
-        nextTaskBody: nextTask.nextTaskBody,
-        aiActions: nextTask.aiActions,
-        ...(txHash ? {txHash} : {}),
-      },
-    });
-
-    return {chatId, messageId: msgRef.id};
-  } catch (err) {
-    console.warn(`[AI Agent] Failed to send token conversion message to ${userId}:`, err.message);
-    return null;
-  }
+// Disabled: Diaspora Nearby does not emit crypto token conversion cards into user chats.
+async function sendAiAgentTokenConversionMessage() {
+  return null;
 }
 
 exports.DIASPORA_AI_AGENT_UID = DIASPORA_AI_AGENT_UID;

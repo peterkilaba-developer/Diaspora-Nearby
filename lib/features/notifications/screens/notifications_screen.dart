@@ -452,7 +452,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen>
         }
         break;
       case NotificationType.proxyRequest:
-        route = '/dsp/emergency-fund';
+        route = '/profile';
         shouldCompleteAction = true;
         break;
       case NotificationType.dspTransfer:
@@ -460,7 +460,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen>
         if (chatId != null && chatId.isNotEmpty) {
           route = '/chats/$chatId';
         } else {
-          route = '/dsp/points';
+          route = '/profile';
         }
         break;
 
@@ -574,12 +574,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen>
       case NotificationType.orgAnnouncement:
         break;
 
-      // ── Emergency Fund ──
+      // ── Legacy Community Activity ──
       case NotificationType.emergencyFundStaked:
       case NotificationType.emergencyFundPaymentSuccess:
       case NotificationType.emergencyFundMembershipActive:
       case NotificationType.emergencyFundDspRefunded:
-        route = '/dsp/emergency-fund';
+        route = '/profile';
         break;
 
       case NotificationType.system:

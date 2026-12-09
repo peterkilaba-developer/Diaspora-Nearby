@@ -241,7 +241,6 @@ class UserProfileFormState extends ConsumerState<UserProfileForm> {
     'Cars & Motorsport',
     'Coding & Open Source',
     'Cooking & Recipes',
-    'Crypto & Blockchain',
     'Dance',
     'DIY & Crafts',
     'Entrepreneurship',
@@ -1646,8 +1645,7 @@ class UserProfileFormState extends ConsumerState<UserProfileForm> {
                 const Text(
                   '• You will lose 10 PCT from your trust score immediately.\n'
                   '• Turning visibility back on later will NOT restore the +10.\n'
-                  '• This is a one-way action — there is no second chance.\n'
-                  '• Lower PCT means lower DSP → \$DIASPORA distribution during TDE releases.',
+                  '• This is a one-way action — there is no second chance.',
                   style: TextStyle(fontSize: 13, height: 1.4),
                 ),
                 const SizedBox(height: 16),

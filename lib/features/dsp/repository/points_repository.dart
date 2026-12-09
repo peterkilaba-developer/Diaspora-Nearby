@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -164,7 +163,7 @@ class PointsRepository {
               'name': country?.name ?? cleanName,
               'flag': country?.flag ?? '',
               'balance':
-                  '${points.toString().replaceAllMapped(RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"), (Match m) => "${m[1]},")} DSP',
+                  '${points.toString().replaceAllMapped(RegExp(r"(\d{1,3})(?=(\d{3})+(?!\d))"), (Match m) => "${m[1]},")} pts',
               'points': '$points',
               'cumulativeEarnings': '$cumulative',
               'memberPoints': '${data['memberPoints'] ?? 0}',
@@ -350,51 +349,7 @@ class PointsRepository {
         .startWith(0);
   }
 
-  // [NEW] Update Wallet Address
-  Future<void> updateWalletAddress(String userId, String walletAddress) async {
-    try {
-      if (walletAddress.isEmpty) return;
-      await _firestore.collection('user_points').doc(userId).update({
-        'walletAddress': walletAddress,
-        'lastUpdated': DateTime.now().toUtc().toIso8601String(),
-      });
-    } catch (e) {
-      debugPrint('Error updating wallet address: $e');
-      rethrow;
-    }
-  }
-
-  // [NEW] Get all system wallet addresses for the allocation table
-  Future<Map<String, String>> getSystemWallets() async {
-    try {
-      final doc = await _firestore
-          .collection('system_stats')
-          .doc('treasury')
-          .get();
-      if (doc.exists && doc.data() != null) {
-        final data = doc.data()!;
-        return {
-          'ecosystem': data['ecosystemWallet'] as String? ?? 'Pending TGE...',
-          'founders': data['foundersWallet'] as String? ?? 'Pending Vesting...',
-          'liquidity': data['liquidityWallet'] as String? ?? 'Pending...',
-        };
-      }
-      return {
-        'ecosystem': 'Pending TGE...',
-        'founders': 'Pending Vesting...',
-        'liquidity': 'Pending...',
-      };
-    } catch (e) {
-      debugPrint('Error fetching treasury wallets: $e');
-      return {
-        'ecosystem': 'Error loading...',
-        'founders': 'Error loading...',
-        'liquidity': 'Error loading...',
-      };
-    }
-  }
-
-  /// [NEW] Fetches all Pillars (100k+ DSP, 67+ PCT) for a given country.
+  /// [NEW] Fetches all Pillars (100k+ pts, 67+ PCT) for a given country.
   Future<List<UserPoints>> getPillars({String? countryCode}) async {
     Query query = _firestore
         .collection('user_points')
@@ -501,8 +456,6 @@ class PointsRepository {
       'dsp_transfer_received',
       'fiat_transfer_sent',
       'fiat_transfer_received',
-      'token_transfer_sent',
-      'token_transfer_received',
       'p2p_transfer',
       'b2b_transfer',
       'c2b_transfer',
@@ -542,7 +495,7 @@ class PointsRepository {
     }
   }
 
-  /// Evaluates 7 Proof of Humanity milestones and auto-credits 7,000 $DIASPORA token distribution if met.
+  /// Evaluates community onboarding milestones.
   Future<Map<String, dynamic>> evaluateWelcomeBonus() async {
     try {
       final callable = _functions.httpsCallable('evaluateWelcomeBonus');
@@ -700,34 +653,6 @@ class PointsRepository {
 
     _inFlightReferralCodeFutures[userId] = future;
     return future;
-  }
-
-  // Transfer liquid on-chain tokens ($DIASPORA) via Cloud Function
-  Future<void> transferAsset({
-    required String fromUserId,
-    required String toUserId,
-    required int amount,
-    required String assetType, // 'token'
-  }) async {
-    if (assetType == 'points') {
-      throw ArgumentError(
-        'DSP points cannot be transferred between users to preserve Proof of Community Trust (PCT) integrity.',
-      );
-    }
-    try {
-      final callable = _functions.httpsCallable('transferDiaspora');
-      await callable.call({
-        'toUserId': toUserId, // [FIX] param name match with Cloud Function
-        'amount': amount,
-        'assetType': assetType,
-        'idempotencyKey':
-            '${DateTime.now().microsecondsSinceEpoch}_${Random.secure().nextInt(1 << 32)}',
-      });
-      // The function handles the logic. We just await success.
-    } catch (e) {
-      debugPrint('Error transferring $assetType: $e');
-      rethrow;
-    }
   }
 
   // Get user's single referral code created at signup

@@ -8,7 +8,6 @@ import 'package:diaspora_nearby/theme/app_theme.dart';
 import 'package:diaspora_nearby/core/data/countries.dart' as country_data;
 import 'package:diaspora_nearby/features/auth/repository/auth_repository.dart';
 import 'package:diaspora_nearby/features/profile/repository/profile_repository.dart';
-import 'package:diaspora_nearby/features/dsp/providers/dsp_valuation_provider.dart';
 import 'package:diaspora_nearby/features/shared/widgets/country_picker_sheet.dart';
 import 'package:diaspora_nearby/features/travel/models/peer_listing.dart';
 import 'package:diaspora_nearby/features/travel/services/peer_listing_repository.dart';
@@ -432,7 +431,6 @@ class _PeerListingDetailScreenState
   Future<void> _showHotelBookingComingSoonDialog() async {
     final theme = Theme.of(context);
     final profile = ref.read(userProfileProvider).value;
-    final valuation = ref.read(dspValuationProvider);
     final guestCountryCode = (profile?.hostCountryCode ?? 'US').toUpperCase();
     final hotelCountryCode = _resolvedListingCountryCode(_listing);
     final baseCountryCode = _baseCurrencyCountryCode(
@@ -454,11 +452,6 @@ class _PeerListingDetailScreenState
         '${CurrencyHelper.currencySymbol(guestCountryCode)} ${CurrencyHelper.formatFiatAmount(guestTotal)}';
     final localTotalFormatted =
         '${CurrencyHelper.currencySymbol(hotelCountryCode)} ${CurrencyHelper.formatFiatAmount(localTotal)}';
-    final diasporaTotalFormatted = CurrencyHelper.formatDiasporaTokenPrice(
-      localTotal,
-      hotelCountryCode,
-      dspPriceFloorUsd: valuation.impliedValueUsd,
-    );
 
     await showDialog<void>(
       context: context,
@@ -556,7 +549,7 @@ class _PeerListingDetailScreenState
                       _dialogSummaryRow(
                         theme,
                         LucideIcons.tag,
-                        '$guestTotalFormatted  ·  ≈ $localTotalFormatted  ·  ≈ $diasporaTotalFormatted',
+                        '$guestTotalFormatted  ·  ≈ $localTotalFormatted',
                         isLast: true,
                       ),
                     ],
@@ -745,13 +738,11 @@ class _PeerListingDetailScreenState
     );
   }
 
-  /// Builds the 3-tier price display block for the detail screen header:
+  /// Builds the 2-tier price display block for the detail screen header:
   /// 1. Guest Host Currency (primary)
   /// 2. Hotel/Listing Location Local Fiat
-  /// 3. $DIASPORA token equivalent
   Widget _buildThreePriceHeaderBlock(ThemeData theme, PeerListing listing) {
     final profile = ref.watch(userProfileProvider).value;
-    final valuation = ref.watch(dspValuationProvider);
     final suffix = (_isHotel || _isStay) ? '/night' : '/day';
 
     final guestCountryCode = (profile?.hostCountryCode ?? 'US').toUpperCase();
@@ -773,8 +764,6 @@ class _PeerListingDetailScreenState
         '${CurrencyHelper.currencySymbol(guestCountryCode)} ${CurrencyHelper.formatFiatAmount(guestAmount)}$suffix';
     final localFormatted =
         '≈ ${CurrencyHelper.currencySymbol(hotelCountryCode)} ${CurrencyHelper.formatFiatAmount(localFiatAmount)}$suffix';
-    final diasporaFormatted =
-        '≈ ${CurrencyHelper.formatDiasporaTokenPrice(localFiatAmount, hotelCountryCode, dspPriceFloorUsd: valuation.impliedValueUsd)}$suffix';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -799,17 +788,6 @@ class _PeerListingDetailScreenState
             fontSize: 12,
             fontWeight: FontWeight.w600,
             color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
-          ),
-        ),
-        const SizedBox(height: 2),
-        // 3. Diaspora Token
-        Text(
-          diasporaFormatted,
-          textAlign: TextAlign.end,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: AppTheme.accent.withValues(alpha: 0.85),
           ),
         ),
       ],
@@ -1619,7 +1597,6 @@ class _PeerListingDetailScreenState
 
   Widget _buildGuestBookingSection(ThemeData theme, PeerListing listing) {
     final profile = ref.watch(userProfileProvider).value;
-    final valuation = ref.watch(dspValuationProvider);
     final guestCountryCode = (profile?.hostCountryCode ?? 'US').toUpperCase();
     final hotelCountryCode = _resolvedListingCountryCode(listing);
     final baseCountryCode = _baseCurrencyCountryCode(listing, hotelCountryCode);
@@ -1960,15 +1937,6 @@ class _PeerListingDetailScreenState
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '≈ ${CurrencyHelper.formatDiasporaTokenPrice(totalLocalAmount, hotelCountryCode, dspPriceFloorUsd: valuation.impliedValueUsd)}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.accent.withValues(alpha: 0.85),
                     ),
                   ),
                 ],

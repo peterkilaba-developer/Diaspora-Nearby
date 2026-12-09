@@ -744,7 +744,6 @@ exports.onDdiApplicationNotify = functions.firestore
     const applicationId = context.params.applicationId;
     const chatRoute = after.discussionChatId ? `/chats/${after.discussionChatId}` : "/notifications";
     const business = after.businessName || "A local business";
-    const amount = Number(after.requestedAmount || 0).toLocaleString("en-US");
 
     if (!before && after.voting && after.voting.status === "open") {
       const community = await getCommunity(after.communityId);
@@ -752,9 +751,9 @@ exports.onDdiApplicationNotify = functions.firestore
       const closes = formatDate(after.voting.closesAt);
       await notifyUsers(recipients, () => ({
         type: "ddi_vote_open",
-        title: "🗳️ Vote on a community loan",
-        body: `${business} is requesting ${amount} $DIASPORA in ${after.communityName || "your community"}.` +
-          `${closes ? ` Voting closes ${closes}.` : ""}`,
+        title: "Community proposal open for input",
+        body: `${business} submitted a community proposal in ${after.communityName || "your community"}.` +
+          `${closes ? ` Feedback closes ${closes}.` : ""}`,
         targetUserId: after.applicantId,
         route: chatRoute,
         dedupKey: `ddi_vote_open_${applicationId}`,
@@ -773,10 +772,10 @@ exports.onDdiApplicationNotify = functions.firestore
         after.voting.outcome === "approved";
       await notifyUser(after.applicantId, {
         type: "ddi_vote_result",
-        title: approved ? "🎉 Your loan was approved by the community" : "Community vote closed",
+        title: approved ? "Community proposal approved" : "Community poll closed",
         body: approved ?
-          `${after.communityName || "Your community"} approved ${business}'s ${amount} $DIASPORA request.` :
-          `${business}'s loan request didn't pass this time. Review the discussion for feedback.`,
+          `${after.communityName || "Your community"} approved ${business}'s proposal.` :
+          `${business}'s proposal did not pass this time. Review the discussion for feedback.`,
         route: chatRoute,
         dedupKey: `ddi_vote_result_${applicationId}`,
         additionalData: { applicationId, chatId: after.discussionChatId || "" },

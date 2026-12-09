@@ -59,7 +59,6 @@ class ChatMoreMenuSheet extends ConsumerWidget {
   final VoidCallback onCreateCommunityGroup;
   final VoidCallback onCreateCommunityEvent;
   final VoidCallback onCreateCommunityOrg;
-  final VoidCallback onDDILoans;
   final VoidCallback onLeaderElections;
   final VoidCallback? onChamberOfCommerce;
   final VoidCallback? onChambersOfCommerce;
@@ -95,7 +94,6 @@ class ChatMoreMenuSheet extends ConsumerWidget {
     required this.onCreateCommunityGroup,
     required this.onCreateCommunityEvent,
     required this.onCreateCommunityOrg,
-    required this.onDDILoans,
     required this.onLeaderElections,
     this.onChamberOfCommerce,
     this.onChambersOfCommerce,
@@ -287,13 +285,6 @@ class ChatMoreMenuSheet extends ConsumerWidget {
         community?.type == 'country' ||
         chat.id.contains('_country_') ||
         (community?.id.contains('_country_') ?? false);
-    final isTown =
-        community?.type == 'town' ||
-        community?.type == 'city' ||
-        chat.id.contains('_town_') ||
-        chat.id.contains('_city_') ||
-        (community?.id.contains('_town_') ?? false) ||
-        (community?.id.contains('_city_') ?? false);
     final isHostLocation =
         community?.locationType == 'host' ||
         chat.locationType == 'host' ||
@@ -304,16 +295,6 @@ class ChatMoreMenuSheet extends ConsumerWidget {
         chat.locationType == 'home' ||
         chat.id.contains('_home_') ||
         (community?.id.contains('_home_') ?? false);
-
-    // DDI is ONLY available for host/home town and host/home country communities (NOT state/province, continent, or global)
-    final isDDIAvailable =
-        isCommunity &&
-        (isTown || isCountry) &&
-        (isHostLocation || isHomeLocation);
-
-    final ddiTitle = isCountry
-        ? (isHostLocation ? 'Host Country DDI Loans' : 'Home Country DDI Loans')
-        : (isHostLocation ? 'Host Town DDI Loans' : 'Home Town DDI Loans');
 
     return Container(
       decoration: BoxDecoration(
@@ -900,22 +881,6 @@ class ChatMoreMenuSheet extends ConsumerWidget {
                     subtitle: 'Register a business in this community',
                     onTap: onCreateCommunityOrg,
                   ),
-                  // Diaspora Direct Investments: limited to home/host town and home/host country communities
-                  if (isDDIAvailable) ...[
-                    AppBottomSheetItem(
-                      icon: LucideIcons.landmark,
-                      iconColor: Colors.orange,
-                      iconBgColor: Colors.orange.withValues(alpha: 0.1),
-                      customIconWidget: Image.asset(
-                        'assets/icons/logo-orange-transparent-24.png',
-                        width: 22,
-                        height: 22,
-                      ),
-                      title: ddiTitle,
-                      subtitle: 'Apply for community-backed investment loans',
-                      onTap: onDDILoans,
-                    ),
-                  ],
                   // Bilateral Chamber of Commerce for Host Country
                   if (isHostLocation &&
                       isCountry &&
@@ -950,7 +915,7 @@ class ChatMoreMenuSheet extends ConsumerWidget {
                     title: 'Council of Community Leaders',
                     subtitle: (governanceUnit?.isActiveElection ?? false)
                         ? 'Active council election in progress'
-                        : 'Elect council members and treasury signers',
+                        : 'Elect community council leaders',
                     onTap: onLeaderElections,
                   ),
                 ],

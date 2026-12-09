@@ -92,8 +92,6 @@ class _EconomyHubScreenState extends ConsumerState<EconomyHubScreen>
   @override
   Widget build(BuildContext context) {
     final profileAsync = ref.watch(userProfileProvider);
-    final isAdmin = profileAsync.value?.isAdmin == true;
-    final homeCountry = profileAsync.value?.homeCountry;
     final profile = profileAsync.value;
     final currentLang = ref.watch(currentWorldLanguageProvider);
     final currentTheme = ref.watch(themeProvider);
@@ -155,35 +153,7 @@ class _EconomyHubScreenState extends ConsumerState<EconomyHubScreen>
             const SizedBox(height: 16),
 
             // ============================================
-            // SECTION 1: SAFETY NET (Emergency Fund first)
-            // ============================================
-            _buildSectionHeader(
-              context,
-              ref,
-              'SAFETY NET',
-              LucideIcons.shieldAlert,
-            ),
-            _buildSectionContainer(
-              context,
-              child: Column(
-                children: [
-                  _buildRow(
-                    context,
-                    ref: ref,
-                    icon: LucideIcons.shieldAlert,
-                    iconColor: Colors.red.shade400,
-                    title: 'Ubuntu Emergency Fund',
-                    subtitle: 'Medical, Legal, Bereavement & Repatriation',
-                    explorationAction: ExplorationAction.economyEmergencyFund,
-                    onTap: () => context.push('/dsp/emergency-fund'),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ============================================
-            // SECTION 2: MARKETPLACE
+            // SECTION 1: MARKETPLACE
             // ============================================
             _buildSectionHeader(
               context,
@@ -322,79 +292,7 @@ class _EconomyHubScreenState extends ConsumerState<EconomyHubScreen>
             const SizedBox(height: 16),
 
             // ============================================
-            // SECTION 5: MY WALLET
-            // ============================================
-            _buildSectionHeader(context, ref, 'MY WALLET', LucideIcons.wallet),
-            _buildSectionContainer(
-              context,
-              child: Column(
-                children: [
-                  _buildRow(
-                    context,
-                    ref: ref,
-                    icon: LucideIcons.coins,
-                    iconColor: AppTheme.accent,
-                    title: 'Diaspora Social Points (DSP)',
-                    subtitle: 'Earn & convert to tokens',
-                    explorationAction: ExplorationAction.walletView,
-                    onTap: () => context.push('/dsp/points'),
-                  ),
-                  _buildRow(
-                    context,
-                    ref: ref,
-                    icon: LucideIcons.coins,
-                    iconColor: Colors.orange,
-                    title: r'$DIASPORA Token',
-                    subtitle: 'Hold, Invest, Spend, Swap or Trade',
-                    explorationAction: ExplorationAction.economyCrypto,
-                    onTap: () => context.push('/dsp/crypto'),
-                    useLogoImage: true,
-                  ),
-                  if (isAdmin)
-                    _buildRow(
-                      context,
-                      ref: ref,
-                      icon: LucideIcons.send,
-                      iconColor: AppTheme.accent,
-                      title: 'International Remittances',
-                      subtitle: 'Send money to ${homeCountry ?? 'home'}',
-                      explorationAction: ExplorationAction.economyRemittances,
-                      onTap: () => context.push('/dsp/remittances'),
-                      isComingSoon: true,
-                    ),
-                  if (isAdmin)
-                    _buildRow(
-                      context,
-                      ref: ref,
-                      icon: LucideIcons.landmark,
-                      iconColor: AppTheme.accent,
-                      title: 'Town DDI Loans',
-                      subtitle:
-                          'Local community business loans (up to \$1M) — funded by town treasury',
-                      explorationAction: ExplorationAction.economyDfdi,
-                      onTap: () => context.push('/dsp/dfdi'),
-                      isComingSoon: true,
-                    ),
-                  if (isAdmin)
-                    _buildRow(
-                      context,
-                      ref: ref,
-                      icon: LucideIcons.trendingUp,
-                      iconColor: AppTheme.accent,
-                      title: 'Country DDI Loans',
-                      subtitle:
-                          'Large-scale member loans (\$1M+) — funded by country treasury',
-                      explorationAction: ExplorationAction.economyDfdi,
-                      onTap: () => context.push('/dsp/dfdi'),
-                      isComingSoon: true,
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ============================================
-            // SECTION 6: QUICK SETTINGS
+            // SECTION 5: QUICK SETTINGS
             // ============================================
             _buildSectionHeader(
               context,
@@ -714,7 +612,6 @@ class _EconomyHubScreenState extends ConsumerState<EconomyHubScreen>
     required VoidCallback onTap,
     String? explorationAction,
     bool isComingSoon = false,
-    bool useLogoImage = false,
   }) {
     final theme = Theme.of(context);
     final translatedTitle = AppLocalizations.tr(ref, title);
@@ -745,17 +642,7 @@ class _EconomyHubScreenState extends ConsumerState<EconomyHubScreen>
                 color: iconColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: useLogoImage
-                  ? Padding(
-                      padding: const EdgeInsets.all(8),
-                      child: Image.asset(
-                        'assets/icons/logo-orange-transparent-24.png',
-                        width: 20,
-                        height: 20,
-                        fit: BoxFit.contain,
-                      ),
-                    )
-                  : Icon(icon, color: iconColor, size: 20),
+              child: Icon(icon, color: iconColor, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(

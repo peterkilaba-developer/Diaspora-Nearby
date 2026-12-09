@@ -403,33 +403,6 @@ class CurrencyHelper {
     );
     return parts.length > 1 ? '$intPart.${parts[1]}' : intPart;
   }
-
-  /// Converts a local-currency amount to its `$DIASPORA` token equivalent
-  /// using the dynamic price floor ([dspPriceFloorUsd], fallback [_baseDspToUsd]).
-  static double localToDiasporaToken(
-    double amount,
-    String? countryCode, {
-    double dspPriceFloorUsd = _baseDspToUsd,
-  }) {
-    final usd = toUsd(amount, countryCode ?? 'US');
-    final floor = dspPriceFloorUsd > 0 ? dspPriceFloorUsd : _baseDspToUsd;
-    return usd / floor;
-  }
-
-  /// Formats a local-currency price into a compact `$DIASPORA` token string.
-  /// e.g. "85K $DIASPORA" or "1.2M $DIASPORA"
-  static String formatDiasporaTokenPrice(
-    double amount,
-    String? countryCode, {
-    double dspPriceFloorUsd = _baseDspToUsd,
-  }) {
-    final tokens = localToDiasporaToken(
-      amount,
-      countryCode,
-      dspPriceFloorUsd: dspPriceFloorUsd,
-    );
-    return '${formatCompact(tokens)} \$DIASPORA';
-  }
 }
 
 class _CurrencyInfo {

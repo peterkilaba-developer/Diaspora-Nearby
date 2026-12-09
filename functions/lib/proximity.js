@@ -1163,8 +1163,8 @@ async function processAutomaticProximityPair({
     // Send push notifications to BOTH users after points are awarded
     await Promise.all([
         sendPushToUser(moverId, {
-            title: "🎉 +1,000 DSP Earned!",
-            body: `You and ${peerName} connected in person for ${dwellMinutes}+ minutes in ${moverCity}. 1,000 DSP has been added to your wallet!`,
+            title: "In-Person Connection Verified!",
+            body: `You and ${peerName} connected in person for ${dwellMinutes}+ minutes in ${moverCity}.`,
             type: "proximity_reward",
             targetUserId: peer.id,
             city: moverCity,
@@ -1173,8 +1173,8 @@ async function processAutomaticProximityPair({
             apnsThreadId: "proximity_reward",
         }),
         sendPushToUser(peer.id, {
-            title: "🎉 +1,000 DSP Earned!",
-            body: `You and ${moverName} connected in person for ${dwellMinutes}+ minutes in ${moverCity}. 1,000 DSP has been added to your wallet!`,
+            title: "In-Person Connection Verified!",
+            body: `You and ${moverName} connected in person for ${dwellMinutes}+ minutes in ${moverCity}.`,
             type: "proximity_reward",
             targetUserId: moverId,
             city: moverCity,
@@ -1607,8 +1607,8 @@ async function processGrassrootsGatheringGuest({
 
     await Promise.all([
         sendPushToUser(guestUid, {
-            title: "🎉 +1,000 DSP Grassroots Gathering!",
-            body: `Your ${dwellMinutes}+ minute gathering with ${hostName} at "${eventTitle}" was verified! 1,000 DSP added to your wallet.`,
+            title: "Community Gathering Verified!",
+            body: `Your ${dwellMinutes}+ minute gathering with ${hostName} at "${eventTitle}" was verified.`,
             type: "grassroots_gathering_reward",
             targetUserId: hostUid,
             city,
@@ -1618,8 +1618,8 @@ async function processGrassrootsGatheringGuest({
             apnsThreadId: "grassroots_gathering_reward",
         }),
         sendPushToUser(hostUid, {
-            title: "🎉 +1,000 DSP Host Reward!",
-            body: `${guestName} attended "${eventTitle}" with you for ${dwellMinutes}+ minutes! 1,000 DSP added to your wallet.`,
+            title: "Community Gathering Verified!",
+            body: `${guestName} attended "${eventTitle}" with you for ${dwellMinutes}+ minutes.`,
             type: "grassroots_gathering_reward",
             targetUserId: guestUid,
             city,

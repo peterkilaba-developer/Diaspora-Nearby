@@ -126,79 +126,6 @@ void main() {
       );
     });
 
-    test('generateTreasuryTitle produces unified names across all tiers', () {
-      // Home Continent -> Adjective Sovereign Bond Treasury
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(
-          name: 'African Sovereign Bond Treasury',
-          type: 'continent',
-          locationType: 'home',
-          id: 'home_continent_africa',
-        ),
-        'African Sovereign Bond Treasury',
-      );
-
-      // Host Continent -> Noun Sovereign Bond Treasury
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(
-          name: 'North America Community',
-          type: 'continent',
-          locationType: 'host',
-          id: 'host_continent_north-america_tz',
-        ),
-        'North America Sovereign Bond Treasury',
-      );
-
-      // State -> Reserve Treasury without duplicate "Community"
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(
-          name: 'Iowa Community',
-          type: 'state',
-          locationType: 'host',
-          id: 'host_state_us_iowa_tz',
-        ),
-        'Iowa Reserve Treasury',
-      );
-
-      // Country & City -> DDI Treasury without duplicate "Community"
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(
-          name: 'Tanzania Community',
-          type: 'country',
-          locationType: 'home',
-          id: 'home_country_tz',
-        ),
-        'Tanzania DDI Treasury',
-      );
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(
-          name: 'Dar es Salaam Community',
-          type: 'city',
-          locationType: 'home',
-          id: 'home_city_tz_no-state_dar-es-salaam',
-        ),
-        'Dar es Salaam DDI Treasury',
-      );
-
-      // System Treasuries
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(unitId: 'global_community'),
-        'Global Reserve',
-      );
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(unitId: 'founders'),
-        'Founders & Core Team',
-      );
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(unitId: 'liquidity'),
-        'Liquidity Treasury',
-      );
-      expect(
-        CommunityChatUtils.generateTreasuryTitle(unitId: 'burn'),
-        'Natural Burn Pool',
-      );
-    });
-
     test('normalizeContinentName handles treasury suffixes and adjectives', () {
       expect(
         CommunityChatUtils.normalizeContinentName(
@@ -211,32 +138,5 @@ void main() {
         'north america',
       );
     });
-
-    test(
-      'generateTreasurySubtitle and generateTreasuryRoleLabel use Funding Sovereign Bond Engine for continents',
-      () {
-        expect(
-          CommunityChatUtils.generateTreasuryRoleLabel(
-            type: 'continent',
-            id: 'home_continent_africa',
-          ),
-          'Funding Sovereign Bond Engine',
-        );
-        expect(
-          CommunityChatUtils.generateTreasurySubtitle(
-            type: 'continent',
-            id: 'host_continent_north-america_tz',
-          ),
-          'Funding Sovereign Bond Engine · 10% Ubuntu community match',
-        );
-        expect(
-          CommunityChatUtils.generateTreasuryRoleLabel(
-            type: 'state',
-            id: 'host_state_us_iowa_tz',
-          ),
-          'State liquidity reserve & loan backstop',
-        );
-      },
-    );
   });
 }

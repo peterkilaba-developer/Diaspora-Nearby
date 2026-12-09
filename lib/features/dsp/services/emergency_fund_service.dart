@@ -116,28 +116,7 @@ class EmergencyFundService {
     );
   }
 
-  // --- $DIASPORA Contribution ---
-
-  /// Quotes how many $DIASPORA tokens are required to cover the $100 contribution
-  /// at the current implied price. Returns `{ amountDiaspora, pricePerToken, usd }`.
-  Future<Map<String, dynamic>> quoteDiasporaContribution() async {
-    final result = await FirebaseFunctions.instance
-        .httpsCallable('getEmergencyFundContributionQuote')
-        .call();
-    return Map<String, dynamic>.from(result.data as Map);
-  }
-
-  /// Pays the $100-equivalent contribution in $DIASPORA tokens.
-  /// Server-side: quotes price, transfers from user's smart wallet
-  /// to the fund treasury, activates membership, refunds DSP promissory.
-  Future<Map<String, dynamic>> payContributionInDiaspora() async {
-    final result = await FirebaseFunctions.instance
-        .httpsCallable('payEmergencyFundInDiaspora')
-        .call();
-    return Map<String, dynamic>.from(result.data as Map);
-  }
-
-  // --- Interest List (insufficient-balance waiting list) ---
+  // --- Interest List ---
 
   /// Record this user's interest in joining the fund.
   /// Used when balance is too low to contribute right now.
@@ -322,9 +301,6 @@ class EmergencyFundService {
           'accepted': true,
         });
   }
-
-  // Stripe payment flows removed: fund membership is paid in $DIASPORA only.
-  // See [quoteDiasporaContribution] and [payContributionInDiaspora] above.
 
   // Update proxy designation — creates a request that the proxy must accept
   Future<void> updateProxy({

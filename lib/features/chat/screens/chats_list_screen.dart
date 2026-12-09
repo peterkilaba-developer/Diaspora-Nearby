@@ -124,39 +124,23 @@ class _ChatsListScreenState extends ConsumerState<ChatsListScreen> {
         ? ' connecting your $homeCountry roots with $hostCity and the global diaspora'
         : '';
     return '$greeting$namePart!\n\n'
-        'I am **Diaspora AI Agent**, your 24/7 personal concierge on Diaspora Nearby$corridorNote. Speak or write to me in **any language** — I have full access to platform information and can complete tasks directly for you right here in chat.\n\n'
-        '**Your Proof of Humanity (PoH) & \$DIASPORA Rewards**:\n'
-        '• **Proof of Humanity (PoH)**: Earn up to **70,000 \$DIASPORA** across 7 PoH pillars, where your earned DSP converts immediately at **100% 1:1 efficiency** into on-chain **\$DIASPORA** tokens in your smart wallet.\n'
-        '• **Fill Your 12 Profile Fields (+10,000 DSP -> 10,000 \$DIASPORA Immediately)**: Completing your **12 profile fields** earns **1,000 DSP per field** — your first **10,000 DSP is immediately converted 1:1 into 10,000 \$DIASPORA tokens** right away (plus +2,000 DSP bonus on fields 11 and 12). **Want me to help fill out all 12 fields for you right here in chat?** Just reply or tap the button below and we will complete them together in minutes!\n'
-        '• **QR EXCHANGE to Unlock Your Tokens (Crucial)**: Complete **10 in-person QR Exchanges** with fellow diaspora members to earn another **+10,000 \$DIASPORA** (+1,000 per scan) **AND unlock all your minted \$DIASPORA tokens** in your wallet for peer transfers and Token Distribution Events.\n\n'
-        '**Everything Else I Can Do For You**:\n'
-        '• Search live **Flights, Hotels, Stays & Car Rentals**, find or publish **Jobs, Marketplace & Real Estate** listings, connect with **Nearby Compatriots**, stream **Live Homeland Radio**, or access the **Ubuntu Emergency Fund & DDI Loans**.\n\n'
-        'Would you like me to help fill out your 12 profile fields now to claim your **10,000 \$DIASPORA**, or what task can I complete for you today?';
+        'I am **Diaspora AI Agent**, your 24/7 multilingual concierge on Diaspora Nearby$corridorNote. Speak or write to me in **any language** — I can answer questions and help you get the most out of the community right here in chat.\n\n'
+        '**What I Can Help You Do**:\n'
+        '• **Complete Your Profile**: Fill out your Dual Geographic Identity, languages, occupation, and interests so compatriots nearby and worldwide can find you.\n'
+        '• **Discover & Connect**: Find people from your home country nearby or passing through, join local and global community chats, and browse upcoming diaspora events.\n'
+        '• **Listen & Explore**: Stream **Live Homeland Radio**, search **Flights, Hotels, Stays & Car Rentals**, or browse **Marketplace, Jobs & Real Estate** listings.\n\n'
+        'How can I help you today?';
   }
 
   static List<Map<String, dynamic>> buildLocalWelcomeAiActions() {
     return <Map<String, dynamic>>[
       <String, dynamic>{
-        'id': 'welcome_fill_12_fields',
+        'id': 'welcome_fill_profile',
         'type': 'prompt',
-        'label': r'Fill My 12 Profile Fields (+10,000 $DIASPORA)',
+        'label': 'Complete My Profile',
         'prompt':
-            r'Help me fill out my 12 profile fields right here in chat so I can earn my 10,000 DSP immediately converted to $DIASPORA tokens.',
+            'Help me complete my Diaspora Nearby profile right here in chat.',
         'icon': 'sparkles',
-      },
-      <String, dynamic>{
-        'id': 'welcome_qr_exchange',
-        'type': 'navigate',
-        'label': r'Open QR Exchange (Unlock $DIASPORA)',
-        'route': '/profile?showQr=true',
-        'icon': 'check',
-      },
-      <String, dynamic>{
-        'id': 'welcome_poh_hub',
-        'type': 'navigate',
-        'label': r'PoH & $DIASPORA Hub',
-        'route': '/dsp/points',
-        'icon': 'wallet',
       },
       <String, dynamic>{
         'id': 'welcome_nearby',
@@ -164,6 +148,20 @@ class _ChatsListScreenState extends ConsumerState<ChatsListScreen> {
         'label': 'Explore Nearby',
         'route': '/nearby',
         'icon': 'compass',
+      },
+      <String, dynamic>{
+        'id': 'welcome_radio',
+        'type': 'navigate',
+        'label': 'Home Country Radio',
+        'route': '/radio',
+        'icon': 'radio',
+      },
+      <String, dynamic>{
+        'id': 'welcome_events',
+        'type': 'navigate',
+        'label': 'Community Events',
+        'route': '/events',
+        'icon': 'calendar',
       },
       <String, dynamic>{
         'id': 'welcome_flights',

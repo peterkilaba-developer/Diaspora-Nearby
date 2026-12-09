@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:diaspora_nearby/features/dsp/providers/dsp_valuation_provider.dart';
 import 'package:diaspora_nearby/features/marketplace/utils/currency_helper.dart';
 
 /// A reusable widget that displays a price in:
 /// 1. The seller/lister's local currency (or buyer/viewer's host currency when [preferViewerPrimary] is true)
-/// 2. The converted local/host currency
-/// 3. The `$DIASPORA` token equivalent based on the live dynamic price floor
-///
-/// When [showToggle] is true, tapping cycles through Seller currency →
-/// Buyer currency (if different) → `$DIASPORA` token.
-/// When [showToggle] is false, all applicable prices are displayed stacked
-/// on separate lines so none are truncated.
+/// 2. The converted local/host currency (when currencies differ)
 class CurrencyPriceDisplay extends ConsumerStatefulWidget {
   const CurrencyPriceDisplay({
     super.key,
@@ -28,39 +21,16 @@ class CurrencyPriceDisplay extends ConsumerStatefulWidget {
     this.crossAxisAlignment = CrossAxisAlignment.start,
   });
 
-  /// The raw price amount (in the seller's local currency).
   final double amount;
-
-  /// Country code of the seller / lister (determines the listed price symbol).
   final String? sellerCountryCode;
-
-  /// Country code of the viewer / buyer (determines the converted price symbol).
   final String? viewerCountryCode;
-
-  /// Optional suffix like "/night", "/day", "/mo".
   final String? priceSuffix;
-
-  /// Override the primary price text style.
   final TextStyle? primaryStyle;
-
-  /// Override the secondary (converted) price text style.
   final TextStyle? secondaryStyle;
-
-  /// Accent colour for the primary price (defaults to the caller's accent).
   final Color? primaryColor;
-
-  /// Whether to show the tap-toggle for conversion. Set false to always
-  /// show all prices stacked (useful in detail screens).
   final bool showToggle;
-
-  /// If true, uses a more compact layout for list cards.
   final bool compact;
-
-  /// If true, shows the viewer/guest host currency as the primary price
-  /// and the seller/location local currency as the secondary fiat price.
   final bool preferViewerPrimary;
-
-  /// Horizontal alignment of the stacked column when [showToggle] is false.
   final CrossAxisAlignment crossAxisAlignment;
 
   @override
@@ -69,7 +39,6 @@ class CurrencyPriceDisplay extends ConsumerStatefulWidget {
 }
 
 class _CurrencyPriceDisplayState extends ConsumerState<CurrencyPriceDisplay> {
-  /// 0 = Seller currency, 1 = Buyer currency (or $DIASPORA if same), 2 = $DIASPORA
   int _modeIndex = 0;
 
   bool get _sameCurrency =>
@@ -83,7 +52,6 @@ class _CurrencyPriceDisplayState extends ConsumerState<CurrencyPriceDisplay> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final valuation = ref.watch(dspValuationProvider);
     final suffix = widget.priceSuffix ?? '';
 
     final sellerFiatRaw =
@@ -100,10 +68,6 @@ class _CurrencyPriceDisplayState extends ConsumerState<CurrencyPriceDisplay> {
         ? '≈ $sellerFiatRaw'
         : '≈ $viewerFiatRaw';
 
-    final tokenText =
-        '≈ ${CurrencyHelper.formatDiasporaTokenPrice(widget.amount, widget.sellerCountryCode, dspPriceFloorUsd: valuation.impliedValueUsd)}$suffix';
-
-    // Default styles
     final defaultPrimary = TextStyle(
       fontSize: widget.compact ? 14 : 15,
       fontWeight: FontWeight.bold,
@@ -119,13 +83,20 @@ class _CurrencyPriceDisplayState extends ConsumerState<CurrencyPriceDisplay> {
     );
 
     final modes = _sameCurrency
-        ? <String>[primaryText, tokenText]
-        : <String>[primaryText, convertedText, tokenText];
+        ? <String>[primaryText]
+        : <String>[primaryText, convertedText];
 
     final activeIdx = _modeIndex % modes.length;
 
-    // Toggle mode – tap to cycle Seller → Buyer → $DIASPORA
     if (widget.showToggle) {
+      if (modes.length == 1) {
+        return Text(
+          modes.first,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: widget.primaryStyle ?? defaultPrimary,
+        );
+      }
       return GestureDetector(
         onTap: () =>
             setState(() => _modeIndex = (_modeIndex + 1) % modes.length),
@@ -157,9 +128,7 @@ class _CurrencyPriceDisplayState extends ConsumerState<CurrencyPriceDisplay> {
       );
     }
 
-    // Stacked mode – show primary currency, converted currency, and $DIASPORA
-    // each on its own line so all three prices are fully visible.
-    final subParts = <String>[if (!_sameCurrency) convertedText, tokenText];
+    final subParts = <String>[if (!_sameCurrency) convertedText];
 
     return Column(
       crossAxisAlignment: widget.crossAxisAlignment,

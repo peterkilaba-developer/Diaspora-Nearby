@@ -58,21 +58,13 @@ class ExplorationAction {
   static const String profileSetupPastLocations =
       'profile_setup_past_locations';
 
-  // DSP
+  // Community activity
   static const String dspDashboard = 'explore_dsp_dashboard';
   static const String dspPoA = 'explore_dsp_poa';
   static const String dspPoCT = 'explore_dsp_poct';
   static const String dspSyncTreasury = 'action_dsp_sync_treasury';
-  static const String dspTokenomics = 'explore_dsp_tokenomics';
   static const String dspTreasuries = 'explore_dsp_treasuries';
   static const String dspLeaderboard = 'explore_dsp_leaderboard';
-  static const String dspAirlinePortal = 'explore_dsp_airline_portal';
-  static const String dspRemittances = 'explore_dsp_remittances';
-  static const String dspEmergencyFund = 'explore_dsp_emergency_fund';
-  static const String dspDfdi = 'explore_dsp_dfdi';
-  static const String dspBereavement = 'explore_dsp_bereavement';
-
-  static const String walletView = 'wallet_view';
 
   // AppBar Shortcuts
   static const String appbarCommunity = 'action_appbar_community';
@@ -102,12 +94,7 @@ class ExplorationAction {
   static const String communityViewMembers = 'action_community_members';
   static const String communityExpand = 'action_community_expand';
 
-  // Economy Ecosystem Cards
-  static const String economyCrypto = 'economy_crypto';
-  static const String economyRemittances = 'economy_remittances';
-  static const String economyEmergencyFund = 'economy_emergency_fund';
-  static const String economyAirline = 'economy_airline';
-  static const String economyDfdi = 'economy_dfdi';
+  // Community Hub Cards
   static const String economyMarketplace = 'economy_marketplace';
 
   // Travel Portal
@@ -156,12 +143,6 @@ class ExplorationAction {
     profileSetupAvailability,
     profileSetupMeetingPrefs,
     profileSetupPastLocations,
-    walletView,
-    economyCrypto,
-    economyRemittances,
-    economyEmergencyFund,
-    economyAirline,
-    economyDfdi,
     economyMarketplace,
     appbarCommunity,
     appbarRadio,
@@ -174,14 +155,8 @@ class ExplorationAction {
     dspPoA,
     dspPoCT,
     dspSyncTreasury,
-    dspTokenomics,
     dspTreasuries,
     dspLeaderboard,
-    dspAirlinePortal,
-    dspRemittances,
-    dspEmergencyFund,
-    dspDfdi,
-    dspBereavement,
     radioExplore,
     eventQrSystem,
     governanceActiveElections,

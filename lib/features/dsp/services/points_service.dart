@@ -147,7 +147,7 @@ class PointsService {
     await _repository.initializeUserPoints(userId);
   }
 
-  // Evaluates 7 Proof of Humanity milestones & auto-credits 7,000 $DIASPORA distribution
+  // Evaluates community onboarding milestones
   Future<Map<String, dynamic>> evaluateWelcomeBonus() async {
     return await _repository.evaluateWelcomeBonus();
   }
@@ -580,26 +580,6 @@ class PointsService {
 
   Future<String?> getReferralCode(String userId) =>
       _repository.getReferralCode(userId);
-
-  /// Transfers liquid on-chain assets ($DIASPORA tokens) between users via Smart Wallets.
-  Future<void> transferAsset({
-    required String fromUserId,
-    required String toUserId,
-    required int amount,
-    required String assetType,
-  }) async {
-    if (assetType == 'points') {
-      throw ArgumentError(
-        'DSP points cannot be transferred between users to preserve Proof of Community Trust (PCT) integrity.',
-      );
-    }
-    await _repository.transferAsset(
-      fromUserId: fromUserId,
-      toUserId: toUserId,
-      amount: amount,
-      assetType: assetType,
-    );
-  }
 
   Future<void> syncTreasuryBalances() => _repository.syncTreasuryBalances();
 

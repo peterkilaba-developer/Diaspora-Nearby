@@ -11,7 +11,6 @@ import '../repository/auth_repository.dart';
 import 'package:diaspora_nearby/features/auth/services/session_service.dart';
 import 'package:diaspora_nearby/features/profile/repository/profile_repository.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:diaspora_nearby/features/dsp/services/smart_wallet_service.dart';
 
 final authControllerProvider = NotifierProvider<AuthController, bool>(
   AuthController.new,
@@ -194,7 +193,7 @@ class AuthController extends Notifier<bool> {
             (userDoc.data()!['firstName'] as String?)?.isNotEmpty == true;
       }
 
-      // [PERF] Persist session & trigger smart wallet in background so navigation is 0ms
+      // [PERF] Persist session in background so navigation is 0ms
       unawaited(
         sessionService.saveSession(
           userId: user.uid,
@@ -203,12 +202,6 @@ class AuthController extends Notifier<bool> {
           isReturningUser: profileExists,
         ),
       );
-
-      try {
-        ref.read(smartWalletServiceProvider).ensureWalletOnSignIn();
-      } catch (e) {
-        debugPrint('AuthCtrl: Smart wallet trigger failed (non-blocking): $e');
-      }
 
       if (context.mounted) {
         if (profileExists) {

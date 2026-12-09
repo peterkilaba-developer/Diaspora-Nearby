@@ -80,7 +80,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
           if (senderName == null || senderName.trim().isEmpty) {
             title = 'Diaspora Nearby';
           }
-          body = msgContent.isEmpty ? r'Received $DIASPORA' : msgContent;
+          body = msgContent.isEmpty ? 'Community activity' : msgContent;
           break;
         case 'money-transfer':
           body = 'Money transfer';

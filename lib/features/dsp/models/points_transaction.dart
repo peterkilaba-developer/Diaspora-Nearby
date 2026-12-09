@@ -108,13 +108,13 @@ class PointsTransaction {
       case 'streak_100':
         return 'Legendary Streak Bonus';
       case 'dsp_transfer_sent':
-        return 'DSP Sent';
+        return 'Activity Sent';
       case 'dsp_transfer_received':
-        return 'DSP Received';
+        return 'Activity Received';
       case 'token_transfer_sent':
-        return '\$DIASPORA Sent';
+        return 'Community Activity Sent';
       case 'token_transfer_received':
-        return '\$DIASPORA Received';
+        return 'Community Activity Received';
       case 'exploration_reward':
         return 'Exploration Reward';
       case 'exploration':
@@ -142,7 +142,7 @@ class PointsTransaction {
       case 'trust_vouch_reward':
         return 'Trust Vouch Reward';
       case 'token_welcome_bonus':
-        return 'Welcome Bonus — \$DIASPORA';
+        return 'Welcome Bonus';
     }
 
     // 3. Fallback: Humanize Snake Case (e.g. 'joined_community' -> 'Joined Community')

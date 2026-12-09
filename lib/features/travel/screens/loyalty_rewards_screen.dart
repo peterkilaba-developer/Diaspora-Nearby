@@ -4,10 +4,9 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:diaspora_nearby/theme/app_theme.dart';
 import 'package:diaspora_nearby/features/auth/repository/auth_repository.dart';
-import 'package:diaspora_nearby/features/dsp/screens/points_system_screen.dart';
+import 'package:diaspora_nearby/features/dsp/repository/points_repository.dart';
 
-/// Shows the user's travel loyalty points wired to the DSP system.
-/// Uses the base-10 milestone system: 10, 100, 1K, 10K DSP.
+/// Shows the user's travel loyalty points.
 class LoyaltyRewardsScreen extends ConsumerWidget {
   const LoyaltyRewardsScreen({super.key});
 
@@ -17,9 +16,9 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
     final user = ref.watch(authRepositoryProvider).currentUser;
     final userId = user?.uid;
 
-    // Stream user points to show real DSP data
+    // Stream user points to show real travel activity data
     final userPointsAsync = userId != null
-        ? ref.watch(userPointsStreamProvider(userId))
+        ? ref.watch(userPointsProvider(userId))
         : const AsyncValue<dynamic>.loading();
 
     return Scaffold(
@@ -213,7 +212,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
               const Icon(LucideIcons.award, color: Colors.white, size: 22),
               const SizedBox(width: 8),
               const Text(
-                'Travel DSP',
+                'Travel Points',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -254,7 +253,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 4),
           const Text(
-            'DSP earned from travel',
+            'Points earned from travel',
             style: TextStyle(color: Colors.white60, fontSize: 14),
           ),
           const SizedBox(height: 20),
@@ -272,7 +271,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  '${NumberFormat('#,###').format(totalDSP)} / ${NumberFormat('#,###').format(nextTier.threshold)} DSP',
+                  '${NumberFormat('#,###').format(totalDSP)} / ${NumberFormat('#,###').format(nextTier.threshold)} pts',
                   style: const TextStyle(color: Colors.white60, fontSize: 12),
                 ),
               ],
@@ -315,7 +314,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Milestones at 10× intervals — just like DSP',
+              'Unlock travel tiers as you explore the world',
               style: TextStyle(
                 fontSize: 12,
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
@@ -379,7 +378,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'How to Earn Travel DSP',
+              'How to Earn Travel Points',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -390,27 +389,27 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
             const _EarnRow(
               icon: LucideIcons.plane,
               action: 'Book a flight',
-              points: '\$1 = 1 DSP',
+              points: '\$1 = 1 pt',
             ),
             const _EarnRow(
               icon: LucideIcons.hotel,
               action: 'Book a hotel',
-              points: '\$1 = 1 DSP',
+              points: '\$1 = 1 pt',
             ),
             const _EarnRow(
               icon: LucideIcons.home,
               action: 'Book a stay',
-              points: '\$1 = 1 DSP',
+              points: '\$1 = 1 pt',
             ),
             const _EarnRow(
               icon: LucideIcons.car,
               action: 'Rent a car',
-              points: '\$1 = 1 DSP',
+              points: '\$1 = 1 pt',
             ),
             const _EarnRow(
               icon: LucideIcons.home,
               action: 'Host a traveler',
-              points: '+100 DSP each',
+              points: '+100 pts each',
               isLast: true,
             ),
           ],
@@ -449,7 +448,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'DSP Breakdown',
+                  'Points Breakdown',
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -482,7 +481,7 @@ class LoyaltyRewardsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'No travel DSP earned yet',
+                        'No travel points earned yet',
                         style: TextStyle(
                           fontSize: 14,
                           color: theme.colorScheme.onSurface.withValues(
@@ -636,7 +635,7 @@ class _TierRow extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        '$dsp DSP',
+                        '$dsp pts',
                         style: TextStyle(
                           fontSize: 12,
                           color: theme.colorScheme.onSurface.withValues(
@@ -755,7 +754,7 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
           Text(
-            '${NumberFormat('#,###').format(dsp)} DSP',
+            '${NumberFormat('#,###').format(dsp)} pts',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,

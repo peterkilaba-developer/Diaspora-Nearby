@@ -2,7 +2,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:intl/intl.dart';
 
 import 'package:diaspora_nearby/theme/app_theme.dart';
 import 'package:diaspora_nearby/features/trust/services/trust_service.dart';
@@ -68,7 +67,6 @@ class PoctBreakdownModal extends ConsumerWidget {
         ref.read(pointsRepositoryProvider).getCachedUserPoints(userId);
     final signupDate = pts?.signupDate ?? DateTime.now();
     final daysActive = DateTime.now().difference(signupDate).inDays;
-    final balance = pts?.availablePoints ?? 0;
     final color = _trustColor(trustScore);
 
     return Container(
@@ -245,7 +243,7 @@ class PoctBreakdownModal extends ConsumerWidget {
                   _buildTransparencyRow(
                     theme,
                     icon: LucideIcons.heartHandshake,
-                    label: 'Ubuntu Emergency Fund Contributor',
+                    label: 'Community Mutual Aid Contributor',
                     achieved:
                         t?.awardedQualificationMilestones.contains(
                           'EmergencyFund',
@@ -401,50 +399,6 @@ class PoctBreakdownModal extends ConsumerWidget {
                   const SizedBox(height: 12),
 
                   _buildPenaltiesSection(theme, t),
-
-                  const SizedBox(height: 24),
-
-                  // === SECTION 5: DSP Balance ===
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Colors.amber.shade100, Colors.amber.shade50],
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          LucideIcons.coins,
-                          color: Colors.amber.shade800,
-                          size: 28,
-                        ),
-                        const SizedBox(width: 12),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'DSP Balance',
-                              style: TextStyle(
-                                color: Colors.amber.shade900,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            Text(
-                              '${NumberFormat('#,###').format(balance)} \$DIASPORA',
-                              style: TextStyle(
-                                color: Colors.amber.shade900,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
 
                   const SizedBox(height: 40),
                 ],

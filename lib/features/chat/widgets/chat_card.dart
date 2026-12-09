@@ -289,44 +289,20 @@ class ChatCard extends ConsumerWidget {
           icon = LucideIcons.fileText;
           text = 'Document message';
           break;
-        case 'dsp_transfer': // [NEW]
-          final assetType = lastMessage.metadata?['assetType'] as String?;
-          final isTokenTransfer = assetType == 'token';
-          final isConversion = lastMessage.metadata?['isConversion'] == true;
-          final amount = lastMessage.metadata?['amount']?.toString() ?? '';
-          final currentUserId = ref.watch(authStateProvider).value?.uid;
-          final isSent = lastMessage.senderId == currentUserId;
-          final direction = isConversion
-              ? 'Converted'
-              : (isSent ? 'Sent' : 'Received');
-          final assetLabel = isTokenTransfer ? r'$DIASPORA' : 'DSP';
-          final assetColor = isTokenTransfer
-              ? AppTheme.tokenColor
-              : AppTheme.dspColor;
-          final previewText =
-              isConversion && lastMessage.content.trim().isNotEmpty
+        case 'dsp_transfer':
+          final previewText = lastMessage.content.trim().isNotEmpty
               ? lastMessage.content.trim()
-              : '$amount $assetLabel $direction';
-
-          // Build a rich Row widget directly for transfers
+              : 'Community activity';
           return Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (isTokenTransfer)
-                Image.asset(
-                  'assets/icons/logo-orange-transparent-32.png',
-                  width: 28,
-                  height: 28,
-                  color: assetColor,
-                )
-              else
-                Icon(LucideIcons.coins, size: 20, color: assetColor),
+              const Icon(LucideIcons.sparkles, size: 18, color: AppTheme.accent),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
                   previewText,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: assetColor,
+                    color: AppTheme.accent,
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -385,15 +361,6 @@ class ChatCard extends ConsumerWidget {
             icon,
             size: 16,
             color: customIconColor ?? theme.colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(width: 4),
-        ] else if (isMedia && icon == null && customIconColor != null) ...[
-          // Token transfer — show logo image
-          Image.asset(
-            'assets/icons/logo-orange-transparent-24.png',
-            width: 16,
-            height: 16,
-            color: customIconColor,
           ),
           const SizedBox(width: 4),
         ],

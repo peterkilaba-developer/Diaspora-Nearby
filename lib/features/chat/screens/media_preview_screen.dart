@@ -187,8 +187,6 @@ class _MediaPreviewScreenState extends ConsumerState<MediaPreviewScreen>
               onSendAudioFile: (_, _) {},
               onSendDocument: (_, _) {},
               // onSendLocation: null, // Optional now
-              onSendToken: (_, _) {},
-              onSendFiat: (_, _, _, _, _, _) {},
               onCancelReply: () {},
               showAttachmentButton: false, // Hide attachments
               showAudioRecording: false, // Hide audio
