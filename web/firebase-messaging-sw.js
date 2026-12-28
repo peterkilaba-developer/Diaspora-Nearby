@@ -49,7 +49,7 @@ self.addEventListener('notificationclick', (event) => {
     } else if (data.type === 'relationship_request' && data.fromUserId) {
         targetUrl = '/profile/' + data.fromUserId;
     } else if (data.type === 'points_update' || data.type === 'money_transfer') {
-        targetUrl = '/dsp/points';
+        targetUrl = '/profile';
     }
 
     event.waitUntil(

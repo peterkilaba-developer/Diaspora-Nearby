@@ -15,6 +15,7 @@ import 'package:diaspora_nearby/features/dsp/services/points_service.dart';
 import 'package:diaspora_nearby/features/chat/services/chat_messaging_service.dart';
 import 'package:diaspora_nearby/features/notifications/models/notification_item.dart';
 import 'package:diaspora_nearby/features/notifications/services/push_notification_service.dart';
+import 'package:diaspora_nearby/router.dart';
 
 // Manual Fakes to bypass build_runner dependency issues
 
@@ -809,8 +810,8 @@ void main() {
         '/profile/u1',
       );
       expect(
-        route({'type': 'streak_reminder', 'route': '/dsp/points'}),
-        '/dsp/points',
+        route({'type': 'streak_reminder', 'route': '/chats'}),
+        '/chats',
       );
       expect(
         route({'type': 'unknown', 'route': '//evil.example.com'}),
@@ -820,6 +821,58 @@ void main() {
         route({'type': 'unknown', 'route': 'https://evil.example.com'}),
         '/notifications',
       );
+    });
+
+    test('removed legacy /dsp routes are remapped to valid active routes', () {
+      expect(
+        route({'type': 'streak_reminder', 'route': '/dsp/points'}),
+        '/chats',
+      );
+      expect(
+        route({'type': 'streak_reminder', 'route': '/dsp/points/'}),
+        '/chats',
+      );
+      expect(
+        route({'type': 'streak_reminder', 'route': '/dsp/points?src=push'}),
+        '/chats',
+      );
+      expect(route({'type': 'streak_reminder'}), '/chats');
+      expect(
+        route({'type': 'emergency_claim_update', 'route': '/dsp/emergency-fund'}),
+        '/profile',
+      );
+      expect(
+        route({'type': 'proxy_response', 'route': '/dsp/emergency-fund'}),
+        '/profile',
+      );
+      expect(route({'type': 'emergency_claim_update'}), '/profile');
+      expect(route({'type': 'proxy_response'}), '/profile');
+      expect(
+        route({'type': 'system', 'route': '/dsp/emergency-fund/transparency'}),
+        '/profile',
+      );
+      expect(
+        route({'type': 'system', 'route': '/dsp/remittances'}),
+        '/profile',
+      );
+      expect(
+        route({'type': 'system', 'route': '/dsp/crypto'}),
+        '/profile',
+      );
+      expect(
+        route({'type': 'system', 'route': '/dsp/airline'}),
+        '/dsp/travel/flights',
+      );
+      expect(
+        route({'type': 'system', 'route': '/dsp/dfdi'}),
+        '/economy',
+      );
+      // Active /dsp travel and real-estate routes stay intact.
+      expect(normalizeAppRoute('/dsp/travel/stays'), '/dsp/travel/stays');
+      expect(normalizeAppRoute('/dsp/real-estate/house'), '/dsp/real-estate/house');
+      expect(isShellTabRoute('/chats'), isTrue);
+      expect(isShellTabRoute('/chats/c1'), isFalse);
+      expect(isShellTabRoute('/profile'), isFalse);
     });
 
     test('hosting, booking, event and election types deep-link correctly', () {

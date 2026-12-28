@@ -216,7 +216,7 @@ exports.onProxyRequestNotify = functions.firestore
           `${proxyName} agreed to be your Emergency Fund proxy. Complete your membership to stay covered.` :
           `${proxyName} declined your Emergency Fund proxy request. You can choose someone else.`,
         targetUserId: after.toUserId,
-        route: "/dsp/emergency-fund",
+        route: "/profile",
         dedupKey: `proxy_response_${requestId}_${after.status}_${toMillis(after.respondedAt) || ""}`,
         inApp: { type: "system" },
       });
@@ -809,7 +809,7 @@ exports.onEmergencyClaimNotify = functions.firestore
       type: "emergency_claim_update",
       title: copy[0],
       body: copy[1],
-      route: "/dsp/emergency-fund",
+      route: "/profile",
       dedupKey: `emergency_claim_${claimId}_${after.status}`,
       additionalData: { claimId, status: after.status },
       inApp: { type: "system", payload: { claimId } },
@@ -849,7 +849,7 @@ exports.streakReminderCron = functions
           body: bonus ?
             `Open Diaspora Nearby today — ${next - streak} more day${next - streak === 1 ? "" : "s"} to a ${bonus} DSP bonus.` :
             "Open Diaspora Nearby today to keep your streak going.",
-          route: "/dsp/points",
+          route: "/chats",
           dedupKey: `streak_${doc.id}_${doc.data().lastCheckInDate}`,
           androidCollapseKey: "streak_reminder",
           apnsThreadId: "streak_reminder",

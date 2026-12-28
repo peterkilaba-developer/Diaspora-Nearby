@@ -8,6 +8,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:diaspora_nearby/router.dart';
 import 'package:diaspora_nearby/features/auth/repository/auth_repository.dart';
 import 'package:diaspora_nearby/features/profile/repository/profile_repository.dart';
@@ -314,7 +315,7 @@ class PushNotificationService {
             debugPrint(
               'PushNotificationService: Navigating to pending route: $pendingRoute',
             );
-            ref.read(routerProvider).push(pendingRoute);
+            _navigateToRoute(ref.read(routerProvider), pendingRoute);
             ref.read(pendingNavigationProvider.notifier).clear();
           }
         } else {
@@ -854,7 +855,11 @@ class PushNotificationService {
     if (explicitRoute != null &&
         explicitRoute.startsWith('/') &&
         !explicitRoute.startsWith('//')) {
-      return explicitRoute;
+      return normalizeAppRoute(explicitRoute);
+    }
+
+    if (type == 'streak_reminder') {
+      return '/chats';
     }
 
     if ((type == 'direct_message' ||
@@ -994,10 +999,38 @@ class PushNotificationService {
     } else if (type == 'emergency_fund_staked' ||
         type == 'emergency_fund_payment_success' ||
         type == 'emergency_fund_membership_active' ||
-        type == 'emergency_fund_dsp_refunded') {
+        type == 'emergency_fund_dsp_refunded' ||
+        type == 'emergency_claim_update' ||
+        type == 'proxy_response') {
       return '/profile';
     } else {
       return '/notifications';
+    }
+  }
+
+  void _navigateToRoute(GoRouter router, String targetRoute) {
+    final safeRoute = normalizeAppRoute(targetRoute);
+    if (isShellTabRoute(safeRoute)) {
+      try {
+        router.go(safeRoute);
+        debugPrint('🔔 [TAP] router.go succeeded for tab route: $safeRoute');
+      } catch (goError) {
+        debugPrint('❌ [TAP] router.go failed: $goError');
+      }
+      return;
+    }
+    try {
+      router.push(safeRoute);
+      debugPrint('🔔 [TAP] router.push succeeded');
+    } catch (routerError) {
+      debugPrint(
+        '❌ [TAP] router.push failed: $routerError — trying router.go',
+      );
+      try {
+        router.go(safeRoute);
+      } catch (goError) {
+        debugPrint('❌ [TAP] router.go also failed: $goError');
+      }
     }
   }
 
@@ -1031,19 +1064,7 @@ class PushNotificationService {
         ref.read(pendingNavigationProvider.notifier).setRoute(targetRoute);
       } else {
         debugPrint('🔔 [TAP] Navigating now to: $targetRoute');
-        try {
-          router.push(targetRoute);
-          debugPrint('🔔 [TAP] router.push succeeded');
-        } catch (routerError) {
-          debugPrint(
-            '❌ [TAP] router.push failed: $routerError — trying router.go',
-          );
-          try {
-            router.go(targetRoute);
-          } catch (goError) {
-            debugPrint('❌ [TAP] router.go also failed: $goError');
-          }
-        }
+        _navigateToRoute(router, targetRoute);
       }
     } catch (e) {
       debugPrint('❌ [TAP] Error parsing notification payload: $e');

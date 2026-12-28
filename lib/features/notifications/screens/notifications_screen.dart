@@ -19,6 +19,7 @@ import 'package:diaspora_nearby/features/profile/models/profile_data.dart';
 import 'package:diaspora_nearby/features/profile/repository/profile_repository.dart';
 import 'package:diaspora_nearby/theme/app_theme.dart';
 import 'package:diaspora_nearby/core/localization/app_localizations.dart';
+import 'package:diaspora_nearby/router.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
@@ -592,7 +593,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen>
         payloadRoute != null &&
         payloadRoute.startsWith('/') &&
         !payloadRoute.startsWith('//')) {
-      route = payloadRoute;
+      route = normalizeAppRoute(payloadRoute);
+      if (isShellTabRoute(route)) {
+        isGoRoute = true;
+      }
     }
 
     if (shouldCompleteAction && item.actionRequired && !item.actionCompleted) {

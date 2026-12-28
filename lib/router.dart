@@ -166,6 +166,54 @@ class RouterNotifier extends ChangeNotifier {
   }
 }
 
+/// Remaps legacy routes removed for store compliance so stale push
+/// notifications, old Firestore notification docs, or deep links never land on
+/// [ErrorScreen].
+String? remapLegacyRoute(String location) {
+  final uri = Uri.tryParse(location.trim());
+  if (uri == null) return null;
+  final path = uri.path.length > 1 && uri.path.endsWith('/')
+      ? uri.path.substring(0, uri.path.length - 1)
+      : uri.path;
+  switch (path) {
+    case '/dsp/points':
+      return '/chats';
+    case '/dsp/emergency-fund':
+    case '/dsp/emergency-fund/transparency':
+    case '/dsp/remittances':
+    case '/dsp/crypto':
+      return '/profile';
+    case '/dsp/airline':
+      return '/dsp/travel/flights';
+    case '/dsp/dfdi':
+      return '/economy';
+    default:
+      return null;
+  }
+}
+
+/// Normalizes an incoming deep-link or notification route, mapping any removed
+/// legacy path to its safe replacement while preserving valid routes verbatim.
+String normalizeAppRoute(String location) {
+  return remapLegacyRoute(location) ?? location;
+}
+
+/// Returns true if [location] targets a top-level shell tab route that should
+/// be navigated with `go()` rather than `push()`.
+bool isShellTabRoute(String location) {
+  final uri = Uri.tryParse(location.trim());
+  if (uri == null) return false;
+  final path = uri.path.length > 1 && uri.path.endsWith('/')
+      ? uri.path.substring(0, uri.path.length - 1)
+      : uri.path;
+  return path == '/' ||
+      path == '/chats' ||
+      path == '/communities' ||
+      path == '/nearby' ||
+      path == '/radio' ||
+      path == '/events';
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   final notifier = ref.watch(routerNotifierProvider);
 
@@ -183,6 +231,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           state.uri.queryParameters['code'] ?? state.uri.queryParameters['ref'];
       if (referralCode != null && referralCode.isNotEmpty) {
         ref.read(pendingReferralCodeProvider.notifier).set(referralCode);
+      }
+
+      final legacyRedirect = remapLegacyRoute(state.uri.path);
+      if (legacyRedirect != null) {
+        return legacyRedirect;
       }
 
       final authState = ref.read(authStateProvider);
@@ -705,6 +758,37 @@ final routerProvider = Provider<GoRouter>((ref) {
           final userId = state.pathParameters['userId']!;
           return StartDirectChatScreen(otherUserId: userId);
         },
+      ),
+
+      // Legacy removed DSP routes — redirect cleanly so stale notifications or
+      // deep links never trigger ErrorScreen.
+      GoRoute(
+        path: '/dsp/points',
+        redirect: (context, state) => '/chats',
+      ),
+      GoRoute(
+        path: '/dsp/emergency-fund',
+        redirect: (context, state) => '/profile',
+      ),
+      GoRoute(
+        path: '/dsp/emergency-fund/transparency',
+        redirect: (context, state) => '/profile',
+      ),
+      GoRoute(
+        path: '/dsp/remittances',
+        redirect: (context, state) => '/profile',
+      ),
+      GoRoute(
+        path: '/dsp/airline',
+        redirect: (context, state) => '/dsp/travel/flights',
+      ),
+      GoRoute(
+        path: '/dsp/dfdi',
+        redirect: (context, state) => '/economy',
+      ),
+      GoRoute(
+        path: '/dsp/crypto',
+        redirect: (context, state) => '/profile',
       ),
 
       // Travel Portal
